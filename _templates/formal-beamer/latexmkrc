@@ -1,0 +1,31 @@
+# latexmk configuration for a Beamer deck in this scaffold.
+#
+# Build:  latexmk -pdf deck.tex
+# Watch:  latexmk -pdf -pvc deck.tex     (rebuilds on save)
+# Clean:  latexmk -C
+#
+# WHY THIS COPIES INSTEAD OF SETTING TEXINPUTS:
+# The scaffold root has a space in its name, and Perl's abs_path returns
+# MSYS-style paths ("/d/thesis presentations/...") when latexmk runs under
+# Git Bash. Neither survives a TEXINPUTS lookup in MiKTeX. Copying the two
+# .sty files in with a plain relative path sidesteps both problems and works
+# identically from Git Bash, PowerShell, cmd, and any editor's build button.
+#
+# The copies are refreshed on every build and are gitignored, so they can
+# never go stale against _design-system/ and never get committed. Editing
+# them here is pointless -- the next build overwrites them.
+
+use File::Copy qw(copy);
+
+foreach my $sty ('beamerthemethesis.sty', 'beamercolorthemethesis.sty') {
+    my $src = "../_design-system/$sty";
+    if (-e $src) {
+        copy($src, $sty) or warn "latexmkrc: could not refresh $sty: $!\n";
+    } else {
+        warn "latexmkrc: $src missing — run: python _tools/build_tokens.py\n";
+    }
+}
+
+$pdf_mode  = 1;
+$pdflatex  = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
+$clean_ext = 'nav snm vrb bbl run.xml synctex.gz beamerthemethesis.sty beamercolorthemethesis.sty';

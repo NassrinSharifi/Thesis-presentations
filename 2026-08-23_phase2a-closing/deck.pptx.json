@@ -1,0 +1,4226 @@
+{
+ "generator": "to_pptx.py",
+ "built": "2026-08-25T10:51:03",
+ "source": "deck.html",
+ "source_sha256": "1da2427f662ac369ca54d7022c8a5710bb76bdf04b14735775d087aaa9a79c99",
+ "pptx_sha256": "4165fd0941af8d92e88ad9b068f3d831e96e2157de3fab733066475bf4a18867",
+ "slides": [
+  "/html/body/div[1]/section[1]",
+  "/html/body/div[1]/section[2]",
+  "/html/body/div[1]/section[3]",
+  "/html/body/div[1]/section[4]",
+  "/html/body/div[1]/section[5]",
+  "/html/body/div[1]/section[6]",
+  "/html/body/div[1]/section[7]",
+  "/html/body/div[1]/section[8]",
+  "/html/body/div[1]/section[9]",
+  "/html/body/div[1]/section[10]",
+  "/html/body/div[1]/section[11]",
+  "/html/body/div[1]/section[12]",
+  "/html/body/div[1]/section[13]",
+  "/html/body/div[1]/section[14]",
+  "/html/body/div[1]/section[15]",
+  "/html/body/div[1]/section[16]",
+  "/html/body/div[1]/section[17]",
+  "/html/body/div[1]/section[18]",
+  "/html/body/div[1]/section[19]",
+  "/html/body/div[1]/section[20]",
+  "/html/body/div[1]/section[21]",
+  "/html/body/div[1]/section[22]",
+  "/html/body/div[1]/section[23]",
+  "/html/body/div[1]/section[24]",
+  "/html/body/div[1]/section[25]",
+  "/html/body/div[1]/section[26]",
+  "/html/body/div[1]/section[27]",
+  "/html/body/div[1]/section[28]",
+  "/html/body/div[1]/section[29]",
+  "/html/body/div[1]/section[30]",
+  "/html/body/div[1]/section[31]",
+  "/html/body/div[1]/section[32]"
+ ],
+ "shapes": {
+  "s01.b001": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[1]",
+     "field": "text",
+     "text": "PHASE 2A — CLOSING · 23 AUGUST 2026"
+    }
+   ]
+  ],
+  "s01.b002": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/h1",
+     "field": "text",
+     "text": "Exact solution fails at 1/27 of the target size"
+    }
+   ]
+  ],
+  "s01.b003": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[2]",
+     "field": "text",
+     "text": "Multi-objective optimization of the construction process of prefabricated steel gridshells"
+    }
+   ]
+  ],
+  "s01.b004": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[3]",
+     "field": "text",
+     "text": "Nassrin Sharifi"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[3]/span",
+     "field": "text",
+     "text": "Model verification via Pyomo + CBC · 9 instances · 47 logged runs"
+    }
+   ]
+  ],
+  "s02.b005": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/h2",
+     "field": "text",
+     "text": "Five stages, 216 module types, two competing objectives"
+    }
+   ]
+  ],
+  "s02.b006": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "Factory: cutting."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[1]/span",
+     "field": "text",
+     "text": "Production lines cut steel plates; plates held in factory inventory"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Factory: module assembly."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[2]/span",
+     "field": "text",
+     "text": "Welders assemble plates into modules; no precedence between modules here"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "Path A transport."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[3]/span",
+     "field": "text",
+     "text": "Trucks, factory → warehouse, minimum load per truck"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[4]/strong",
+     "field": "text",
+     "text": "Path B transport."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[4]/span",
+     "field": "text",
+     "text": "Trucks, warehouse → site. No direct factory → site shipping"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[5]/strong",
+     "field": "text",
+     "text": "On-site assembly."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[5]/span",
+     "field": "text",
+     "text": "Level by level within a slice, slice after slice, crane-gated"
+    }
+   ]
+  ],
+  "s02.b007": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[1]/span",
+     "field": "text",
+     "text": "THE STRUCTURE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[1]/span",
+     "field": "tail",
+     "text": "216 module types, 2 symmetrical half-slices, 4 edges per module. Deterministic, daily resolution."
+    }
+   ]
+  ],
+  "s02.b008": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[2]/span[1]",
+     "field": "text",
+     "text": "FORMULATION"
+    }
+   ]
+  ],
+  "s02.b009": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[2]/span[2]",
+     "field": "text",
+     "text": "IMPLEMENTATION"
+    }
+   ]
+  ],
+  "s02.b010": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[2]/span[3]",
+     "field": "text",
+     "text": "VERIFICATION"
+    }
+   ]
+  ],
+  "s03.b011": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/h2",
+     "field": "text",
+     "text": "The model is a MILP with 31 constraint families"
+    }
+   ]
+  ],
+  "s03.b012": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/h4",
+     "field": "text",
+     "text": "Sets and variables"
+    }
+   ]
+  ],
+  "s03.b013": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]",
+     "field": "text",
+     "text": "Modules "
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[1]",
+     "field": "text",
+     "text": "𝓜"
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[1]",
+     "field": "tail",
+     "text": ", plate groups "
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[2]",
+     "field": "text",
+     "text": "𝓟"
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[2]",
+     "field": "tail",
+     "text": ", lines "
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[3]",
+     "field": "text",
+     "text": "𝓛"
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[3]",
+     "field": "tail",
+     "text": ", slices "
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[4]",
+     "field": "text",
+     "text": "𝓚"
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[4]",
+     "field": "tail",
+     "text": ", days "
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[1]/span[5]",
+     "field": "text",
+     "text": "𝓣"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[2]",
+     "field": "text",
+     "text": "Cutting quantities, plate and module inventories at three locations, truck counts on both paths"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[3]",
+     "field": "text",
+     "text": "Assembly day per "
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[3]/span",
+     "field": "text",
+     "text": "(m, k)"
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[3]/span",
+     "field": "tail",
+     "text": "; crew, welder and crane levels per day"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/ul/li[4]",
+     "field": "text",
+     "text": "Every index set derived from the data file — nothing hardcoded"
+    }
+   ]
+  ],
+  "s03.b014": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/h4",
+     "field": "text",
+     "text": "Constraints"
+    }
+   ]
+  ],
+  "s03.b015": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[1]/strong",
+     "field": "text",
+     "text": "C1–C31."
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[1]/strong",
+     "field": "tail",
+     "text": " Inventory balances, truck capacity and minimum load, cumulative effort pools, resource caps"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[2]/strong",
+     "field": "text",
+     "text": "C23."
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[2]/strong",
+     "field": "tail",
+     "text": " Level precedence within a slice"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[3]/strong",
+     "field": "text",
+     "text": "C24."
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[3]/strong",
+     "field": "tail",
+     "text": " Slice 2 cannot start until slice 1 completes"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[3]/span",
+     "field": "text",
+     "text": "flagged for relaxation in the Decision Log"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[4]/strong",
+     "field": "text",
+     "text": "VI1–VI10."
+    },
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/ul/li[4]/strong",
+     "field": "tail",
+     "text": " Valid inequalities, plus precedence time windows (MOD-11)"
+    }
+   ]
+  ],
+  "s03.b016": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/div/span",
+     "field": "text",
+     "text": "VERIFICATION"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/div/span",
+     "field": "tail",
+     "text": "26 independent constraint checks, re-derived from raw variable values. Every run reported here passes all 26."
+    }
+   ]
+  ],
+  "s04.b017": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/h2",
+     "field": "text",
+     "text": "Two objectives, solved separately in this phase"
+    }
+   ]
+  ],
+  "s04.b018": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/h4[1]",
+     "field": "text",
+     "text": "F₁ — total cost "
+    },
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/h4[1]/span",
+     "field": "text",
+     "text": "[EUR]"
+    }
+   ]
+  ],
+  "s04.b019": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/ul[1]/li[1]",
+     "field": "text",
+     "text": "Production lines, welders, trucks on both paths, assembly crew"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/ul[1]/li[2]",
+     "field": "text",
+     "text": "Crane operations and cutting setups"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/ul[1]/li[3]",
+     "field": "text",
+     "text": "Holding cost per m³ per day in all three inventories"
+    }
+   ]
+  ],
+  "s04.b020": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/h4[2]",
+     "field": "text",
+     "text": "F₂ — weighted duration "
+    },
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/h4[2]/span",
+     "field": "text",
+     "text": "[days]"
+    }
+   ]
+  ],
+  "s04.b021": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/ul[2]/li[1]",
+     "field": "text",
+     "text": "Weighted sum of factory, warehouse and on-site spans"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/ul[2]/li[2]",
+     "field": "text",
+     "text": "Weights "
+    },
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/ul[2]/li[2]/span",
+     "field": "text",
+     "text": "α = (0.25, 0.25, 1.0)"
+    },
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[1]/ul[2]/li[2]/span",
+     "field": "tail",
+     "text": " — largest on site; they are parameters, not constants"
+    }
+   ]
+  ],
+  "s04.b022": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[2]/div/span",
+     "field": "text",
+     "text": "SCOPE DECISION, MADE THIS PHASE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[2]/div/span",
+     "field": "tail",
+     "text": "All scalarisation machinery — weighted sum and augmented ε-constraint — has been removed from the project. A single objective on an 8-module instance already cannot be certified; building a front from many such solves compounds a cost that is not payable."
+    }
+   ]
+  ],
+  "s04.b023": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[2]/p",
+     "field": "text",
+     "text": "Pareto-front approximation moves entirely to "
+    },
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[2]/p/strong",
+     "field": "text",
+     "text": "Phase 2b"
+    },
+    {
+     "path": "/html/body/div[1]/section[4]/div/div[2]/p/strong",
+     "field": "tail",
+     "text": ", with metaheuristics. Both objectives remain fully defined."
+    }
+   ]
+  ],
+  "s05.b024": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/p",
+     "field": "text",
+     "text": "METHOD"
+    }
+   ]
+  ],
+  "s05.b025": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/h1",
+     "field": "text",
+     "text": "How the question was tested"
+    }
+   ]
+  ],
+  "s06.b026": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/h2",
+     "field": "text",
+     "text": "Phase 2a asked one question, and the answer is no"
+    }
+   ]
+  ],
+  "s06.b027": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[1]/span",
+     "field": "text",
+     "text": "THE QUESTION"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[1]/span",
+     "field": "tail",
+     "text": "Can this MILP be solved to "
+    },
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[1]/strong",
+     "field": "text",
+     "text": "proven optimality"
+    },
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[1]/strong",
+     "field": "tail",
+     "text": " by an exact solver — and if not, why not? \"Use metaheuristics\" is only a defensible decision if the exact route is shown to fail for reasons that survive scrutiny."
+    }
+   ]
+  ],
+  "s06.b028": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[2]/div[1]/span[1]",
+     "field": "text",
+     "text": "9"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[2]/div[1]/span[2]",
+     "field": "text",
+     "text": "Instances, 2–14 module types"
+    }
+   ]
+  ],
+  "s06.b029": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[2]/div[2]/span[1]",
+     "field": "text",
+     "text": "47"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[2]/div[2]/span[2]",
+     "field": "text",
+     "text": "Logged solver runs"
+    }
+   ]
+  ],
+  "s06.b030": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[2]/div[3]/span[1]",
+     "field": "text",
+     "text": "4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div[2]/div[3]/span[2]",
+     "field": "text",
+     "text": "Module types where proof stops"
+    }
+   ]
+  ],
+  "s06.b031": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "Controlled design."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/ul/li[1]/span",
+     "field": "text",
+     "text": "Baseline and strengthened formulations run side by side, identical budgets, identical gap targets"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Solver-independent yardstick."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/ul/li[2]/span",
+     "field": "text",
+     "text": "Analytic lower bounds derived by hand in "
+    },
+    {
+     "path": "/html/body/div[1]/section[6]/div/ul/li[2]/span/code",
+     "field": "text",
+     "text": "src/bounds.py"
+    },
+    {
+     "path": "/html/body/div[1]/section[6]/div/ul/li[2]/span/code",
+     "field": "tail",
+     "text": ", never read from the solver"
+    }
+   ]
+  ],
+  "s07.b032": [
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/h2",
+     "field": "text",
+     "text": "Four optimum-preserving changes define the strengthened model"
+    }
+   ]
+  ],
+  "s07.b033": [
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "C26 disaggregated."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[1]/span",
+     "field": "text",
+     "text": "Crane linking moved from an aggregated big-M form to "
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[1]/span/span",
+     "field": "text",
+     "text": "x"
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[1]/span/span/sub[1]",
+     "field": "text",
+     "text": "mkt"
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[1]/span/span/sub[1]",
+     "field": "tail",
+     "text": " ≤ w"
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[1]/span/span/sub[2]",
+     "field": "text",
+     "text": "t"
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[1]/span/span",
+     "field": "tail",
+     "text": " per module and day"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Inventories declared continuous."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[2]/span",
+     "field": "text",
+     "text": "Integrality is implied by the balance equations — branching on them was wasted. 468 integer variables removed"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "Precedence time windows."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[3]/span",
+     "field": "text",
+     "text": "Assignments precedence makes impossible are fixed to zero before the solve"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[4]/strong",
+     "field": "text",
+     "text": "Ten valid inequalities."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/ul/li[4]/span",
+     "field": "text",
+     "text": "VI1–VI7 on the cost side, VI8–VI10 on the schedule side"
+    }
+   ]
+  ],
+  "s07.b034": [
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/div/div/span",
+     "field": "text",
+     "text": "WHY THE BASELINE STILL EXISTS"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/div/div/div/span",
+     "field": "tail",
+     "text": "Both variants have the same optimum. The baseline is kept only so the effect of the strengthening can be "
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/div/div/em[1]",
+     "field": "text",
+     "text": "measured"
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/div/div/em[1]",
+     "field": "tail",
+     "text": " — it is the control that answers "
+    },
+    {
+     "path": "/html/body/div[1]/section[7]/div/div/div/em[2]",
+     "field": "text",
+     "text": "\"did you tighten your formulation first?\""
+    }
+   ]
+  ],
+  "s08.b035": [
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/p",
+     "field": "text",
+     "text": "RESULTS"
+    }
+   ]
+  ],
+  "s08.b036": [
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/h1",
+     "field": "text",
+     "text": "Where exact solution breaks down"
+    }
+   ]
+  ],
+  "s09.b037": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/h2",
+     "field": "text",
+     "text": "The strengthening works — the bound rises 60 %"
+    }
+   ]
+  ],
+  "s09.b038": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/thead/tr/th[1]",
+     "field": "text",
+     "text": "INSTANCE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/thead/tr/th[2]",
+     "field": "text",
+     "text": "BASE LB"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/thead/tr/th[3]",
+     "field": "text",
+     "text": "TIGHT LB"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/thead/tr/th[4]",
+     "field": "text",
+     "text": "ANALYTIC LB"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/thead/tr/th[5]",
+     "field": "text",
+     "text": "BASE GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/thead/tr/th[6]",
+     "field": "text",
+     "text": "TIGHT GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[1]/td[1]",
+     "field": "text",
+     "text": "M2/L2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[1]/td[2]",
+     "field": "text",
+     "text": "3 712.8"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[1]/td[3]",
+     "field": "text",
+     "text": "3 855.2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[1]/td[4]",
+     "field": "text",
+     "text": "3 850"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[1]/td[5]",
+     "field": "text",
+     "text": "3.69 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[1]/td[6]",
+     "field": "text",
+     "text": "0.000 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[2]/td[1]",
+     "field": "text",
+     "text": "M3/L3"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[2]/td[2]",
+     "field": "text",
+     "text": "3 682.7"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[2]/td[3]",
+     "field": "text",
+     "text": "5 224.8"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[2]/td[4]",
+     "field": "text",
+     "text": "5 200"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[2]/td[5]",
+     "field": "text",
+     "text": "32.00 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[2]/td[6]",
+     "field": "text",
+     "text": "3.514 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[3]/td[1]",
+     "field": "text",
+     "text": "M4/L2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[3]/td[2]",
+     "field": "text",
+     "text": "3 305.2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[3]/td[3]",
+     "field": "text",
+     "text": "4 654.0"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[3]/td[4]",
+     "field": "text",
+     "text": "4 650"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[3]/td[5]",
+     "field": "text",
+     "text": "29.06 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[3]/td[6]",
+     "field": "text",
+     "text": "0.000 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[4]/td[1]",
+     "field": "text",
+     "text": "M6/L3"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[4]/td[2]",
+     "field": "text",
+     "text": "4 526.4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[4]/td[3]",
+     "field": "text",
+     "text": "6 750.1"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[4]/td[4]",
+     "field": "text",
+     "text": "6 750"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[4]/td[5]",
+     "field": "text",
+     "text": "38.31 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[4]/td[6]",
+     "field": "text",
+     "text": "0.097 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[5]/td[1]",
+     "field": "text",
+     "text": "M8/L4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[5]/td[2]",
+     "field": "text",
+     "text": "5 743.7"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[5]/td[3]",
+     "field": "text",
+     "text": "9 200.0"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[5]/td[4]",
+     "field": "text",
+     "text": "9 200"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[5]/td[5]",
+     "field": "text",
+     "text": "40.77 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[5]/td[6]",
+     "field": "text",
+     "text": "0.060 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[6]/td[1]",
+     "field": "text",
+     "text": "M10/L4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[6]/td[2]",
+     "field": "text",
+     "text": "6 701.9"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[6]/td[3]",
+     "field": "text",
+     "text": "10 400.0"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[6]/td[4]",
+     "field": "text",
+     "text": "10 400"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[6]/td[5]",
+     "field": "text",
+     "text": "38.17 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[6]/td[6]",
+     "field": "text",
+     "text": "0.548 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[7]/td[1]",
+     "field": "text",
+     "text": "M14/L5"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[7]/td[2]",
+     "field": "text",
+     "text": "9 251.5"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[7]/td[3]",
+     "field": "text",
+     "text": "13 700.0"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[7]/td[4]",
+     "field": "text",
+     "text": "13 700"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[7]/td[5]",
+     "field": "text",
+     "text": "n/a"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[1]/table/tbody/tr[7]/td[6]",
+     "field": "text",
+     "text": "12.833 %"
+    }
+   ]
+  ],
+  "s09.b039": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/span",
+     "field": "text",
+     "text": "THE LINE THAT MATTERS"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/span",
+     "field": "tail",
+     "text": "From M6/L3 onward the strengthened bound "
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/strong",
+     "field": "text",
+     "text": "equals the analytic bound, digit for digit"
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/strong",
+     "field": "tail",
+     "text": ". The relaxation is as strong as hand analysis can make it — so every failure after this is a failure of "
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/em[1]",
+     "field": "text",
+     "text": "search"
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/em[1]",
+     "field": "tail",
+     "text": ", not of "
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/em[2]",
+     "field": "text",
+     "text": "bounding"
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/div[2]/em[2]",
+     "field": "tail",
+     "text": "."
+    }
+   ]
+  ],
+  "s09.b040": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/p",
+     "field": "text",
+     "text": "600 s budget, 0 % gap target · M14/L5 baseline found no feasible schedule, so no gap exists to report "
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/p/span",
+     "field": "text",
+     "text": "results/experiment_log.jsonl"
+    }
+   ]
+  ],
+  "s10.b041": [
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/h2",
+     "field": "text",
+     "text": "Proven optimality stops at four module types"
+    }
+   ]
+  ],
+  "s10.b042": [
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/thead/tr/th[1]",
+     "field": "text",
+     "text": "INSTANCE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/thead/tr/th[2]",
+     "field": "text",
+     "text": "VARS (BASE)"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/thead/tr/th[3]",
+     "field": "text",
+     "text": "BASE TIME"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/thead/tr/th[4]",
+     "field": "text",
+     "text": "BASE GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/thead/tr/th[5]",
+     "field": "text",
+     "text": "VARS (TIGHT)"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/thead/tr/th[6]",
+     "field": "text",
+     "text": "TIGHT TIME"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/thead/tr/th[7]",
+     "field": "text",
+     "text": "TIGHT GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[1]/td[1]",
+     "field": "text",
+     "text": "M2/L2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[1]/td[2]",
+     "field": "text",
+     "text": "616"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[1]/td[3]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[1]/td[4]",
+     "field": "text",
+     "text": "3.693 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[1]/td[5]",
+     "field": "text",
+     "text": "604"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[1]/td[6]",
+     "field": "text",
+     "text": "76 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[1]/td[7]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[2]/td[1]",
+     "field": "text",
+     "text": "M3/L3"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[2]/td[2]",
+     "field": "text",
+     "text": "912"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[2]/td[3]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[2]/td[4]",
+     "field": "text",
+     "text": "32.001 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[2]/td[5]",
+     "field": "text",
+     "text": "882"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[2]/td[6]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[2]/td[7]",
+     "field": "text",
+     "text": "3.514 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[3]/td[1]",
+     "field": "text",
+     "text": "M4/L2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[3]/td[2]",
+     "field": "text",
+     "text": "1 004"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[3]/td[3]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[3]/td[4]",
+     "field": "text",
+     "text": "29.062 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[3]/td[5]",
+     "field": "text",
+     "text": "980"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[3]/td[6]",
+     "field": "text",
+     "text": "132 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[3]/td[7]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[4]/td[1]",
+     "field": "text",
+     "text": "M6/L3"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[4]/td[2]",
+     "field": "text",
+     "text": "1 566"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[4]/td[3]",
+     "field": "text",
+     "text": "602 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[4]/td[4]",
+     "field": "text",
+     "text": "38.308 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[4]/td[5]",
+     "field": "text",
+     "text": "1 506"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[4]/td[6]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[4]/td[7]",
+     "field": "text",
+     "text": "0.097 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[5]/td[1]",
+     "field": "text",
+     "text": "M8/L4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[5]/td[2]",
+     "field": "text",
+     "text": "2 304"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[5]/td[3]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[5]/td[4]",
+     "field": "text",
+     "text": "40.770 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[5]/td[5]",
+     "field": "text",
+     "text": "2 192"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[5]/td[6]",
+     "field": "text",
+     "text": "602 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[5]/td[7]",
+     "field": "text",
+     "text": "0.060 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[6]/td[1]",
+     "field": "text",
+     "text": "M10/L4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[6]/td[2]",
+     "field": "text",
+     "text": "2 868"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[6]/td[3]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[6]/td[4]",
+     "field": "text",
+     "text": "38.170 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[6]/td[5]",
+     "field": "text",
+     "text": "2 728"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[6]/td[6]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[6]/td[7]",
+     "field": "text",
+     "text": "0.548 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[7]/td[1]",
+     "field": "text",
+     "text": "M14/L5"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[7]/td[2]",
+     "field": "text",
+     "text": "4 592"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[7]/td[3]",
+     "field": "text",
+     "text": "599 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[7]/td[4]",
+     "field": "text",
+     "text": "no solution"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[7]/td[5]",
+     "field": "text",
+     "text": "4 340"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[7]/td[6]",
+     "field": "text",
+     "text": "602 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/div/table/tbody/tr[7]/td[7]",
+     "field": "text",
+     "text": "12.833 %"
+    }
+   ]
+  ],
+  "s10.b043": [
+   [
+    {
+     "path": "/html/body/div[1]/section[10]/div/p/strong",
+     "field": "text",
+     "text": "★ = proven optimal."
+    },
+    {
+     "path": "/html/body/div[1]/section[10]/div/p/strong",
+     "field": "tail",
+     "text": " A time at 600 s means the budget was exhausted. The baseline proves nothing on F₁ at any size; the strengthened model proves nothing past four module types."
+    }
+   ]
+  ],
+  "s11.b044": [
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/h2",
+     "field": "text",
+     "text": "F₂ transitions at six module types"
+    }
+   ]
+  ],
+  "s11.b045": [
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/thead/tr/th[1]",
+     "field": "text",
+     "text": "INSTANCE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/thead/tr/th[2]",
+     "field": "text",
+     "text": "BASE TIME"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/thead/tr/th[3]",
+     "field": "text",
+     "text": "BASE GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/thead/tr/th[4]",
+     "field": "text",
+     "text": "TIGHT TIME"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/thead/tr/th[5]",
+     "field": "text",
+     "text": "TIGHT GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[1]/td[1]",
+     "field": "text",
+     "text": "M2/L2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[1]/td[2]",
+     "field": "text",
+     "text": "25 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[1]/td[3]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[1]/td[4]",
+     "field": "text",
+     "text": "29 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[1]/td[5]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[2]/td[1]",
+     "field": "text",
+     "text": "M3/L3"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[2]/td[2]",
+     "field": "text",
+     "text": "80 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[2]/td[3]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[2]/td[4]",
+     "field": "text",
+     "text": "153 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[2]/td[5]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[3]/td[1]",
+     "field": "text",
+     "text": "M4/L2"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[3]/td[2]",
+     "field": "text",
+     "text": "116 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[3]/td[3]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[3]/td[4]",
+     "field": "text",
+     "text": "75 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[3]/td[5]",
+     "field": "text",
+     "text": "0.000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[4]/td[1]",
+     "field": "text",
+     "text": "M6/L3"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[4]/td[2]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[4]/td[3]",
+     "field": "text",
+     "text": "21.878 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[4]/td[4]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[4]/td[5]",
+     "field": "text",
+     "text": "3.846 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[5]/td[1]",
+     "field": "text",
+     "text": "M8/L4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[5]/td[2]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[5]/td[3]",
+     "field": "text",
+     "text": "LB = 0 †"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[5]/td[4]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[5]/td[5]",
+     "field": "text",
+     "text": "17.073 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[6]/td[1]",
+     "field": "text",
+     "text": "M10/L4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[6]/td[2]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[6]/td[3]",
+     "field": "text",
+     "text": "LB ≈ 0 †"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[6]/td[4]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[6]/td[5]",
+     "field": "text",
+     "text": "29.167 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[7]/td[1]",
+     "field": "text",
+     "text": "M14/L5"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[7]/td[2]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[7]/td[3]",
+     "field": "text",
+     "text": "LB = 0 †"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[7]/td[4]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[1]/table/tbody/tr[7]/td[5]",
+     "field": "text",
+     "text": "16.000 %"
+    }
+   ]
+  ],
+  "s11.b046": [
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[2]/span",
+     "field": "text",
+     "text": "† READ THESE CAREFULLY"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[2]/span",
+     "field": "tail",
+     "text": "A schedule "
+    },
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[2]/em",
+     "field": "text",
+     "text": "was"
+    },
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[2]/em",
+     "field": "tail",
+     "text": " found in every one of them. The "
+    },
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[2]/strong",
+     "field": "text",
+     "text": "lower bound"
+    },
+    {
+     "path": "/html/body/div[1]/section[11]/div/div[2]/strong",
+     "field": "tail",
+     "text": " collapsed to zero, so the reported gap is meaningless — this is relaxation weakness, not solution quality, and it is the clearest single piece of evidence for the strengthening."
+    }
+   ]
+  ],
+  "s12.b047": [
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/h2",
+     "field": "text",
+     "text": "The strengthened model sits at the answer, unable to certify it"
+    }
+   ]
+  ],
+  "s12.b048": [
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s12.b049": [
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "Green"
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[1]/strong",
+     "field": "tail",
+     "text": " — strengthened. 0.06–0.55 % from M6 to M10."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Blue"
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[2]/strong",
+     "field": "tail",
+     "text": " — baseline. 29–41 % throughout."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "Stars are proven optima; hollow circles gave up at the budget."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[4]",
+     "field": "text",
+     "text": "The red ✗ is not a 100 % gap — it is a run that never found a feasible schedule."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[5]",
+     "field": "text",
+     "text": "Every point is labelled "
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[5]/span",
+     "field": "text",
+     "text": "M"
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[5]/span/i[1]",
+     "field": "text",
+     "text": "m"
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[5]/span/i[1]",
+     "field": "tail",
+     "text": "/L"
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[5]/span/i[2]",
+     "field": "text",
+     "text": "ℓ"
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/div/ul/li[5]/span",
+     "field": "tail",
+     "text": " — module types over precedence levels."
+    }
+   ]
+  ],
+  "s12.b050": [
+   [
+    {
+     "path": "/html/body/div[1]/section[12]/div/figure/figcaption",
+     "field": "text",
+     "text": "F₁ optimality gap against model size, 600 s budget. "
+    },
+    {
+     "path": "/html/body/div[1]/section[12]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-22_2153_F1_scaling_mip_gap_final_vs_nvariables.png"
+    }
+   ]
+  ],
+  "s13.b051": [
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/h2",
+     "field": "text",
+     "text": "Solve time here is the budget, not a measurement"
+    }
+   ]
+  ],
+  "s13.b052": [
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s13.b053": [
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/ul/li[1]",
+     "field": "text",
+     "text": "25 of 28 runs are pinned on the red limit line, so the y-value is mostly the cap."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/ul/li[2]",
+     "field": "text",
+     "text": "Read it as binary: "
+    },
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "stars solved, circles gave up."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "The baseline series is invisible because it lies exactly under the limit line — it proved nothing at any size."
+    }
+   ]
+  ],
+  "s13.b054": [
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/div/span",
+     "field": "text",
+     "text": "WHY THIS PLOT IS WEAK ON ITS OWN"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/div/span",
+     "field": "tail",
+     "text": "A saturated time axis cannot show a trend. The gap plots carry the signal; this one shows only "
+    },
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/div/em",
+     "field": "text",
+     "text": "which"
+    },
+    {
+     "path": "/html/body/div[1]/section[13]/div/div/div/em",
+     "field": "tail",
+     "text": " instances finished."
+    }
+   ]
+  ],
+  "s13.b055": [
+   [
+    {
+     "path": "/html/body/div[1]/section[13]/div/figure/figcaption",
+     "field": "text",
+     "text": "F₁ solve time against model size, 600 s budget. "
+    },
+    {
+     "path": "/html/body/div[1]/section[13]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-22_2153_F1_scaling_walltime_vs_nvariables.png"
+    }
+   ]
+  ],
+  "s14.b056": [
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/h2",
+     "field": "text",
+     "text": "The baseline's duration bound collapses to zero"
+    }
+   ]
+  ],
+  "s14.b057": [
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s14.b058": [
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/ul/li[1]",
+     "field": "text",
+     "text": "Red squares mark runs whose lower bound fell to ≈ 0 while a real schedule was in hand."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/ul/li[2]",
+     "field": "text",
+     "text": "Those points read 100 % but carry incumbents of 20.25, 11.50 and 16.75 days."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "Green (strengthened) never collapses — its bound stays meaningful at every size."
+    }
+   ]
+  ],
+  "s14.b059": [
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/div/span",
+     "field": "text",
+     "text": "THIS IS THE MOD-11 CASE IN ONE FIGURE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/div/span",
+     "field": "tail",
+     "text": "The pre-strengthening root LP bound for F₂ was "
+    },
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/div/strong",
+     "field": "text",
+     "text": "0.00"
+    },
+    {
+     "path": "/html/body/div[1]/section[14]/div/div/div/strong",
+     "field": "tail",
+     "text": "."
+    }
+   ]
+  ],
+  "s14.b060": [
+   [
+    {
+     "path": "/html/body/div[1]/section[14]/div/figure/figcaption",
+     "field": "text",
+     "text": "F₂ optimality gap against model size, 600 s budget. "
+    },
+    {
+     "path": "/html/body/div[1]/section[14]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-22_2154_F2_scaling_mip_gap_final_vs_nvariables.png"
+    }
+   ]
+  ],
+  "s15.b061": [
+   [
+    {
+     "path": "/html/body/div[1]/section[15]/h2",
+     "field": "text",
+     "text": "F₂ hardness tracks instance size, unlike F₁"
+    }
+   ]
+  ],
+  "s15.b062": [
+   [
+    {
+     "path": "/html/body/div[1]/section[15]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s15.b063": [
+   [
+    {
+     "path": "/html/body/div[1]/section[15]/div/div/ul/li[1]",
+     "field": "text",
+     "text": "Both variants prove optimality up to M4/L2, then both stop at M6/L3."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[15]/div/div/ul/li[2]",
+     "field": "text",
+     "text": "The transition is the same for baseline and strengthened — F₂ difficulty is driven by size."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[15]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "F₁ behaves differently (slide 18), which is what makes the two objectives worth reporting separately."
+    }
+   ]
+  ],
+  "s15.b064": [
+   [
+    {
+     "path": "/html/body/div[1]/section[15]/div/figure/figcaption",
+     "field": "text",
+     "text": "F₂ solve time against model size, 600 s budget. "
+    },
+    {
+     "path": "/html/body/div[1]/section[15]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-22_2154_F2_scaling_walltime_vs_nvariables.png"
+    }
+   ]
+  ],
+  "s16.b065": [
+   [
+    {
+     "path": "/html/body/div[1]/section[16]/p",
+     "field": "text",
+     "text": "THE DECISIVE EXPERIMENT"
+    }
+   ]
+  ],
+  "s16.b066": [
+   [
+    {
+     "path": "/html/body/div[1]/section[16]/h1",
+     "field": "text",
+     "text": "Does more time help? No."
+    }
+   ]
+  ],
+  "s17.b067": [
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/h2",
+     "field": "text",
+     "text": "Doubling the time budget changed the result by nothing"
+    }
+   ]
+  ],
+  "s17.b068": [
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[1]",
+     "field": "text",
+     "text": "INSTANCE / OBJ."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[2]",
+     "field": "text",
+     "text": "VARIANT"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[3]",
+     "field": "text",
+     "text": "GAP 600 S"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[4]",
+     "field": "text",
+     "text": "GAP 1200 S"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[5]",
+     "field": "text",
+     "text": "LB 600 S"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[6]",
+     "field": "text",
+     "text": "LB 1200 S"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[7]",
+     "field": "text",
+     "text": "INCUMBENT 600 S"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/thead/tr/th[8]",
+     "field": "text",
+     "text": "INCUMBENT 1200 S"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[1]",
+     "field": "text",
+     "text": "M6/L3 F₁"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[2]",
+     "field": "text",
+     "text": "base"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[3]",
+     "field": "text",
+     "text": "38.3075 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[4]",
+     "field": "text",
+     "text": "33.6019 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[5]",
+     "field": "text",
+     "text": "4 526.392"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[6]",
+     "field": "text",
+     "text": "4 783.505"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[7]",
+     "field": "text",
+     "text": "7 337.022"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[1]/td[8]",
+     "field": "text",
+     "text": "7 204.282"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[1]",
+     "field": "text",
+     "text": "M6/L3 F₁"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[2]",
+     "field": "text",
+     "text": "tight"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[3]",
+     "field": "text",
+     "text": "0.0974 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[4]",
+     "field": "text",
+     "text": "0.0884 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[5]",
+     "field": "text",
+     "text": "6 750.061"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[6]",
+     "field": "text",
+     "text": "6 750.667"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[7]",
+     "field": "text",
+     "text": "6 756.640"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[2]/td[8]",
+     "field": "text",
+     "text": "6 756.640"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[1]",
+     "field": "text",
+     "text": "M6/L3 F₂"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[2]",
+     "field": "text",
+     "text": "base"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[3]",
+     "field": "text",
+     "text": "21.8775 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[4]",
+     "field": "text",
+     "text": "12.9032 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[5]",
+     "field": "text",
+     "text": "6.054"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[6]",
+     "field": "text",
+     "text": "6.750"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[7]",
+     "field": "text",
+     "text": "7.750"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[3]/td[8]",
+     "field": "text",
+     "text": "7.750"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[1]",
+     "field": "text",
+     "text": "M6/L3 F₂"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[2]",
+     "field": "text",
+     "text": "tight"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[3]",
+     "field": "text",
+     "text": "3.8463 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[4]",
+     "field": "text",
+     "text": "0.0000 % ★"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[5]",
+     "field": "text",
+     "text": "7.452"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[6]",
+     "field": "text",
+     "text": "7.750"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[7]",
+     "field": "text",
+     "text": "7.750"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[4]/td[8]",
+     "field": "text",
+     "text": "7.750"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[1]",
+     "field": "text",
+     "text": "M8/L4 F₁"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[2]",
+     "field": "text",
+     "text": "base"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[3]",
+     "field": "text",
+     "text": "40.7704 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[4]",
+     "field": "text",
+     "text": "40.7701 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[5]",
+     "field": "text",
+     "text": "5 743.692"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[6]",
+     "field": "text",
+     "text": "5 743.720"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[7]",
+     "field": "text",
+     "text": "9 697.327"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[5]/td[8]",
+     "field": "text",
+     "text": "9 697.327"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[1]",
+     "field": "text",
+     "text": "M8/L4 F₁"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[2]",
+     "field": "text",
+     "text": "tight"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[3]",
+     "field": "text",
+     "text": "0.0605 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[4]",
+     "field": "text",
+     "text": "0.0605 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[5]",
+     "field": "text",
+     "text": "9 200.000"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[6]",
+     "field": "text",
+     "text": "9 200.000"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[7]",
+     "field": "text",
+     "text": "9 205.566"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[6]/td[8]",
+     "field": "text",
+     "text": "9 205.566"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[1]",
+     "field": "text",
+     "text": "M8/L4 F₂"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[2]",
+     "field": "text",
+     "text": "base"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[3]",
+     "field": "text",
+     "text": "100.000 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[4]",
+     "field": "text",
+     "text": "100.000 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[5]",
+     "field": "text",
+     "text": "0.000"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[6]",
+     "field": "text",
+     "text": "0.000"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[7]",
+     "field": "text",
+     "text": "20.250"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[7]/td[8]",
+     "field": "text",
+     "text": "20.250"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[1]",
+     "field": "text",
+     "text": "M8/L4 F₂"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[2]",
+     "field": "text",
+     "text": "tight"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[3]",
+     "field": "text",
+     "text": "17.0732 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[4]",
+     "field": "text",
+     "text": "11.1733 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[5]",
+     "field": "text",
+     "text": "8.500"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[6]",
+     "field": "text",
+     "text": "9.105"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[7]",
+     "field": "text",
+     "text": "10.250"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[1]/table/tbody/tr[8]/td[8]",
+     "field": "text",
+     "text": "10.250"
+    }
+   ]
+  ],
+  "s17.b069": [
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[2]/span",
+     "field": "text",
+     "text": "THE HIGHLIGHTED ROW"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[2]/span",
+     "field": "tail",
+     "text": "M8/L4, F₁, strengthened: "
+    },
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[2]/strong",
+     "field": "text",
+     "text": "bound, incumbent and gap are identical at 600 s and 1200 s."
+    },
+    {
+     "path": "/html/body/div[1]/section[17]/div/div[2]/strong",
+     "field": "tail",
+     "text": " Six hundred additional seconds of branch-and-bound moved nothing at all. The same holds for M8/L4 F₁ baseline (40.7704 → 40.7701 %) and for M8/L4 F₂ baseline, whose bound stays exactly zero."
+    }
+   ]
+  ],
+  "s18.b070": [
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/h2",
+     "field": "text",
+     "text": "A short arrow means the extra budget bought nothing"
+    }
+   ]
+  ],
+  "s18.b071": [
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s18.b072": [
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "Faded marker"
+    },
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/ul/li[1]/strong",
+     "field": "tail",
+     "text": " — the 600 s result."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Solid marker"
+    },
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/ul/li[2]/strong",
+     "field": "tail",
+     "text": " — the 1200 s result."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "Arrow"
+    },
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/ul/li[3]/strong",
+     "field": "tail",
+     "text": " — the change. Length is the whole story."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/ul/li[4]",
+     "field": "text",
+     "text": "The tightened points barely move; the baseline points move but remain at 30–40 %."
+    }
+   ]
+  ],
+  "s18.b073": [
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/div/span",
+     "field": "text",
+     "text": "HONEST CAVEAT"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/div/span",
+     "field": "tail",
+     "text": "Budget was tested to 1200 s only. The claim is that "
+    },
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/div/em",
+     "field": "text",
+     "text": "doubling"
+    },
+    {
+     "path": "/html/body/div[1]/section[18]/div/div/div/em",
+     "field": "tail",
+     "text": " does not help — not that no budget ever would."
+    }
+   ]
+  ],
+  "s18.b074": [
+   [
+    {
+     "path": "/html/body/div[1]/section[18]/div/figure/figcaption",
+     "field": "text",
+     "text": "F₁ gap, 600 s → 1200 s, both variants, two frontier instances. "
+    },
+    {
+     "path": "/html/body/div[1]/section[18]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-23_0114_F1_budget_sensitivity_gap.png"
+    }
+   ]
+  ],
+  "s19.b075": [
+   [
+    {
+     "path": "/html/body/div[1]/section[19]/h2",
+     "field": "text",
+     "text": "The duration objective tells the same story"
+    }
+   ]
+  ],
+  "s19.b076": [
+   [
+    {
+     "path": "/html/body/div[1]/section[19]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s19.b077": [
+   [
+    {
+     "path": "/html/body/div[1]/section[19]/div/div/ul/li[1]",
+     "field": "text",
+     "text": "M6/L3 tightened "
+    },
+    {
+     "path": "/html/body/div[1]/section[19]/div/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "did"
+    },
+    {
+     "path": "/html/body/div[1]/section[19]/div/div/ul/li[1]/strong",
+     "field": "tail",
+     "text": " flip to a proven optimum at 778 s — the one genuine gain from the extra budget."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[19]/div/div/ul/li[2]",
+     "field": "text",
+     "text": "M8/L4 tightened improved from 17.1 % to 11.2 % but remains unproven."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[19]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "M8/L4 baseline did not move at all — its bound is still zero."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[19]/div/div/ul/li[4]",
+     "field": "text",
+     "text": "The purple diamond is a 2 % tolerance run, kept because F₂ lies on a 0.25 lattice and a loose bound can be rounded up to an exact proof."
+    }
+   ]
+  ],
+  "s19.b078": [
+   [
+    {
+     "path": "/html/body/div[1]/section[19]/div/figure/figcaption",
+     "field": "text",
+     "text": "F₂ gap, 600 s → 1200 s, both variants, two frontier instances. "
+    },
+    {
+     "path": "/html/body/div[1]/section[19]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-23_0114_F2_budget_sensitivity_gap.png"
+    }
+   ]
+  ],
+  "s20.b079": [
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/h2",
+     "field": "text",
+     "text": "The plateau grows combinatorially; the budget grows linearly"
+    }
+   ]
+  ],
+  "s20.b080": [
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "What the solver must prove at M8/L4."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[1]/span",
+     "field": "text",
+     "text": "That no schedule exists with cost in "
+    },
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[1]/span/span",
+     "field": "text",
+     "text": "[9 200.00, 9 205.57)"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Why that is hard."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[2]/span",
+     "field": "text",
+     "text": "Cost is assembled from crane-days, cutting setups, truck trips, welder-days and crew-days — many physically distinct schedules land within a few euros of one another"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "What branch-and-bound must do."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[3]/span",
+     "field": "text",
+     "text": "Enumerate that near-cost-equivalent plateau to exhaustion. There is no bound left to cut it down with"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[4]/strong",
+     "field": "text",
+     "text": "Why a bigger budget is the wrong instrument."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/ul/li[4]/span",
+     "field": "text",
+     "text": "The plateau grows combinatorially with instance dimension; the budget grows linearly. A constant factor cannot close a combinatorial gap"
+    }
+   ]
+  ],
+  "s20.b081": [
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/div/div/span",
+     "field": "text",
+     "text": "THE CONSEQUENCE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[20]/div/div/div/span",
+     "field": "tail",
+     "text": "Once the certificate is unobtainable, CBC is "
+    },
+    {
+     "path": "/html/body/div[1]/section[20]/div/div/div/strong",
+     "field": "text",
+     "text": "already functioning as a heuristic"
+    },
+    {
+     "path": "/html/body/div[1]/section[20]/div/div/div/strong",
+     "field": "tail",
+     "text": " — it returns a good schedule with no proof attached."
+    }
+   ]
+  ],
+  "s21.b082": [
+   [
+    {
+     "path": "/html/body/div[1]/section[21]/p",
+     "field": "text",
+     "text": "A NEGATIVE RESULT, REPORTED"
+    }
+   ]
+  ],
+  "s21.b083": [
+   [
+    {
+     "path": "/html/body/div[1]/section[21]/h1",
+     "field": "text",
+     "text": "What makes an instance hard"
+    }
+   ]
+  ],
+  "s22.b084": [
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/h2",
+     "field": "text",
+     "text": "What I got wrong: precedence depth is not the driver"
+    }
+   ]
+  ],
+  "s22.b085": [
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/thead/tr/th[1]",
+     "field": "text",
+     "text": "INSTANCE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/thead/tr/th[2]",
+     "field": "text",
+     "text": "VARS"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/thead/tr/th[3]",
+     "field": "text",
+     "text": "TIME"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/thead/tr/th[4]",
+     "field": "text",
+     "text": "GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/thead/tr/th[5]",
+     "field": "text",
+     "text": "PROVEN"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/thead/tr/th[6]",
+     "field": "text",
+     "text": "INCUMBENT − LB"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[1]/td[1]",
+     "field": "text",
+     "text": "M6/L2 "
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[1]/td[1]/span",
+     "field": "text",
+     "text": "reduced depth"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[1]/td[2]",
+     "field": "text",
+     "text": "1 356"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[1]/td[3]",
+     "field": "text",
+     "text": "601 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[1]/td[4]",
+     "field": "text",
+     "text": "0.0642 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[1]/td[5]",
+     "field": "text",
+     "text": "no"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[1]/td[6]",
+     "field": "text",
+     "text": "3.696"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[2]/td[1]",
+     "field": "text",
+     "text": "M6/L3"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[2]/td[2]",
+     "field": "text",
+     "text": "1 506"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[2]/td[3]",
+     "field": "text",
+     "text": "600 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[2]/td[4]",
+     "field": "text",
+     "text": "0.0974 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[2]/td[5]",
+     "field": "text",
+     "text": "no"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[2]/td[6]",
+     "field": "text",
+     "text": "6.579"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[3]/td[1]",
+     "field": "text",
+     "text": "M8/L2 "
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[3]/td[1]/span",
+     "field": "text",
+     "text": "reduced depth"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[3]/td[2]",
+     "field": "text",
+     "text": "1 796"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[3]/td[3]",
+     "field": "text",
+     "text": "267 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[3]/td[4]",
+     "field": "text",
+     "text": "0.0000 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[3]/td[5]/span",
+     "field": "text",
+     "text": "yes"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[3]/td[6]",
+     "field": "text",
+     "text": "0.000"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[4]/td[1]",
+     "field": "text",
+     "text": "M8/L4"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[4]/td[2]",
+     "field": "text",
+     "text": "2 192"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[4]/td[3]",
+     "field": "text",
+     "text": "602 s"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[4]/td[4]",
+     "field": "text",
+     "text": "0.0605 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[4]/td[5]",
+     "field": "text",
+     "text": "no"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[1]/table/tbody/tr[4]/td[6]",
+     "field": "text",
+     "text": "5.566"
+    }
+   ]
+  ],
+  "s22.b086": [
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/span",
+     "field": "text",
+     "text": "HYPOTHESIS REFUTED · [OPEN QUESTION]"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/span",
+     "field": "tail",
+     "text": "I predicted that reducing precedence depth would restore provability. It flipped M8 but not M6 — and "
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/strong[1]",
+     "field": "text",
+     "text": "M6/L2 is smaller than M8/L2 in every dimension yet fails where the larger instance succeeds."
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/strong[1]",
+     "field": "tail",
+     "text": " Neither depth nor size is the discriminator."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/br[2]",
+     "field": "tail",
+     "text": "What the data "
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/em",
+     "field": "text",
+     "text": "does"
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/em",
+     "field": "tail",
+     "text": " show is the last column: where the optimum lands "
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/strong[2]",
+     "field": "text",
+     "text": "exactly on"
+    },
+    {
+     "path": "/html/body/div[1]/section[22]/div/div[2]/strong[2]",
+     "field": "tail",
+     "text": " the bound, proof is immediate. A few units above, and the plateau must be enumerated. Nine instances support this and none contradict it — but bound attainment is an instance-specific coincidence, so it is reported as an observed mechanism, not a law."
+    }
+   ]
+  ],
+  "s23.b087": [
+   [
+    {
+     "path": "/html/body/div[1]/section[23]/h2",
+     "field": "text",
+     "text": "Same module count, fewer levels — one flipped, one did not"
+    }
+   ]
+  ],
+  "s23.b088": [
+   [
+    {
+     "path": "/html/body/div[1]/section[23]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s23.b089": [
+   [
+    {
+     "path": "/html/body/div[1]/section[23]/div/div/ul/li[1]",
+     "field": "text",
+     "text": "Each grey line joins a pair of instances that differ "
+    },
+    {
+     "path": "/html/body/div[1]/section[23]/div/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "only"
+    },
+    {
+     "path": "/html/body/div[1]/section[23]/div/div/ul/li[1]/strong",
+     "field": "tail",
+     "text": " in precedence depth."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[23]/div/div/ul/li[2]",
+     "field": "text",
+     "text": "Same budget (600 s), same gap target (0 %), same formulation variant."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[23]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "M8 falls to zero gap; M6 does not."
+    }
+   ]
+  ],
+  "s23.b090": [
+   [
+    {
+     "path": "/html/body/div[1]/section[23]/div/div/p",
+     "field": "text",
+     "text": "The two reduced-depth instances were generated specifically for this test — they did not exist before this experiment."
+    }
+   ]
+  ],
+  "s23.b091": [
+   [
+    {
+     "path": "/html/body/div[1]/section[23]/div/figure/figcaption",
+     "field": "text",
+     "text": "F₁ tightened, 600 s: same module count, fewer precedence levels. "
+    },
+    {
+     "path": "/html/body/div[1]/section[23]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-23_0114_level_test_F1_tight.png"
+    }
+   ]
+  ],
+  "s24.b092": [
+   [
+    {
+     "path": "/html/body/div[1]/section[24]/h2",
+     "field": "text",
+     "text": "Re-plotted against depth, the apparent split does not survive"
+    }
+   ]
+  ],
+  "s24.b093": [
+   [
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s24.b094": [
+   [
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/ul/li[1]",
+     "field": "text",
+     "text": "The same 28 runs, x-axis changed from model size to precedence depth."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/ul/li[2]",
+     "field": "text",
+     "text": "On F₁ (left) every "
+    },
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/ul/li[2]/span",
+     "field": "text",
+     "text": "|L| = 2"
+    },
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/ul/li[2]/span",
+     "field": "tail",
+     "text": " instance appears proven and no deeper one does — which is what prompted the hypothesis."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "The controlled test on slide 18 then refuted it. "
+    },
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "This figure is kept as the reason the test was run"
+    },
+    {
+     "path": "/html/body/div[1]/section[24]/div/div/ul/li[3]/strong",
+     "field": "tail",
+     "text": ", not as evidence for the claim."
+    }
+   ]
+  ],
+  "s24.b095": [
+   [
+    {
+     "path": "/html/body/div[1]/section[24]/div/figure/figcaption",
+     "field": "text",
+     "text": "Gap against precedence depth, both objectives, 600 s budget. "
+    },
+    {
+     "path": "/html/body/div[1]/section[24]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-22_2154_scaling_gap_vs_levels.png"
+    }
+   ]
+  ],
+  "s25.b096": [
+   [
+    {
+     "path": "/html/body/div[1]/section[25]/p",
+     "field": "text",
+     "text": "QUALITY AND INTEGRITY"
+    }
+   ]
+  ],
+  "s25.b097": [
+   [
+    {
+     "path": "/html/body/div[1]/section[25]/h1",
+     "field": "text",
+     "text": "What we actually have"
+    }
+   ]
+  ],
+  "s26.b098": [
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/h2",
+     "field": "text",
+     "text": "The schedules are already within 0.06 % of a provable floor"
+    }
+   ]
+  ],
+  "s26.b099": [
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[1]/div[1]/span[1]",
+     "field": "text",
+     "text": "0.060 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[1]/div[1]/span[2]",
+     "field": "text",
+     "text": "M8/L4 — max distance from optimal"
+    }
+   ]
+  ],
+  "s26.b100": [
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[1]/div[2]/span[1]",
+     "field": "text",
+     "text": "0.099 %"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[1]/div[2]/span[2]",
+     "field": "text",
+     "text": "M6/L3 — max distance from optimal"
+    }
+   ]
+  ],
+  "s26.b101": [
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[1]/div[3]/span[1]",
+     "field": "text",
+     "text": "5.57"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[1]/div[3]/span[2]",
+     "field": "text",
+     "text": "Max possible saving at M8/L4 [EUR]"
+    }
+   ]
+  ],
+  "s26.b102": [
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "These are ceilings, not estimates."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/ul/li[1]/span",
+     "field": "text",
+     "text": "Incumbent 9 205.566 against a hand-derived floor of 9 200 — no schedule can cost less"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Gap ≠ quality."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/ul/li[2]/span",
+     "field": "text",
+     "text": "M2/L2 baseline found cost 3 855.20 — exactly the value the strengthened model proved optimal — yet reported a 3.69 % gap"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "Caution for F₂."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/ul/li[3]/span",
+     "field": "text",
+     "text": "Its analytic bound is loose: proven-optimal runs still show 14–19 % against it. For F₂ that distance measures bound looseness, not suboptimality"
+    }
+   ]
+  ],
+  "s26.b103": [
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[2]/span",
+     "field": "text",
+     "text": "WHAT THIS MEANS FOR PHASE 2B"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[26]/div/div[2]/span",
+     "field": "tail",
+     "text": "A metaheuristic does not need to beat exact solution on quality. The exact solver cannot certify the schedules it already has."
+    }
+   ]
+  ],
+  "s27.b104": [
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/h2",
+     "field": "text",
+     "text": "Two different failures both read as a 100 % gap"
+    }
+   ]
+  ],
+  "s27.b105": [
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/h4",
+     "field": "text",
+     "text": "(a) No feasible solution found"
+    }
+   ]
+  ],
+  "s27.b106": [
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/ul/li[1]",
+     "field": "text",
+     "text": "M14/L5, F₁, baseline. Terminated "
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/ul/li[1]/code",
+     "field": "text",
+     "text": "intermediateNonInteger"
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/ul/li[1]/code",
+     "field": "tail",
+     "text": " with an infinite upper bound."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/ul/li[2]",
+     "field": "text",
+     "text": "The 100 % is an artefact of an unbounded numerator."
+    }
+   ]
+  ],
+  "s27.b107": [
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/div/span[1]",
+     "field": "text",
+     "text": "INVALID RECORD, QUARANTINED"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/div/span[1]",
+     "field": "tail",
+     "text": "That run logged "
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/div/span[2]",
+     "field": "text",
+     "text": "F₁ = 7 338.42"
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/div/span[2]",
+     "field": "tail",
+     "text": " against an analytic lower bound of "
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/div/strong",
+     "field": "text",
+     "text": "13 700"
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[1]/div/strong",
+     "field": "tail",
+     "text": " — impossible for a feasible schedule. The value was read from an unfinished relaxation and must never be quoted. It is now detected automatically."
+    }
+   ]
+  ],
+  "s27.b108": [
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/h4",
+     "field": "text",
+     "text": "(b) Lower bound collapsed to zero"
+    }
+   ]
+  ],
+  "s27.b109": [
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/ul/li[1]",
+     "field": "text",
+     "text": "M8/L4, M10/L4, M14/L5 under F₂, baseline formulation."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/ul/li[2]",
+     "field": "text",
+     "text": "Schedules of 20.25, 11.50 and 16.75 days were found against bounds of 0.000, 0.013 and 0.000."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/ul/li[3]",
+     "field": "text",
+     "text": "The incumbent is real; the "
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/ul/li[3]/strong",
+     "field": "text",
+     "text": "bound"
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/ul/li[3]/strong",
+     "field": "tail",
+     "text": " is worthless."
+    }
+   ]
+  ],
+  "s27.b110": [
+   [
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/p",
+     "field": "text",
+     "text": "Also worth stating: at M10/L4 the "
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/p/em",
+     "field": "text",
+     "text": "baseline"
+    },
+    {
+     "path": "/html/body/div[1]/section[27]/div/div[2]/p/em",
+     "field": "tail",
+     "text": " found a better F₂ incumbent (11.50) than the strengthened model (12.00). Neither is proven, so nothing is contradicted — but the strengthening is not uniformly better on the primal side."
+    }
+   ]
+  ],
+  "s28.b111": [
+   [
+    {
+     "path": "/html/body/div[1]/section[28]/p",
+     "field": "text",
+     "text": "CONCLUSION"
+    }
+   ]
+  ],
+  "s28.b112": [
+   [
+    {
+     "path": "/html/body/div[1]/section[28]/h1",
+     "field": "text",
+     "text": "The case for metaheuristics"
+    }
+   ]
+  ],
+  "s29.b113": [
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/h2",
+     "field": "text",
+     "text": "The argument is a closed chain"
+    }
+   ]
+  ],
+  "s29.b114": [
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[1]/strong",
+     "field": "text",
+     "text": "\"Did you tighten the formulation first?\""
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[1]/span",
+     "field": "text",
+     "text": "Bound 5 743.7 → 9 200.0, then equal to the analytic bound. Provably nothing left to gain from bounding"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[2]/strong",
+     "field": "text",
+     "text": "\"Did you allow enough time?\""
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[2]/span",
+     "field": "text",
+     "text": "Doubling the budget changed bound, incumbent and gap by zero"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[3]/strong",
+     "field": "text",
+     "text": "\"Is the instance genuinely hard?\""
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[3]/span",
+     "field": "text",
+     "text": "It has 8 module types. The real structure has 216. Certification fails at roughly 1/27 of scale"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[4]/strong",
+     "field": "text",
+     "text": "\"What is lost by abandoning exactness?\""
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/ol/li[4]/span",
+     "field": "text",
+     "text": "Almost nothing — solutions are within 0.06–0.10 % of a provable floor. Only the certificate is lost, and it is unobtainable anyway"
+    }
+   ]
+  ],
+  "s29.b115": [
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/div/span",
+     "field": "text",
+     "text": "METHODOLOGICAL CONTRIBUTION · [NOVEL CANDIDATE]"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[29]/div/div/span",
+     "field": "tail",
+     "text": "Time-to-proven-optimality "
+    },
+    {
+     "path": "/html/body/div[1]/section[29]/div/div/strong",
+     "field": "text",
+     "text": "conflates problem hardness with formulation quality."
+    },
+    {
+     "path": "/html/body/div[1]/section[29]/div/div/strong",
+     "field": "tail",
+     "text": " Reporting both formulations against solver-independent analytic bounds separates them. Before the strengthening this model reported 37.8 % and 80.5 % gaps and looked intractable — the incumbents were within 0.51 % and 16.1 % of provable bounds. Almost the entire gap was artefact."
+    }
+   ]
+  ],
+  "s30.b116": [
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/h2",
+     "field": "text",
+     "text": "What the argument does not cover"
+    }
+   ]
+  ],
+  "s30.b117": [
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "One solver."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[1]/span",
+     "field": "text",
+     "text": "All results are CBC. A commercial solver would likely move the frontier — though it would need to move it 27× in module count, and zero progress between 600 s and 1200 s suggests the obstacle is not constant-factor. This is honest, not proof"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Synthetic instances."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[2]/span",
+     "field": "text",
+     "text": "Real schema and structural shape, not the real numerical character. Difficulty on real data may differ"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "Nine instances, one seed each."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[3]/span",
+     "field": "text",
+     "text": "The bound-attainment mechanism explains all of them and is contradicted by none, but is not established"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[4]/strong",
+     "field": "text",
+     "text": "Budget tested to 1200 s only."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[4]/span",
+     "field": "text",
+     "text": "Doubling does not help; no claim that nothing would"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[5]/strong",
+     "field": "text",
+     "text": "Single-objective results only."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/ul/li[5]/span",
+     "field": "text",
+     "text": "No Pareto front in this phase"
+    }
+   ]
+  ],
+  "s30.b118": [
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/div/div/span",
+     "field": "text",
+     "text": "STATED, NOT BURIED"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[30]/div/div/div/span",
+     "field": "tail",
+     "text": "Every one of these appears in the Threats to Validity section of "
+    },
+    {
+     "path": "/html/body/div[1]/section[30]/div/div/div/code",
+     "field": "text",
+     "text": "report/phase2a_report.pdf"
+    },
+    {
+     "path": "/html/body/div[1]/section[30]/div/div/div/code",
+     "field": "tail",
+     "text": ". A flagged assumption is cheap now and expensive in the defence."
+    }
+   ]
+  ],
+  "s31.b119": [
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/h2",
+     "field": "text",
+     "text": "Three decisions I need"
+    }
+   ]
+  ],
+  "s31.b120": [
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/ol/li[1]/strong",
+     "field": "text",
+     "text": "Is Phase 2a closed?"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/ol/li[1]/span",
+     "field": "text",
+     "text": "(a) Accept the evidence and open Phase 2b now · (b) Name the specific experiment that would change your mind, and I run it first"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/ol/li[2]/strong",
+     "field": "text",
+     "text": "Is CBC-only acceptable, or does the thesis need a commercial-solver control?"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/ol/li[2]/span",
+     "field": "text",
+     "text": "(a) CBC only, argue the limitation in Threats to Validity · (b) Gurobi/CPLEX academic licence and re-run the ladder — roughly one week"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/ol/li[3]/strong",
+     "field": "text",
+     "text": "How much weight should the bound-attainment finding carry?"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/ol/li[3]/span",
+     "field": "text",
+     "text": "(a) Report it as an observed mechanism and leave it · (b) Design the controlled experiment that would establish it — adds scope, may be the more publishable half"
+    }
+   ]
+  ],
+  "s31.b121": [
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/div/span",
+     "field": "text",
+     "text": "MY RECOMMENDATION"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[31]/div/div/strong",
+     "field": "text",
+     "text": "1(a), 2(a), 3(a)."
+    },
+    {
+     "path": "/html/body/div[1]/section[31]/div/div/strong",
+     "field": "tail",
+     "text": " The chain on slide 23 already survives the three obvious objections. A commercial-solver control would strengthen the limitation paragraph but is unlikely to change the conclusion, and Phase 2b is where the remaining thesis risk actually sits."
+    }
+   ]
+  ],
+  "s32.b122": [
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/h2",
+     "field": "text",
+     "text": "Phase 2b, and why Phase 2a was worth running"
+    }
+   ]
+  ],
+  "s32.b123": [
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/ol/li[1]/strong",
+     "field": "text",
+     "text": "Encode the schedule for pymoo."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/ol/li[1]/span",
+     "field": "text",
+     "text": "NSGA-II or MOEA/D; constraints by repair or penalty"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/ol/li[2]/strong",
+     "field": "text",
+     "text": "Calibrate against proven optima."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/ol/li[2]/span",
+     "field": "text",
+     "text": "M2/L2, M3/L3, M4/L2, M8/L2 — four instances where the true optimum is known exactly"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/ol/li[3]/strong",
+     "field": "text",
+     "text": "Compare against near-optimal incumbents."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/ol/li[3]/span",
+     "field": "text",
+     "text": "M6/L3, M8/L4, M10/L4, using analytic bounds as an independent yardstick"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/ol/li[4]/strong",
+     "field": "text",
+     "text": "Scale to 216 modules and produce the bi-objective front."
+    }
+   ]
+  ],
+  "s32.b124": [
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/div/div/span",
+     "field": "text",
+     "text": "THE PAYOFF OF THE EXACT PHASE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/div/div/span",
+     "field": "tail",
+     "text": "Four instances with a "
+    },
+    {
+     "path": "/html/body/div[1]/section[32]/div/div/div/strong",
+     "field": "text",
+     "text": "proven"
+    },
+    {
+     "path": "/html/body/div[1]/section[32]/div/div/div/strong",
+     "field": "tail",
+     "text": " optimum, and analytic bounds that stay valid at any size. Without them a metaheuristic has nothing to be measured against — \"it found a good schedule\" would be unfalsifiable."
+    }
+   ]
+  ],
+  "s32.b125": [
+   [
+    {
+     "path": "/html/body/div[1]/section[32]/div/div/p/code",
+     "field": "text",
+     "text": "src/bounds.py"
+    },
+    {
+     "path": "/html/body/div[1]/section[32]/div/div/p/code",
+     "field": "tail",
+     "text": " is retained throughout Phase 2b for exactly this reason."
+    }
+   ]
+  ]
+ }
+}

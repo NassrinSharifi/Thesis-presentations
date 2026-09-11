@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thesis Presentation System — component preview</title>
+<link rel="stylesheet" href="deck.css">
+<style>
+  /* Preview chrome only. Not part of the design system. */
+  .pv { max-width: 1160px; margin: 0 auto; padding: 48px 32px 96px; background: var(--c-paper); }
+  .pv h1 { font-size: var(--fs-title); }
+  .pv section { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--c-rule); }
+  .pv h3 { margin-bottom: 16px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .sw { border: 1px solid var(--c-rule); border-radius: var(--radius-md); overflow: hidden; }
+  .sw .chipbox { height: 60px; }
+  .sw .meta { padding: 8px 10px; font-size: var(--fs-xs); }
+  .sw .meta code { font-size: 11px; background: none; padding: 0; }
+  .typerow { display: flex; align-items: baseline; gap: 16px; border-bottom: 1px dotted var(--c-rule); padding: 10px 0; }
+  .typerow .tag { font-size: var(--fs-xs); color: var(--c-ink-faint); font-family: var(--font-mono); width: 120px; flex: 0 0 auto; }
+  .spacerow { display: flex; align-items: center; gap: 16px; padding: 5px 0; }
+  .spacerow .bar { background: var(--c-accent); height: 14px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="pv">
+
+  <p class="eyebrow">Design system</p>
+  <h1>Component preview</h1>
+  <p class="lede">
+    Everything a deck may use. Generated from
+    <code>tokens.json</code> — rebuild with
+    <code>python _tools/build_tokens.py</code>.
+    If a deck needs something that is not on this page, add it to the system
+    rather than styling it inline.
+  </p>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Color</h3>
+    <div class="swatches">
+      <div class="sw"><div class="chipbox" style="background:var(--c-ink)"></div>       <div class="meta">ink<br><code>--c-ink</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-ink-muted)"></div> <div class="meta">ink muted<br><code>--c-ink-muted</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-ink-faint)"></div> <div class="meta">ink faint<br><code>--c-ink-faint</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-paper-alt)"></div> <div class="meta">paper alt<br><code>--c-paper-alt</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-rule)"></div>      <div class="meta">rule<br><code>--c-rule</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-accent)"></div>    <div class="meta">accent<br><code>--c-accent</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-accent-deep)"></div><div class="meta">accent deep<br><code>--c-accent-deep</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-accent-soft)"></div><div class="meta">accent soft<br><code>--c-accent-soft</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-positive)"></div>  <div class="meta">positive<br><code>--c-positive</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-caution)"></div>   <div class="meta">caution<br><code>--c-caution</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--c-negative)"></div>  <div class="meta">negative<br><code>--c-negative</code></div></div>
+    </div>
+
+    <h4 style="margin-top:28px">Chart categorical — use in this order</h4>
+    <div class="swatches">
+      <div class="sw"><div class="chipbox" style="background:var(--chart-1)"></div><div class="meta"><code>--chart-1</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--chart-2)"></div><div class="meta"><code>--chart-2</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--chart-3)"></div><div class="meta"><code>--chart-3</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--chart-4)"></div><div class="meta"><code>--chart-4</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--chart-5)"></div><div class="meta"><code>--chart-5</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--chart-6)"></div><div class="meta"><code>--chart-6</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--chart-7)"></div><div class="meta"><code>--chart-7</code></div></div>
+      <div class="sw"><div class="chipbox" style="background:var(--chart-8)"></div><div class="meta"><code>--chart-8</code></div></div>
+    </div>
+    <p class="sm muted" style="margin-top:12px">
+      Same values drive <code>thesis_slides.mplstyle</code>, so matplotlib figures
+      exported from the repo already match.
+    </p>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Type scale</h3>
+    <div class="typerow"><span class="tag">--fs-display</span><span style="font-size:var(--fs-display);font-weight:var(--fw-bold);letter-spacing:var(--ls-tight)">Title slide</span></div>
+    <div class="typerow"><span class="tag">--fs-title</span><span style="font-size:var(--fs-title);font-weight:var(--fw-semibold)">Slide heading</span></div>
+    <div class="typerow"><span class="tag">--fs-head</span><span style="font-size:var(--fs-head);font-weight:var(--fw-semibold)">Sub-heading</span></div>
+    <div class="typerow"><span class="tag">--fs-sub</span><span style="font-size:var(--fs-sub)">Lede / emphasis line</span></div>
+    <div class="typerow"><span class="tag">--fs-body</span><span style="font-size:var(--fs-body)">Body copy — the floor for anything projected</span></div>
+    <div class="typerow"><span class="tag">--fs-sm</span><span style="font-size:var(--fs-sm)">Secondary, table cells, sub-bullets</span></div>
+    <div class="typerow"><span class="tag">--fs-xs</span><span style="font-size:var(--fs-xs)">Captions, footers, provenance</span></div>
+    <div class="typerow"><span class="tag">.serif</span><span class="serif" style="font-size:var(--fs-sub)">Serif — pull quotes and the title subtitle only</span></div>
+    <div class="typerow"><span class="tag">.mono</span><span class="mono" style="font-size:var(--fs-sub)">GridshellMILP.assembly_time_window()</span></div>
+    <div class="typerow"><span class="tag">.math</span><span class="math" style="font-size:var(--fs-sub)">I<sup>F</sup><sub>m,t</sub> ≥ 0 ∀ m ∈ 𝓜, t ∈ 𝓣</span></div>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Spacing — 4px grid</h3>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s1 · 4</span><span class="bar" style="width:4px"></span></div>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s2 · 8</span><span class="bar" style="width:8px"></span></div>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s3 · 12</span><span class="bar" style="width:12px"></span></div>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s4 · 16</span><span class="bar" style="width:16px"></span></div>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s5 · 24</span><span class="bar" style="width:24px"></span></div>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s6 · 32</span><span class="bar" style="width:32px"></span></div>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s7 · 48</span><span class="bar" style="width:48px"></span></div>
+    <div class="spacerow"><span class="tag mono xs" style="width:120px">--sp-s8 · 64</span><span class="bar" style="width:64px"></span></div>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Callouts</h3>
+    <div class="stack">
+      <div class="callout"><span class="label">Key claim</span>The default. Use it for the one sentence the slide exists to deliver.</div>
+      <div class="callout callout--positive"><span class="label">Verified</span>A result that holds, with the artifact behind it named.</div>
+      <div class="callout callout--caution"><span class="label">Assumption</span>Declared scope limits and flagged modelling assumptions. Declare them yourself.</div>
+      <div class="callout callout--negative"><span class="label">Blocker</span>Something that stops progress and needs a decision.</div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Stat tiles</h3>
+    <div class="stats">
+      <div class="stat"><span class="value">—</span><span class="label">Neutral measure</span></div>
+      <div class="stat stat--positive"><span class="value">—</span><span class="label">Improvement</span></div>
+      <div class="stat stat--caution"><span class="value">—</span><span class="label">Gap remaining</span></div>
+      <div class="stat stat--negative"><span class="value">—</span><span class="label">Regression</span></div>
+    </div>
+    <p class="sm muted" style="margin-top:12px">Values use tabular figures and always carry a unit.</p>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Chips</h3>
+    <div class="row">
+      <span class="chip">Neutral</span>
+      <span class="chip chip--done">Done</span>
+      <span class="chip chip--wip">In progress</span>
+      <span class="chip chip--blocked">Blocked</span>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Lists</h3>
+    <div class="cols cols--2">
+      <ul class="bullets">
+        <li><strong>Bulleted claim.</strong><span class="sub">The sub-line carries the evidence or the qualifier.</span></li>
+        <li><strong>Second claim.</strong><span class="sub">Keep the bold half short enough to scan.</span></li>
+      </ul>
+      <ol class="bullets">
+        <li><strong>Ordered step.</strong><span class="sub">Use when sequence matters — process stages, decisions to take in order.</span></li>
+        <li><strong>Second step.</strong><span class="sub">Numbers are accent-colored and tabular.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Table</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Run</th><th>Objective</th><th class="num">Value</th><th class="num">Gap</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Single objective</td><td>C</td><td class="num">—</td><td class="num">—</td><td><span class="chip chip--done">Verified</span></td></tr>
+          <tr><td>Single objective</td><td>T</td><td class="num">—</td><td class="num">—</td><td><span class="chip chip--done">Verified</span></td></tr>
+          <tr class="is-key"><td>Weighted sum, λ = 0.5</td><td>C, T</td><td class="num">—</td><td class="num">—</td><td><span class="chip chip--wip">Running</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sm muted" style="margin-top:12px"><code>tr.is-key</code> marks the row the slide is actually about.</p>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Code</h3>
+    <pre><code>model.inventory_balance_factory = Constraint(
+    model.M, model.T, rule=_inventory_balance_factory)</code></pre>
+    <p class="sm muted" style="margin-top:12px">
+      Cite symbol names in prose, not line numbers — they survive refactors.
+    </p>
+  </section>
+
+  <!-- ------------------------------------------------------------ -->
+  <section>
+    <h3>Column layouts</h3>
+    <div class="stack">
+      <div class="cols cols--2" style="min-height:70px">
+        <div style="background:var(--c-paper-alt);padding:12px" class="sm mono">.cols--2</div>
+        <div style="background:var(--c-paper-alt);padding:12px" class="sm mono">1fr 1fr</div>
+      </div>
+      <div class="cols cols--2-3" style="min-height:70px">
+        <div style="background:var(--c-paper-alt);padding:12px" class="sm mono">.cols--2-3</div>
+        <div style="background:var(--c-accent-soft);padding:12px" class="sm mono">figure side — results slides</div>
+      </div>
+      <div class="cols cols--3-2" style="min-height:70px">
+        <div style="background:var(--c-accent-soft);padding:12px" class="sm mono">.cols--3-2 — content side</div>
+        <div style="background:var(--c-paper-alt);padding:12px" class="sm mono">aside</div>
+      </div>
+      <div class="cols cols--3" style="min-height:70px">
+        <div style="background:var(--c-paper-alt);padding:12px" class="sm mono">.cols--3</div>
+        <div style="background:var(--c-paper-alt);padding:12px" class="sm mono">·</div>
+        <div style="background:var(--c-paper-alt);padding:12px" class="sm mono">·</div>
+      </div>
+    </div>
+  </section>
+
+  <p class="xs faint" style="margin-top:64px">
+    Thesis Presentation System v1.0.0 · light-committed · 1280×720 · aspectratio=169
+  </p>
+
+</div>
+</body>
+</html>

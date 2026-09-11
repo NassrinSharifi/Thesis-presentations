@@ -1,0 +1,34 @@
+{
+  "$comment": "Project settings for the thesis presentations scaffold. additionalDirectories is the connection: starting Claude Code in this folder gives it read access to the Obsidian vault and the code repo with no /add-dir step. Committed to git — machine-local overrides belong in settings.local.json.",
+
+  "permissions": {
+    "additionalDirectories": [
+      "D:\\thesis-vault",
+      "D:\\My_Python_Projects\\Thesis"
+    ],
+    "allow": [
+      "Bash(python _tools/*)",
+      "Bash(python \"_tools/*\")",
+      "Bash(latexmk:*)",
+      "Bash(pdflatex:*)",
+      "Bash(dvisvgm:*)",
+      "Bash(rtk ls:*)",
+      "Bash(rtk read:*)",
+      "Bash(rtk grep:*)",
+      "Bash(rtk find:*)",
+      "Bash(rtk git status)",
+      "Bash(rtk git log:*)",
+      "Bash(rtk git diff:*)",
+      "Bash(git -C \"D:\\My_Python_Projects\\Thesis\" status)",
+      "Bash(git -C \"D:\\My_Python_Projects\\Thesis\" rev-parse:*)",
+      "Bash(git -C \"D:\\My_Python_Projects\\Thesis\" log:*)"
+    ],
+    "deny": [
+      "Write(D:\\My_Python_Projects\\Thesis\\**)",
+      "Edit(D:\\My_Python_Projects\\Thesis\\**)",
+      "Write(D:\\thesis-vault\\**)",
+      "Edit(D:\\thesis-vault\\**)"
+    ],
+    "$comment_deny": "The vault and the repo are READ-ONLY from a presentation session. A deck consumes research; it must never silently rewrite it. Drop a specific path out of deny when you genuinely want Claude to write a meeting note back into the vault."
+  }
+}

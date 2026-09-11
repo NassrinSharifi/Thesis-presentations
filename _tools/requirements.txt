@@ -1,0 +1,15 @@
+# Python packages the tools need.
+#
+#     python -m pip install -r _tools/requirements.txt
+#
+# Only the PowerPoint lane has dependencies; build_tokens.py, new_deck.py,
+# pull_figures.py and bundle.py are standard library only, so an HTML or
+# Beamer deck still builds on a machine with none of this installed.
+python-pptx>=1.0        # writes deck.pptx and the generated theme; pulls in lxml + Pillow
+
+pymupdf                 # OPTIONAL: converts a legacy SVG equation to PNG so
+                        # decks built before the PowerPoint lane still export
+
+# Not pip-installable, and only the lanes that need them:
+#   latex, dvisvgm, dvipng   MiKTeX  -> tex2svg.py (dvipng makes the .pptx math)
+#   latexmk, pdflatex        MiKTeX  -> the Beamer lane

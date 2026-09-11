@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 2a — Closing: The Case for Metaheuristics</title>
+<!-- Resolved and inlined by _tools/bundle.py. Leave this tag alone. -->
+<link rel="stylesheet" href="../_design-system/deck.css">
+</head>
+<body>
+
+<!--
+  ==================================================================
+  Phase 2a — Closing: The Case for Metaheuristics — 2026-08-23
+  ==================================================================
+
+  EDIT THIS FILE. Publish deck.build.html.
+
+    python _tools/bundle.py 2026-08-23_phase2a-closing
+
+  Every number here comes from results/experiment_log.jsonl (47 runs) and
+  matches report/phase2a_report.pdf. Figure provenance: figures/SOURCES.md.
+
+  Comprehensive deck by request — the full Phase 2a record. The argument
+  itself is slides 23-26; everything before is evidence.
+-->
+
+<div class="deck">
+
+<!-- ============================================================ 1 -->
+<section class="slide slide--title" data-n="" data-foot="">
+  <p class="eyebrow">Phase 2a — closing · 23 August 2026</p>
+  <h1>Exact solution fails at 1/27 of the target size</h1>
+  <p class="lede serif">
+    Multi-objective optimization of the construction process of
+    prefabricated steel gridshells
+  </p>
+  <p class="sm muted" style="margin-top:var(--sp-s6)">
+    Nassrin Sharifi<br>
+    <span class="faint">Model verification via Pyomo + CBC · 9 instances · 47 logged runs</span>
+  </p>
+</section>
+
+<div class="notes">
+  Open with the claim, not the recap. The whole deck defends the title.
+  If the meeting runs short: title → slide 14 → slides 23-26.
+</div>
+
+<!-- ============================================================ 2 -->
+<section class="slide" data-n="2" data-foot="Phase 2a — Closing">
+  <h2>Five stages, 216 module types, two competing objectives</h2>
+  <div class="body cols cols--3-2">
+    <ul class="bullets">
+      <li>
+        <strong>Factory: cutting.</strong>
+        <span class="sub">Production lines cut steel plates; plates held in factory inventory</span>
+      </li>
+      <li>
+        <strong>Factory: module assembly.</strong>
+        <span class="sub">Welders assemble plates into modules; no precedence between modules here</span>
+      </li>
+      <li>
+        <strong>Path A transport.</strong>
+        <span class="sub">Trucks, factory → warehouse, minimum load per truck</span>
+      </li>
+      <li>
+        <strong>Path B transport.</strong>
+        <span class="sub">Trucks, warehouse → site. No direct factory → site shipping</span>
+      </li>
+      <li>
+        <strong>On-site assembly.</strong>
+        <span class="sub">Level by level within a slice, slice after slice, crane-gated</span>
+      </li>
+    </ul>
+    <div class="stack">
+      <div class="callout">
+        <span class="label">The structure</span>
+        216 module types, 2 symmetrical half-slices, 4 edges per module.
+        Deterministic, daily resolution.
+      </div>
+      <div class="row">
+        <span class="chip chip--done">Formulation</span>
+        <span class="chip chip--done">Implementation</span>
+        <span class="chip chip--done">Verification</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="slide" data-n="3" data-foot="Phase 2a — Closing">
+  <h2>The model is a MILP with 31 constraint families</h2>
+  <div class="body cols cols--2">
+    <div class="stack">
+      <h4>Sets and variables</h4>
+      <ul class="bullets sm">
+        <li>Modules <span class="math">𝓜</span>, plate groups <span class="math">𝓟</span>,
+            lines <span class="math">𝓛</span>, slices <span class="math">𝓚</span>,
+            days <span class="math">𝓣</span></li>
+        <li>Cutting quantities, plate and module inventories at three
+            locations, truck counts on both paths</li>
+        <li>Assembly day per <span class="math">(m, k)</span>; crew, welder
+            and crane levels per day</li>
+        <li>Every index set derived from the data file — nothing hardcoded</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <h4>Constraints</h4>
+      <ul class="bullets sm">
+        <li><strong>C1–C31.</strong> Inventory balances, truck capacity and
+            minimum load, cumulative effort pools, resource caps</li>
+        <li><strong>C23.</strong> Level precedence within a slice</li>
+        <li><strong>C24.</strong> Slice 2 cannot start until slice 1 completes
+            <span class="sub">flagged for relaxation in the Decision Log</span></li>
+        <li><strong>VI1–VI10.</strong> Valid inequalities, plus precedence
+            time windows (MOD-11)</li>
+      </ul>
+      <div class="callout callout--positive">
+        <span class="label">Verification</span>
+        26 independent constraint checks, re-derived from raw variable
+        values. Every run reported here passes all 26.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="slide" data-n="4" data-foot="Phase 2a — Closing">
+  <h2>Two objectives, solved separately in this phase</h2>
+  <div class="body cols cols--2">
+    <div class="stack">
+      <h4>F₁ — total cost <span class="faint">[EUR]</span></h4>
+      <ul class="bullets sm">
+        <li>Production lines, welders, trucks on both paths, assembly crew</li>
+        <li>Crane operations and cutting setups</li>
+        <li>Holding cost per m³ per day in all three inventories</li>
+      </ul>
+      <h4 style="margin-top:var(--sp-s5)">F₂ — weighted duration <span class="faint">[days]</span></h4>
+      <ul class="bullets sm">
+        <li>Weighted sum of factory, warehouse and on-site spans</li>
+        <li>Weights <span class="math">α = (0.25, 0.25, 1.0)</span> — largest
+            on site; they are parameters, not constants</li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="callout callout--caution">
+        <span class="label">Scope decision, made this phase</span>
+        All scalarisation machinery — weighted sum and augmented
+        ε-constraint — has been removed from the project. A single
+        objective on an 8-module instance already cannot be certified;
+        building a front from many such solves compounds a cost that is
+        not payable.
+      </div>
+      <p class="sm muted">
+        Pareto-front approximation moves entirely to <strong>Phase 2b</strong>,
+        with metaheuristics. Both objectives remain fully defined.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ § -->
+<section class="slide slide--section" data-n="" data-foot="">
+  <p class="eyebrow">Method</p>
+  <h1>How the question was tested</h1>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="slide" data-n="5" data-foot="Phase 2a — Closing">
+  <h2>Phase 2a asked one question, and the answer is no</h2>
+  <div class="body stack">
+    <div class="callout">
+      <span class="label">The question</span>
+      Can this MILP be solved to <strong>proven optimality</strong> by an
+      exact solver — and if not, why not? "Use metaheuristics" is only a
+      defensible decision if the exact route is shown to fail for reasons
+      that survive scrutiny.
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <span class="value">9</span>
+        <span class="label">Instances, 2–14 module types</span>
+      </div>
+      <div class="stat">
+        <span class="value">47</span>
+        <span class="label">Logged solver runs</span>
+      </div>
+      <div class="stat stat--negative">
+        <span class="value">4</span>
+        <span class="label">Module types where proof stops</span>
+      </div>
+    </div>
+    <ul class="bullets sm">
+      <li><strong>Controlled design.</strong>
+        <span class="sub">Baseline and strengthened formulations run side by side, identical budgets, identical gap targets</span></li>
+      <li><strong>Solver-independent yardstick.</strong>
+        <span class="sub">Analytic lower bounds derived by hand in <code>src/bounds.py</code>, never read from the solver</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="slide" data-n="6" data-foot="Phase 2a — Closing">
+  <h2>Four optimum-preserving changes define the strengthened model</h2>
+  <div class="body cols cols--3-2">
+    <ul class="bullets">
+      <li>
+        <strong>C26 disaggregated.</strong>
+        <span class="sub">Crane linking moved from an aggregated big-M form to <span class="math">x<sub>mkt</sub> ≤ w<sub>t</sub></span> per module and day</span>
+      </li>
+      <li>
+        <strong>Inventories declared continuous.</strong>
+        <span class="sub">Integrality is implied by the balance equations — branching on them was wasted. 468 integer variables removed</span>
+      </li>
+      <li>
+        <strong>Precedence time windows.</strong>
+        <span class="sub">Assignments precedence makes impossible are fixed to zero before the solve</span>
+      </li>
+      <li>
+        <strong>Ten valid inequalities.</strong>
+        <span class="sub">VI1–VI7 on the cost side, VI8–VI10 on the schedule side</span>
+      </li>
+    </ul>
+    <div class="stack">
+      <div class="callout callout--positive">
+        <span class="label">Why the baseline still exists</span>
+        Both variants have the same optimum. The baseline is kept only so
+        the effect of the strengthening can be <em>measured</em> — it is
+        the control that answers <em>"did you tighten your formulation
+        first?"</em>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ § -->
+<section class="slide slide--section" data-n="" data-foot="">
+  <p class="eyebrow">Results</p>
+  <h1>Where exact solution breaks down</h1>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="slide" data-n="7" data-foot="Phase 2a — Closing">
+  <h2>The strengthening works — the bound rises 60 %</h2>
+  <div class="body stack">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Instance</th>
+            <th class="num">Base LB</th>
+            <th class="num">Tight LB</th>
+            <th class="num">Analytic LB</th>
+            <th class="num">Base gap</th>
+            <th class="num">Tight gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M2/L2</td><td class="num">3 712.8</td><td class="num">3 855.2</td><td class="num">3 850</td><td class="num">3.69 %</td><td class="num">0.000 %</td></tr>
+          <tr><td>M3/L3</td><td class="num">3 682.7</td><td class="num">5 224.8</td><td class="num">5 200</td><td class="num">32.00 %</td><td class="num">3.514 %</td></tr>
+          <tr><td>M4/L2</td><td class="num">3 305.2</td><td class="num">4 654.0</td><td class="num">4 650</td><td class="num">29.06 %</td><td class="num">0.000 %</td></tr>
+          <tr><td>M6/L3</td><td class="num">4 526.4</td><td class="num">6 750.1</td><td class="num">6 750</td><td class="num">38.31 %</td><td class="num">0.097 %</td></tr>
+          <tr class="is-key"><td>M8/L4</td><td class="num">5 743.7</td><td class="num">9 200.0</td><td class="num">9 200</td><td class="num">40.77 %</td><td class="num">0.060 %</td></tr>
+          <tr><td>M10/L4</td><td class="num">6 701.9</td><td class="num">10 400.0</td><td class="num">10 400</td><td class="num">38.17 %</td><td class="num">0.548 %</td></tr>
+          <tr><td>M14/L5</td><td class="num">9 251.5</td><td class="num">13 700.0</td><td class="num">13 700</td><td class="num">n/a</td><td class="num">12.833 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--positive">
+      <span class="label">The line that matters</span>
+      From M6/L3 onward the strengthened bound <strong>equals the analytic
+      bound, digit for digit</strong>. The relaxation is as strong as hand
+      analysis can make it — so every failure after this is a failure of
+      <em>search</em>, not of <em>bounding</em>.
+    </div>
+    <p class="xs faint">
+      600 s budget, 0 % gap target · M14/L5 baseline found no feasible schedule, so no gap exists to report
+      <span class="src">results/experiment_log.jsonl</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="slide" data-n="8" data-foot="Phase 2a — Closing">
+  <h2>Proven optimality stops at four module types</h2>
+  <div class="body stack">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Instance</th>
+            <th class="num">Vars (base)</th>
+            <th class="num">Base time</th>
+            <th class="num">Base gap</th>
+            <th class="num">Vars (tight)</th>
+            <th class="num">Tight time</th>
+            <th class="num">Tight gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M2/L2</td><td class="num">616</td><td class="num">600 s</td><td class="num">3.693 %</td><td class="num">604</td><td class="num">76 s</td><td class="num">0.000 % ★</td></tr>
+          <tr><td>M3/L3</td><td class="num">912</td><td class="num">600 s</td><td class="num">32.001 %</td><td class="num">882</td><td class="num">600 s</td><td class="num">3.514 %</td></tr>
+          <tr><td>M4/L2</td><td class="num">1 004</td><td class="num">600 s</td><td class="num">29.062 %</td><td class="num">980</td><td class="num">132 s</td><td class="num">0.000 % ★</td></tr>
+          <tr><td>M6/L3</td><td class="num">1 566</td><td class="num">602 s</td><td class="num">38.308 %</td><td class="num">1 506</td><td class="num">600 s</td><td class="num">0.097 %</td></tr>
+          <tr><td>M8/L4</td><td class="num">2 304</td><td class="num">600 s</td><td class="num">40.770 %</td><td class="num">2 192</td><td class="num">602 s</td><td class="num">0.060 %</td></tr>
+          <tr><td>M10/L4</td><td class="num">2 868</td><td class="num">600 s</td><td class="num">38.170 %</td><td class="num">2 728</td><td class="num">600 s</td><td class="num">0.548 %</td></tr>
+          <tr><td>M14/L5</td><td class="num">4 592</td><td class="num">599 s</td><td class="num">no solution</td><td class="num">4 340</td><td class="num">602 s</td><td class="num">12.833 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sm muted">
+      <strong>★ = proven optimal.</strong> A time at 600 s means the budget was
+      exhausted. The baseline proves nothing on F₁ at any size; the
+      strengthened model proves nothing past four module types.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="slide" data-n="9" data-foot="Phase 2a — Closing">
+  <h2>F₂ transitions at six module types</h2>
+  <div class="body stack">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Instance</th>
+            <th class="num">Base time</th>
+            <th class="num">Base gap</th>
+            <th class="num">Tight time</th>
+            <th class="num">Tight gap</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M2/L2</td><td class="num">25 s</td><td class="num">0.000 % ★</td><td class="num">29 s</td><td class="num">0.000 % ★</td></tr>
+          <tr><td>M3/L3</td><td class="num">80 s</td><td class="num">0.000 % ★</td><td class="num">153 s</td><td class="num">0.000 % ★</td></tr>
+          <tr><td>M4/L2</td><td class="num">116 s</td><td class="num">0.000 % ★</td><td class="num">75 s</td><td class="num">0.000 % ★</td></tr>
+          <tr><td>M6/L3</td><td class="num">600 s</td><td class="num">21.878 %</td><td class="num">600 s</td><td class="num">3.846 %</td></tr>
+          <tr class="is-key"><td>M8/L4</td><td class="num">600 s</td><td class="num">LB = 0 †</td><td class="num">600 s</td><td class="num">17.073 %</td></tr>
+          <tr><td>M10/L4</td><td class="num">600 s</td><td class="num">LB ≈ 0 †</td><td class="num">600 s</td><td class="num">29.167 %</td></tr>
+          <tr><td>M14/L5</td><td class="num">600 s</td><td class="num">LB = 0 †</td><td class="num">600 s</td><td class="num">16.000 %</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--caution">
+      <span class="label">† Read these carefully</span>
+      A schedule <em>was</em> found in every one of them. The
+      <strong>lower bound</strong> collapsed to zero, so the reported gap
+      is meaningless — this is relaxation weakness, not solution quality,
+      and it is the clearest single piece of evidence for the strengthening.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 10 -->
+<section class="slide" data-n="10" data-foot="Phase 2a — Closing">
+  <h2>The strengthened model sits at the answer, unable to certify it</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li><strong>Green</strong> — strengthened. 0.06–0.55 % from M6 to M10.</li>
+        <li><strong>Blue</strong> — baseline. 29–41 % throughout.</li>
+        <li>Stars are proven optima; hollow circles gave up at the budget.</li>
+        <li>The red ✗ is not a 100 % gap — it is a run that never found a
+            feasible schedule.</li>
+        <li>Every point is labelled <span class="math">M<i>m</i>/L<i>ℓ</i></span>
+            — module types over precedence levels.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/2026-08-22_2153_F1_scaling_mip_gap_final_vs_nvariables.png"
+           alt="F1 final MIP gap against number of variables, baseline versus strengthened">
+      <figcaption>
+        F₁ optimality gap against model size, 600 s budget.
+        <span class="src">results/2026-08-22_2153_F1_scaling_mip_gap_final_vs_nvariables.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 11 -->
+<section class="slide" data-n="11" data-foot="Phase 2a — Closing">
+  <h2>Solve time here is the budget, not a measurement</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li>25 of 28 runs are pinned on the red limit line, so the
+            y-value is mostly the cap.</li>
+        <li>Read it as binary: <strong>stars solved, circles gave up.</strong></li>
+        <li>The baseline series is invisible because it lies exactly under
+            the limit line — it proved nothing at any size.</li>
+      </ul>
+      <div class="callout callout--caution">
+        <span class="label">Why this plot is weak on its own</span>
+        A saturated time axis cannot show a trend. The gap plots carry the
+        signal; this one shows only <em>which</em> instances finished.
+      </div>
+    </div>
+    <figure>
+      <img src="figures/2026-08-22_2153_F1_scaling_walltime_vs_nvariables.png"
+           alt="F1 wall-clock solve time against number of variables">
+      <figcaption>
+        F₁ solve time against model size, 600 s budget.
+        <span class="src">results/2026-08-22_2153_F1_scaling_walltime_vs_nvariables.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 12 -->
+<section class="slide" data-n="12" data-foot="Phase 2a — Closing">
+  <h2>The baseline's duration bound collapses to zero</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li>Red squares mark runs whose lower bound fell to ≈ 0 while a
+            real schedule was in hand.</li>
+        <li>Those points read 100 % but carry incumbents of 20.25, 11.50
+            and 16.75 days.</li>
+        <li>Green (strengthened) never collapses — its bound stays
+            meaningful at every size.</li>
+      </ul>
+      <div class="callout callout--positive">
+        <span class="label">This is the MOD-11 case in one figure</span>
+        The pre-strengthening root LP bound for F₂ was <strong>0.00</strong>.
+      </div>
+    </div>
+    <figure>
+      <img src="figures/2026-08-22_2154_F2_scaling_mip_gap_final_vs_nvariables.png"
+           alt="F2 final MIP gap against number of variables">
+      <figcaption>
+        F₂ optimality gap against model size, 600 s budget.
+        <span class="src">results/2026-08-22_2154_F2_scaling_mip_gap_final_vs_nvariables.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 13 -->
+<section class="slide" data-n="13" data-foot="Phase 2a — Closing">
+  <h2>F₂ hardness tracks instance size, unlike F₁</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li>Both variants prove optimality up to M4/L2, then both stop at
+            M6/L3.</li>
+        <li>The transition is the same for baseline and strengthened —
+            F₂ difficulty is driven by size.</li>
+        <li>F₁ behaves differently (slide 18), which is what makes the
+            two objectives worth reporting separately.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/2026-08-22_2154_F2_scaling_walltime_vs_nvariables.png"
+           alt="F2 wall-clock solve time against number of variables">
+      <figcaption>
+        F₂ solve time against model size, 600 s budget.
+        <span class="src">results/2026-08-22_2154_F2_scaling_walltime_vs_nvariables.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ § -->
+<section class="slide slide--section" data-n="" data-foot="">
+  <p class="eyebrow">The decisive experiment</p>
+  <h1>Does more time help? No.</h1>
+</section>
+
+<!-- ============================================================ 14 -->
+<section class="slide" data-n="14" data-foot="Phase 2a — Closing">
+  <h2>Doubling the time budget changed the result by nothing</h2>
+  <div class="body stack">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Instance / Obj.</th>
+            <th>Variant</th>
+            <th class="num">Gap 600 s</th>
+            <th class="num">Gap 1200 s</th>
+            <th class="num">LB 600 s</th>
+            <th class="num">LB 1200 s</th>
+            <th class="num">Incumbent 600 s</th>
+            <th class="num">Incumbent 1200 s</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M6/L3 F₁</td><td>base</td><td class="num">38.3075 %</td><td class="num">33.6019 %</td><td class="num">4 526.392</td><td class="num">4 783.505</td><td class="num">7 337.022</td><td class="num">7 204.282</td></tr>
+          <tr><td>M6/L3 F₁</td><td>tight</td><td class="num">0.0974 %</td><td class="num">0.0884 %</td><td class="num">6 750.061</td><td class="num">6 750.667</td><td class="num">6 756.640</td><td class="num">6 756.640</td></tr>
+          <tr><td>M6/L3 F₂</td><td>base</td><td class="num">21.8775 %</td><td class="num">12.9032 %</td><td class="num">6.054</td><td class="num">6.750</td><td class="num">7.750</td><td class="num">7.750</td></tr>
+          <tr><td>M6/L3 F₂</td><td>tight</td><td class="num">3.8463 %</td><td class="num">0.0000 % ★</td><td class="num">7.452</td><td class="num">7.750</td><td class="num">7.750</td><td class="num">7.750</td></tr>
+          <tr><td>M8/L4 F₁</td><td>base</td><td class="num">40.7704 %</td><td class="num">40.7701 %</td><td class="num">5 743.692</td><td class="num">5 743.720</td><td class="num">9 697.327</td><td class="num">9 697.327</td></tr>
+          <tr class="is-key"><td>M8/L4 F₁</td><td>tight</td><td class="num">0.0605 %</td><td class="num">0.0605 %</td><td class="num">9 200.000</td><td class="num">9 200.000</td><td class="num">9 205.566</td><td class="num">9 205.566</td></tr>
+          <tr><td>M8/L4 F₂</td><td>base</td><td class="num">100.000 %</td><td class="num">100.000 %</td><td class="num">0.000</td><td class="num">0.000</td><td class="num">20.250</td><td class="num">20.250</td></tr>
+          <tr><td>M8/L4 F₂</td><td>tight</td><td class="num">17.0732 %</td><td class="num">11.1733 %</td><td class="num">8.500</td><td class="num">9.105</td><td class="num">10.250</td><td class="num">10.250</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--negative">
+      <span class="label">The highlighted row</span>
+      M8/L4, F₁, strengthened: <strong>bound, incumbent and gap are identical
+      at 600 s and 1200 s.</strong> Six hundred additional seconds of
+      branch-and-bound moved nothing at all. The same holds for M8/L4 F₁
+      baseline (40.7704 → 40.7701 %) and for M8/L4 F₂ baseline, whose bound
+      stays exactly zero.
+    </div>
+  </div>
+</section>
+
+<div class="notes">
+  This is the slide the whole deck exists for. Let them read the highlighted
+  row before saying anything. Two runs did improve — M6/L3 F₂ tightened
+  proved at 778 s — so the improvement is real but confined to instances
+  already at the boundary. Say that before they ask.
+</div>
+
+<!-- ============================================================ 15 -->
+<section class="slide" data-n="15" data-foot="Phase 2a — Closing">
+  <h2>A short arrow means the extra budget bought nothing</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li><strong>Faded marker</strong> — the 600 s result.</li>
+        <li><strong>Solid marker</strong> — the 1200 s result.</li>
+        <li><strong>Arrow</strong> — the change. Length is the whole story.</li>
+        <li>The tightened points barely move; the baseline points move but
+            remain at 30–40 %.</li>
+      </ul>
+      <div class="callout">
+        <span class="label">Honest caveat</span>
+        Budget was tested to 1200 s only. The claim is that
+        <em>doubling</em> does not help — not that no budget ever would.
+      </div>
+    </div>
+    <figure>
+      <img src="figures/2026-08-23_0114_F1_budget_sensitivity_gap.png"
+           alt="F1 gap at 600 s versus 1200 s with change arrows">
+      <figcaption>
+        F₁ gap, 600 s → 1200 s, both variants, two frontier instances.
+        <span class="src">results/2026-08-23_0114_F1_budget_sensitivity_gap.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 16 -->
+<section class="slide" data-n="16" data-foot="Phase 2a — Closing">
+  <h2>The duration objective tells the same story</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li>M6/L3 tightened <strong>did</strong> flip to a proven optimum at
+            778 s — the one genuine gain from the extra budget.</li>
+        <li>M8/L4 tightened improved from 17.1 % to 11.2 % but remains
+            unproven.</li>
+        <li>M8/L4 baseline did not move at all — its bound is still zero.</li>
+        <li>The purple diamond is a 2 % tolerance run, kept because F₂ lies
+            on a 0.25 lattice and a loose bound can be rounded up to an
+            exact proof.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/2026-08-23_0114_F2_budget_sensitivity_gap.png"
+           alt="F2 gap at 600 s versus 1200 s with change arrows">
+      <figcaption>
+        F₂ gap, 600 s → 1200 s, both variants, two frontier instances.
+        <span class="src">results/2026-08-23_0114_F2_budget_sensitivity_gap.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 17 -->
+<section class="slide" data-n="17" data-foot="Phase 2a — Closing">
+  <h2>The plateau grows combinatorially; the budget grows linearly</h2>
+  <div class="body cols cols--3-2">
+    <ul class="bullets">
+      <li>
+        <strong>What the solver must prove at M8/L4.</strong>
+        <span class="sub">That no schedule exists with cost in <span class="math">[9 200.00, 9 205.57)</span></span>
+      </li>
+      <li>
+        <strong>Why that is hard.</strong>
+        <span class="sub">Cost is assembled from crane-days, cutting setups, truck trips, welder-days and crew-days — many physically distinct schedules land within a few euros of one another</span>
+      </li>
+      <li>
+        <strong>What branch-and-bound must do.</strong>
+        <span class="sub">Enumerate that near-cost-equivalent plateau to exhaustion. There is no bound left to cut it down with</span>
+      </li>
+      <li>
+        <strong>Why a bigger budget is the wrong instrument.</strong>
+        <span class="sub">The plateau grows combinatorially with instance dimension; the budget grows linearly. A constant factor cannot close a combinatorial gap</span>
+      </li>
+    </ul>
+    <div class="stack">
+      <div class="callout callout--negative">
+        <span class="label">The consequence</span>
+        Once the certificate is unobtainable, CBC is <strong>already
+        functioning as a heuristic</strong> — it returns a good schedule
+        with no proof attached.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ § -->
+<section class="slide slide--section" data-n="" data-foot="">
+  <p class="eyebrow">A negative result, reported</p>
+  <h1>What makes an instance hard</h1>
+</section>
+
+<!-- ============================================================ 18 -->
+<section class="slide" data-n="18" data-foot="Phase 2a — Closing">
+  <h2>What I got wrong: precedence depth is not the driver</h2>
+  <div class="body stack">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Instance</th>
+            <th class="num">Vars</th>
+            <th class="num">Time</th>
+            <th class="num">Gap</th>
+            <th>Proven</th>
+            <th class="num">Incumbent − LB</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>M6/L2 <span class="faint">reduced depth</span></td><td class="num">1 356</td><td class="num">601 s</td><td class="num">0.0642 %</td><td>no</td><td class="num">3.696</td></tr>
+          <tr><td>M6/L3</td><td class="num">1 506</td><td class="num">600 s</td><td class="num">0.0974 %</td><td>no</td><td class="num">6.579</td></tr>
+          <tr class="is-key"><td>M8/L2 <span class="faint">reduced depth</span></td><td class="num">1 796</td><td class="num">267 s</td><td class="num">0.0000 %</td><td><span class="chip chip--done">yes</span></td><td class="num">0.000</td></tr>
+          <tr><td>M8/L4</td><td class="num">2 192</td><td class="num">602 s</td><td class="num">0.0605 %</td><td>no</td><td class="num">5.566</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout--caution">
+      <span class="label">Hypothesis refuted &nbsp;·&nbsp; [OPEN QUESTION]</span>
+      I predicted that reducing precedence depth would restore provability.
+      It flipped M8 but not M6 — and <strong>M6/L2 is smaller than M8/L2 in
+      every dimension yet fails where the larger instance succeeds.</strong>
+      Neither depth nor size is the discriminator.
+      <br><br>
+      What the data <em>does</em> show is the last column: where the optimum
+      lands <strong>exactly on</strong> the bound, proof is immediate. A few
+      units above, and the plateau must be enumerated. Nine instances support
+      this and none contradict it — but bound attainment is an
+      instance-specific coincidence, so it is reported as an observed
+      mechanism, not a law.
+    </div>
+  </div>
+</section>
+
+<div class="notes">
+  Do not soften this. A refuted hypothesis reported plainly is worth more
+  than a confirmed one reported vaguely, and it is the slide that makes the
+  rest of the deck credible.
+</div>
+
+<!-- ============================================================ 19 -->
+<section class="slide" data-n="19" data-foot="Phase 2a — Closing">
+  <h2>Same module count, fewer levels — one flipped, one did not</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li>Each grey line joins a pair of instances that differ
+            <strong>only</strong> in precedence depth.</li>
+        <li>Same budget (600 s), same gap target (0 %), same formulation
+            variant.</li>
+        <li>M8 falls to zero gap; M6 does not.</li>
+      </ul>
+      <p class="sm muted">
+        The two reduced-depth instances were generated specifically for this
+        test — they did not exist before this experiment.
+      </p>
+    </div>
+    <figure>
+      <img src="figures/2026-08-23_0114_level_test_F1_tight.png"
+           alt="Level test: gap against precedence depth for two matched instance pairs">
+      <figcaption>
+        F₁ tightened, 600 s: same module count, fewer precedence levels.
+        <span class="src">results/2026-08-23_0114_level_test_F1_tight.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 20 -->
+<section class="slide" data-n="20" data-foot="Phase 2a — Closing">
+  <h2>Re-plotted against depth, the apparent split does not survive</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li>The same 28 runs, x-axis changed from model size to precedence
+            depth.</li>
+        <li>On F₁ (left) every <span class="math">|L| = 2</span> instance
+            appears proven and no deeper one does — which is what prompted
+            the hypothesis.</li>
+        <li>The controlled test on slide 18 then refuted it. <strong>This
+            figure is kept as the reason the test was run</strong>, not as
+            evidence for the claim.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/2026-08-22_2154_scaling_gap_vs_levels.png"
+           alt="Optimality gap against number of precedence levels, F1 and F2 panels">
+      <figcaption>
+        Gap against precedence depth, both objectives, 600 s budget.
+        <span class="src">results/2026-08-22_2154_scaling_gap_vs_levels.png</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ § -->
+<section class="slide slide--section" data-n="" data-foot="">
+  <p class="eyebrow">Quality and integrity</p>
+  <h1>What we actually have</h1>
+</section>
+
+<!-- ============================================================ 21 -->
+<section class="slide" data-n="21" data-foot="Phase 2a — Closing">
+  <h2>The schedules are already within 0.06 % of a provable floor</h2>
+  <div class="body stack">
+    <div class="stats">
+      <div class="stat stat--positive">
+        <span class="value">0.060 %</span>
+        <span class="label">M8/L4 — max distance from optimal</span>
+      </div>
+      <div class="stat stat--positive">
+        <span class="value">0.099 %</span>
+        <span class="label">M6/L3 — max distance from optimal</span>
+      </div>
+      <div class="stat">
+        <span class="value">5.57</span>
+        <span class="label">Max possible saving at M8/L4 [EUR]</span>
+      </div>
+    </div>
+    <ul class="bullets sm">
+      <li><strong>These are ceilings, not estimates.</strong>
+        <span class="sub">Incumbent 9 205.566 against a hand-derived floor of 9 200 — no schedule can cost less</span></li>
+      <li><strong>Gap ≠ quality.</strong>
+        <span class="sub">M2/L2 baseline found cost 3 855.20 — exactly the value the strengthened model proved optimal — yet reported a 3.69 % gap</span></li>
+      <li><strong>Caution for F₂.</strong>
+        <span class="sub">Its analytic bound is loose: proven-optimal runs still show 14–19 % against it. For F₂ that distance measures bound looseness, not suboptimality</span></li>
+    </ul>
+    <div class="callout callout--positive">
+      <span class="label">What this means for Phase 2b</span>
+      A metaheuristic does not need to beat exact solution on quality. The
+      exact solver cannot certify the schedules it already has.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 22 -->
+<section class="slide" data-n="22" data-foot="Phase 2a — Closing">
+  <h2>Two different failures both read as a 100 % gap</h2>
+  <div class="body cols cols--2">
+    <div class="stack">
+      <h4>(a) No feasible solution found</h4>
+      <ul class="bullets sm">
+        <li>M14/L5, F₁, baseline. Terminated
+            <code>intermediateNonInteger</code> with an infinite upper bound.</li>
+        <li>The 100 % is an artefact of an unbounded numerator.</li>
+      </ul>
+      <div class="callout callout--negative">
+        <span class="label">Invalid record, quarantined</span>
+        That run logged <span class="math">F₁ = 7 338.42</span> against an
+        analytic lower bound of <strong>13 700</strong> — impossible for a
+        feasible schedule. The value was read from an unfinished relaxation
+        and must never be quoted. It is now detected automatically.
+      </div>
+    </div>
+    <div class="stack">
+      <h4>(b) Lower bound collapsed to zero</h4>
+      <ul class="bullets sm">
+        <li>M8/L4, M10/L4, M14/L5 under F₂, baseline formulation.</li>
+        <li>Schedules of 20.25, 11.50 and 16.75 days were found against
+            bounds of 0.000, 0.013 and 0.000.</li>
+        <li>The incumbent is real; the <strong>bound</strong> is worthless.</li>
+      </ul>
+      <p class="sm muted">
+        Also worth stating: at M10/L4 the <em>baseline</em> found a better
+        F₂ incumbent (11.50) than the strengthened model (12.00). Neither is
+        proven, so nothing is contradicted — but the strengthening is not
+        uniformly better on the primal side.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ § -->
+<section class="slide slide--section" data-n="" data-foot="">
+  <p class="eyebrow">Conclusion</p>
+  <h1>The case for metaheuristics</h1>
+</section>
+
+<!-- ============================================================ 23 -->
+<section class="slide" data-n="23" data-foot="Phase 2a — Closing">
+  <h2>The argument is a closed chain</h2>
+  <div class="body stack">
+    <ol class="bullets">
+      <li>
+        <strong>"Did you tighten the formulation first?"</strong>
+        <span class="sub">Bound 5 743.7 → 9 200.0, then equal to the analytic bound. Provably nothing left to gain from bounding</span>
+      </li>
+      <li>
+        <strong>"Did you allow enough time?"</strong>
+        <span class="sub">Doubling the budget changed bound, incumbent and gap by zero</span>
+      </li>
+      <li>
+        <strong>"Is the instance genuinely hard?"</strong>
+        <span class="sub">It has 8 module types. The real structure has 216. Certification fails at roughly 1/27 of scale</span>
+      </li>
+      <li>
+        <strong>"What is lost by abandoning exactness?"</strong>
+        <span class="sub">Almost nothing — solutions are within 0.06–0.10 % of a provable floor. Only the certificate is lost, and it is unobtainable anyway</span>
+      </li>
+    </ol>
+    <div class="callout callout--positive">
+      <span class="label">Methodological contribution &nbsp;·&nbsp; [NOVEL CANDIDATE]</span>
+      Time-to-proven-optimality <strong>conflates problem hardness with
+      formulation quality.</strong> Reporting both formulations against
+      solver-independent analytic bounds separates them. Before the
+      strengthening this model reported 37.8 % and 80.5 % gaps and looked
+      intractable — the incumbents were within 0.51 % and 16.1 % of provable
+      bounds. Almost the entire gap was artefact.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 24 -->
+<section class="slide" data-n="24" data-foot="Phase 2a — Closing">
+  <h2>What the argument does not cover</h2>
+  <div class="body cols cols--3-2">
+    <ul class="bullets">
+      <li>
+        <strong>One solver.</strong>
+        <span class="sub">All results are CBC. A commercial solver would likely move the frontier — though it would need to move it 27× in module count, and zero progress between 600 s and 1200 s suggests the obstacle is not constant-factor. This is honest, not proof</span>
+      </li>
+      <li>
+        <strong>Synthetic instances.</strong>
+        <span class="sub">Real schema and structural shape, not the real numerical character. Difficulty on real data may differ</span>
+      </li>
+      <li>
+        <strong>Nine instances, one seed each.</strong>
+        <span class="sub">The bound-attainment mechanism explains all of them and is contradicted by none, but is not established</span>
+      </li>
+      <li>
+        <strong>Budget tested to 1200 s only.</strong>
+        <span class="sub">Doubling does not help; no claim that nothing would</span>
+      </li>
+      <li>
+        <strong>Single-objective results only.</strong>
+        <span class="sub">No Pareto front in this phase</span>
+      </li>
+    </ul>
+    <div class="stack">
+      <div class="callout callout--caution">
+        <span class="label">Stated, not buried</span>
+        Every one of these appears in the Threats to Validity section of
+        <code>report/phase2a_report.pdf</code>. A flagged assumption is cheap
+        now and expensive in the defence.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 25 -->
+<section class="slide" data-n="25" data-foot="Phase 2a — Closing">
+  <h2>Three decisions I need</h2>
+  <div class="body stack">
+    <ol class="bullets">
+      <li>
+        <strong>Is Phase 2a closed?</strong>
+        <span class="sub">(a) Accept the evidence and open Phase 2b now · (b) Name the specific experiment that would change your mind, and I run it first</span>
+      </li>
+      <li>
+        <strong>Is CBC-only acceptable, or does the thesis need a commercial-solver control?</strong>
+        <span class="sub">(a) CBC only, argue the limitation in Threats to Validity · (b) Gurobi/CPLEX academic licence and re-run the ladder — roughly one week</span>
+      </li>
+      <li>
+        <strong>How much weight should the bound-attainment finding carry?</strong>
+        <span class="sub">(a) Report it as an observed mechanism and leave it · (b) Design the controlled experiment that would establish it — adds scope, may be the more publishable half</span>
+      </li>
+    </ol>
+    <div class="callout">
+      <span class="label">My recommendation</span>
+      <strong>1(a), 2(a), 3(a).</strong> The chain on slide 23 already
+      survives the three obvious objections. A commercial-solver control
+      would strengthen the limitation paragraph but is unlikely to change the
+      conclusion, and Phase 2b is where the remaining thesis risk actually
+      sits.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 26 -->
+<section class="slide" data-n="26" data-foot="Phase 2a — Closing">
+  <h2>Phase 2b, and why Phase 2a was worth running</h2>
+  <div class="body cols cols--2">
+    <ol class="bullets">
+      <li>
+        <strong>Encode the schedule for pymoo.</strong>
+        <span class="sub">NSGA-II or MOEA/D; constraints by repair or penalty</span>
+      </li>
+      <li>
+        <strong>Calibrate against proven optima.</strong>
+        <span class="sub">M2/L2, M3/L3, M4/L2, M8/L2 — four instances where the true optimum is known exactly</span>
+      </li>
+      <li>
+        <strong>Compare against near-optimal incumbents.</strong>
+        <span class="sub">M6/L3, M8/L4, M10/L4, using analytic bounds as an independent yardstick</span>
+      </li>
+      <li>
+        <strong>Scale to 216 modules and produce the bi-objective front.</strong>
+      </li>
+    </ol>
+    <div class="stack">
+      <div class="callout callout--positive">
+        <span class="label">The payoff of the exact phase</span>
+        Four instances with a <strong>proven</strong> optimum, and analytic
+        bounds that stay valid at any size. Without them a metaheuristic has
+        nothing to be measured against — "it found a good schedule" would be
+        unfalsifiable.
+      </div>
+      <p class="sm muted">
+        <code>src/bounds.py</code> is retained throughout Phase 2b for exactly
+        this reason.
+      </p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.deck -->
+
+<div class="hint">→ / space · <kbd>P</kbd> present · <kbd>Esc</kbd> exit · <kbd>Ctrl+P</kbd> PDF</div>
+
+<script>
+/* Present mode. No dependencies — a published Artifact blocks every
+   external request, so everything the deck needs lives in this file. */
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+
+  function fit() {
+    if (!document.body.classList.contains('present')) return;
+    const s = slides[i];
+    if (!s) return;
+    const k = Math.min(window.innerWidth / s.offsetWidth, window.innerHeight / s.offsetHeight);
+    s.style.transform = 'scale(' + k + ')';
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, j) {
+      s.classList.toggle('is-current', j === i);
+      if (j !== i) s.style.transform = '';
+    });
+    fit();
+    if (!document.body.classList.contains('present')) {
+      slides[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function present(on) {
+    document.body.classList.toggle('present', on);
+    show(i);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': show(i + 1); e.preventDefault(); break;
+      case 'ArrowLeft':  case 'PageUp':          show(i - 1); e.preventDefault(); break;
+      case 'Home': show(0); break;
+      case 'End':  show(slides.length - 1); break;
+      case 'p': case 'P': present(!document.body.classList.contains('present')); break;
+      case 'Escape': present(false); break;
+      case 'f': case 'F':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+        break;
+    }
+  });
+
+  window.addEventListener('resize', fit);
+  const start = parseInt((location.hash || '').slice(1), 10);
+  show(Number.isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+
+</body>
+</html>

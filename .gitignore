@@ -1,0 +1,42 @@
+# --- generated bundles (rebuild with _tools/bundle.py) ---------------
+*.build.html
+
+# --- LaTeX build artifacts -------------------------------------------
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.vrb
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.run.xml
+
+# Beamer PDFs ARE tracked — the PDF is the deliverable you presented.
+# Remove the next line if the repo gets heavy and you archive elsewhere.
+!*.pdf
+
+# --- PowerPoint lane --------------------------------------------------
+# deck.pptx IS tracked: it is a deliverable, and it is the file that gets
+# hand-edited before a talk. deck.pptx.json is tracked with it -- the .pptx
+# is a binary git cannot diff, and the map is the plain-text record of which
+# slide holds which text.
+# (nothing ignored here; this block exists so the choice is on the record)
+
+# --- OS / editor ------------------------------------------------------
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# --- Claude Code ------------------------------------------------------
+.claude/settings.local.json
+
+# --- python -----------------------------------------------------------
+__pycache__/
+*.pyc

@@ -1,0 +1,747 @@
+{
+ "generator": "to_pptx.py",
+ "built": "2026-08-25T10:51:14",
+ "source": "deck.html",
+ "source_sha256": "cc678e01bf27f13f25fb2da4d10711874efa127fdf4982f410ccdc0c3657abab",
+ "pptx_sha256": "5f4fe45cc69b9fd7cdfffd571815fdc041fd03f5d4daa800fbf23bac864e8663",
+ "slides": [
+  "/html/body/div[1]/section[1]",
+  "/html/body/div[1]/section[2]",
+  "/html/body/div[1]/section[3]",
+  "/html/body/div[1]/section[4]",
+  "/html/body/div[1]/section[5]",
+  "/html/body/div[1]/section[6]",
+  "/html/body/div[1]/section[7]",
+  "/html/body/div[1]/section[8]",
+  "/html/body/div[1]/section[9]"
+ ],
+ "shapes": {
+  "s01.b001": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[1]",
+     "field": "text",
+     "text": "SUPERVISOR MEETING · 17 AUGUST 2026"
+    }
+   ]
+  ],
+  "s01.b002": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/h1",
+     "field": "text",
+     "text": "Phase 2a — Model Verification Status"
+    }
+   ]
+  ],
+  "s01.b003": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[2]",
+     "field": "text",
+     "text": "Bi-objective optimization of the construction process of prefabricated steel gridshells"
+    }
+   ]
+  ],
+  "s01.b004": [
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[3]",
+     "field": "text",
+     "text": "Nassrin Sharifi"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[1]/p[3]/span",
+     "field": "text",
+     "text": "Phase 2a — model verification via Pyomo + CBC"
+    }
+   ]
+  ],
+  "s02.b005": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/h2",
+     "field": "text",
+     "text": "Where we are"
+    }
+   ]
+  ],
+  "s02.b006": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[1]/strong",
+     "field": "text",
+     "text": "Formulation complete."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[1]/span",
+     "field": "text",
+     "text": "All sets, parameters, variables and constraints in "
+    },
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[1]/span/code",
+     "field": "text",
+     "text": "formulation/main.tex"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[2]/strong",
+     "field": "text",
+     "text": "Pyomo model implemented against the dummy instance."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[2]/span",
+     "field": "text",
+     "text": "~10 module types, ~25 group types, T"
+    },
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[2]/span/sub",
+     "field": "text",
+     "text": "max"
+    },
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[2]/span/sub",
+     "field": "tail",
+     "text": " = 50 days"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[3]/strong",
+     "field": "text",
+     "text": "Single-objective runs verified."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/ul/li[3]/span",
+     "field": "text",
+     "text": "Cost and weighted duration each solved to optimality; balances and precedence check out"
+    }
+   ]
+  ],
+  "s02.b007": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[1]/span",
+     "field": "text",
+     "text": "PHASE 2A GATE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[1]/span",
+     "field": "tail",
+     "text": "The formulation must be verified on the dummy instance before any scaling work begins."
+    }
+   ]
+  ],
+  "s02.b008": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[2]/span[1]",
+     "field": "text",
+     "text": "FORMULATION"
+    }
+   ]
+  ],
+  "s02.b009": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[2]/span[2]",
+     "field": "text",
+     "text": "SINGLE-OBJ"
+    }
+   ]
+  ],
+  "s02.b010": [
+   [
+    {
+     "path": "/html/body/div[1]/section[2]/div/div/div[2]/span[3]",
+     "field": "text",
+     "text": "WEIGHTED SUM"
+    }
+   ]
+  ],
+  "s03.b011": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/h2",
+     "field": "text",
+     "text": "Since the last meeting"
+    }
+   ]
+  ],
+  "s03.b012": [],
+  "s03.b013": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/div[1]/span[1]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/div[1]/span[2]",
+     "field": "text",
+     "text": "Optimality gap, cost objective"
+    }
+   ]
+  ],
+  "s03.b014": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/div[2]/span[1]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/div[2]/span[2]",
+     "field": "text",
+     "text": "CBC runtime, dummy instance"
+    }
+   ]
+  ],
+  "s03.b015": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/div[3]/span[1]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[1]/div[3]/span[2]",
+     "field": "text",
+     "text": "Formulation ↔ code gaps found"
+    }
+   ]
+  ],
+  "s03.b016": [
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/span",
+     "field": "text",
+     "text": "KEY CLAIM"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[3]/div/div[2]/span",
+     "field": "tail",
+     "text": "One sentence stating what the numbers above establish. Write it only once the numbers are real — a claim drafted around placeholders tends to survive the placeholders."
+    }
+   ]
+  ],
+  "s04.b017": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/h2",
+     "field": "text",
+     "text": "Trade-off behaviour"
+    }
+   ]
+  ],
+  "s04.b018": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div/h4",
+     "field": "text",
+     "text": "Reading"
+    }
+   ]
+  ],
+  "s04.b019": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div/ul/li[1]",
+     "field": "text",
+     "text": "Each point is one weighted-sum solve."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div/ul/li[2]",
+     "field": "text",
+     "text": "The knee sits where on-site duration stops buying cost reduction."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/div/ul/li[3]",
+     "field": "text",
+     "text": "Non-convex regions are invisible to weighted sum — flagged for AUGMECON in Phase 2b."
+    }
+   ]
+  ],
+  "s04.b020": [
+   [
+    {
+     "path": "/html/body/div[1]/section[4]/div/figure/figcaption",
+     "field": "text",
+     "text": "Cost against weighted duration, dummy instance. "
+    },
+    {
+     "path": "/html/body/div[1]/section[4]/div/figure/figcaption/span",
+     "field": "text",
+     "text": "results/2026-08-02_0157_pareto_augmecon.png @ 8382e27a"
+    }
+   ]
+  ],
+  "s05.b021": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/h2",
+     "field": "text",
+     "text": "The gap I want to flag"
+    }
+   ]
+  ],
+  "s05.b022": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/h4",
+     "field": "text",
+     "text": "In the formulation"
+    }
+   ]
+  ],
+  "s05.b023": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[1]",
+     "field": "text",
+     "text": "Rendered ahead of time by "
+    },
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[1]/code",
+     "field": "text",
+     "text": "tex2svg.py"
+    },
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[1]/code",
+     "field": "tail",
+     "text": "."
+    }
+   ]
+  ],
+  "s05.b024": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[2]",
+     "field": "text",
+     "text": "Inline Unicode math is fine for light expressions: "
+    },
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[2]/span",
+     "field": "text",
+     "text": "I"
+    },
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[2]/span/sup",
+     "field": "text",
+     "text": "F"
+    },
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[2]/span/sub",
+     "field": "text",
+     "text": "m,t"
+    },
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[1]/p[2]/span/sub",
+     "field": "tail",
+     "text": " ≥ 0 ∀ m ∈ 𝓜, t ∈ 𝓣"
+    }
+   ]
+  ],
+  "s05.b025": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[2]/h4",
+     "field": "text",
+     "text": "In the code"
+    }
+   ]
+  ],
+  "s05.b026": [
+   [],
+   []
+  ],
+  "s05.b027": [
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[2]/div/span",
+     "field": "text",
+     "text": "DECISION NEEDED"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[5]/div/div[2]/div/span",
+     "field": "tail",
+     "text": "Withdrawal at completion overstates available capacity when assembly spans several days. Do we refine it now, or record it and move to Phase 2b?"
+    }
+   ]
+  ],
+  "s06.b028": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/h2",
+     "field": "text",
+     "text": "Verification results"
+    }
+   ]
+  ],
+  "s06.b029": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/thead/tr/th[1]",
+     "field": "text",
+     "text": "CHECK"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/thead/tr/th[2]",
+     "field": "text",
+     "text": "OBJECTIVE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/thead/tr/th[3]",
+     "field": "text",
+     "text": "VALUE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/thead/tr/th[4]",
+     "field": "text",
+     "text": "GAP"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/thead/tr/th[5]",
+     "field": "text",
+     "text": "RUNTIME"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/thead/tr/th[6]",
+     "field": "text",
+     "text": "STATUS"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[1]/td[1]",
+     "field": "text",
+     "text": "Min cost, single objective"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[1]/td[2]",
+     "field": "text",
+     "text": "C"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[1]/td[3]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[1]/td[4]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[1]/td[5]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[1]/td[6]/span",
+     "field": "text",
+     "text": "Verified"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[2]/td[1]",
+     "field": "text",
+     "text": "Min weighted duration, single objective"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[2]/td[2]",
+     "field": "text",
+     "text": "T"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[2]/td[3]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[2]/td[4]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[2]/td[5]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[2]/td[6]/span",
+     "field": "text",
+     "text": "Verified"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[3]/td[1]",
+     "field": "text",
+     "text": "Weighted sum, λ = 0.5"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[3]/td[2]",
+     "field": "text",
+     "text": "C, T"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[3]/td[3]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[3]/td[4]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[3]/td[5]",
+     "field": "text",
+     "text": "—"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/div/table/tbody/tr[3]/td[6]/span",
+     "field": "text",
+     "text": "In progress"
+    }
+   ]
+  ],
+  "s06.b030": [
+   [
+    {
+     "path": "/html/body/div[1]/section[6]/div/p",
+     "field": "text",
+     "text": "CBC 2.10 · dummy instance · figures and numbers traceable via figures/SOURCES.md"
+    }
+   ]
+  ],
+  "s07.b031": [
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/p",
+     "field": "text",
+     "text": "WHAT I NEED FROM YOU"
+    }
+   ]
+  ],
+  "s07.b032": [
+   [
+    {
+     "path": "/html/body/div[1]/section[7]/h1",
+     "field": "text",
+     "text": "Two decisions"
+    }
+   ]
+  ],
+  "s08.b033": [
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/h2",
+     "field": "text",
+     "text": "Decisions needed"
+    }
+   ]
+  ],
+  "s08.b034": [
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/div/ol/li[1]/strong",
+     "field": "text",
+     "text": "Inventory withdrawal timing."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/div/ol/li[1]/span",
+     "field": "text",
+     "text": "Refine to per-day consumption now, or record the assumption and revisit in Phase 2b?"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/div/ol/li[2]/strong",
+     "field": "text",
+     "text": "Slice-2 start condition."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/div/ol/li[2]/span",
+     "field": "text",
+     "text": "Keep \"slice 1 fully complete\" as a hard constraint, or relax to partial overlap? The relaxation enlarges the feasible region and may move the knee."
+    }
+   ]
+  ],
+  "s08.b035": [
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/div/div/span",
+     "field": "text",
+     "text": "MY RECOMMENDATION"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[8]/div/div/span",
+     "field": "tail",
+     "text": "Record both, proceed to Phase 2b. Neither changes whether the formulation is correct, and both are cheaper to relax once the scaling method is chosen."
+    }
+   ]
+  ],
+  "s09.b036": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/h2",
+     "field": "text",
+     "text": "Before the next meeting"
+    }
+   ]
+  ],
+  "s09.b037": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/ol/li[1]/strong",
+     "field": "text",
+     "text": "Close the weighted-sum sweep."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/ol/li[1]/span",
+     "field": "text",
+     "text": "Document trade-off behaviour across λ"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/ol/li[2]/strong",
+     "field": "text",
+     "text": "Write the formulation ↔ code gap log."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/ol/li[2]/span",
+     "field": "text",
+     "text": "Into "
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/ol/li[2]/span/code",
+     "field": "text",
+     "text": "20 Model/Decision Log.md"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/ol/li[3]/strong",
+     "field": "text",
+     "text": "Scope the Phase 2b method."
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/ol/li[3]/span",
+     "field": "text",
+     "text": "Shortlist from the MILP scaling literature"
+    }
+   ]
+  ],
+  "s09.b038": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div/div/span",
+     "field": "text",
+     "text": "PHASE GATE"
+    }
+   ],
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div/div/span",
+     "field": "tail",
+     "text": "Phase 2b opens once the weighted-sum sweep is documented and the gap log is closed."
+    }
+   ]
+  ],
+  "s09.b039": [
+   [
+    {
+     "path": "/html/body/div[1]/section[9]/div/div/p",
+     "field": "text",
+     "text": "Next meeting: "
+    },
+    {
+     "path": "/html/body/div[1]/section[9]/div/div/p/strong",
+     "field": "text",
+     "text": "TBD"
+    }
+   ]
+  ]
+ }
+}

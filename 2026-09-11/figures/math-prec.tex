@@ -1,0 +1,11 @@
+$\displaystyle \begin{aligned}
+  \Gamma_{k\ell} &\;\geq\; c_{mk}
+    &&\forall\, k,\; \ell,\; m \in \set{M}_\ell
+    &&\text{(C22) level finish}\\[4pt]
+  c_{mk} &\;\geq\; \Gamma_{k,\,\ell-1} + 1
+    &&\forall\, k,\; \ell > \min(\set{L}),\; m \in \set{M}_\ell
+    &&\text{(C23) level precedence}\\[4pt]
+  c_{mk} &\;\geq\; \Gamma_{k-1,\,\max(\set{L})} + 1
+    &&\forall\, m,\; k > \min(\set{K})
+    &&\text{(C24) slice precedence}
+\end{aligned}$

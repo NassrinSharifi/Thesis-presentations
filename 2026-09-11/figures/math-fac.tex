@@ -1,0 +1,9 @@
+$\displaystyle \begin{aligned}
+  e^{\mathrm{fac}} \sum_{m \in \set{M}} \sum_{\tau=1}^{t} y_{m\tau}
+    &\;\leq\; \sum_{\tau=1}^{t} g^W_\tau
+    &&\forall\, t \in \set{T} &&\text{(C5) effort pool}\\
+  \sum_{t \in \set{T}} y_{mt} &= N_m
+    &&\forall\, m \in \set{M} &&\text{(C6) build every module}\\
+  I^{\mathrm{FM}}_{mt} &= I^{\mathrm{FM}}_{m,t-1} + y_{mt} - s^A_{mt}
+    &&\forall\, m,\, t &&\text{(C7) finished-module buffer}
+\end{aligned}$

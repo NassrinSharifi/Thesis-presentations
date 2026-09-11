@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en" data-theme="azure">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<!-- Resolved and inlined by _tools/bundle.py. Leave this tag alone. -->
+<link rel="stylesheet" href="../_design-system/deck.css">
+</head>
+<body>
+
+<!--
+  ==================================================================
+  {{TITLE}} — {{DATE_LONG}}
+  ==================================================================
+
+  WORKFLOW
+
+    1. Draft the argument in outline.md. Do not start here.
+    2. Write the slides below.
+    3. python _tools/bundle.py {{DATE}}_{{SLUG}}      -> deck.build.html
+       then publish deck.build.html as an Artifact
+    4. python _tools/to_pptx.py {{DATE}}_{{SLUG}}     -> deck.pptx
+
+  HOW THE NAVIGATION WORKS
+
+    A content slide declares two attributes and nothing else:
+
+        <section class="slide" data-sec="2" data-sub="Variables">
+
+    From those, the script at the bottom builds the section rail, the
+    breadcrumb, the progress dots, the slide number and the running foot.
+    _tools/to_pptx.py derives the same things for the PowerPoint copy.
+    NEVER hand-write a rail, a slide number or a footer — they will drift.
+
+    The section list lives in exactly one place: <ol id="toc"> on the
+    contents slide. data-sec on a slide refers into it. data-short on a
+    contents row is the compact label used in the rail; keep it to one or
+    two words or the rail wraps.
+
+  THEMES
+
+    Five, switchable live: the swatches bottom-left, or press T. The
+    choice persists in the browser. To ship a deck in a fixed theme,
+    change data-theme on <html> above; the switcher is screen-only and
+    never prints.
+
+  MATH
+
+    A published Artifact blocks every external request, so no formula
+    library can load. Two options:
+
+      light   Unicode inside <span class="math">:  I<sup>F</sup><sub>mt</sub> ≥ 0
+      real    pre-render to SVG:
+              python _tools/tex2svg.py {{DATE}}_{{SLUG}} c23 "\sum_t x_{mkt} = 1" --display
+              then  <figure class="math-fit"><img src="figures/math-c23.svg" alt="..."></figure>
+
+    Group a slide's equations into ONE aligned block rather than several
+    images — separately rendered equations cannot align their relation
+    symbols with each other.
+
+  RULES THAT ARE NOT SUGGESTIONS
+
+    - No raw hex, font size or spacing value. Use var(--c-accent),
+      var(--fs-head), var(--sp-s5).
+    - No one-off <style> block. A component that only exists here cannot
+      cross into PowerPoint — the exporter reads design-system classes and
+      nothing else. If the system lacks a component, add it to the system.
+    - One claim per slide, stated in the <h2>. A noun phrase is a filing
+      label, not a claim.
+    - Never invent a number. Placeholders stay visibly REPLACE_ until a
+      real value replaces them.
+-->
+
+<div class="deck"
+     data-foot="{{AUTHOR}} · {{DATE_LONG}}"
+     data-title="{{TITLE}}">
+
+<!-- ============================================================ TITLE -->
+<section class="slide slide--title">
+  <div class="motif-layer" data-motif="band"></div>
+
+  <header class="org">
+    <img class="org-logo" src="../_assets/logo/sharif-blue.png"
+         alt="{{INSTITUTION}}">
+    <div>
+      <p class="org-name">{{INSTITUTION}}</p>
+      <p class="org-dept">{{DEPARTMENT}}</p>
+    </div>
+  </header>
+
+  <div class="titleblock">
+    <p class="eyebrow">REPLACE_OCCASION</p>
+    <h1>{{TITLE}}</h1>
+    <p class="lede serif">
+      REPLACE_SUBTITLE — one sentence saying what the talk argues, not
+      what it covers.
+    </p>
+  </div>
+
+  <dl class="meta">
+    <div><dt>Supervisor</dt><dd>{{SUPERVISOR}}</dd></div>
+    <div><dt>Presented by</dt><dd>{{AUTHOR}}</dd></div>
+    <div><dt>Date</dt><dd>{{DATE_LONG}}</dd></div>
+  </dl>
+</section>
+
+<div class="notes">
+  Speaker notes are screen-only: dropped from print, from present mode,
+  and carried into the PowerPoint notes pane.
+</div>
+
+<!-- ========================================================= CONTENTS -->
+<!--
+  The single source of truth for the deck's structure. Every data-sec
+  elsewhere points into this list. Two to six sections; past six the rail
+  stops being readable.
+-->
+<section class="slide" id="contents">
+  <h2>Contents</h2>
+  <div class="body">
+    <ol class="toc" id="toc">
+      <li data-sec="1" data-short="Introduction">
+        <div>
+          <span class="toc-t">Introduction</span>
+          <span class="toc-s">Subsection · Subsection · Subsection</span>
+        </div>
+      </li>
+      <li data-sec="2" data-short="Method">
+        <div>
+          <span class="toc-t">Method</span>
+          <span class="toc-s">Subsection · Subsection</span>
+        </div>
+      </li>
+      <li data-sec="3" data-short="Results">
+        <div>
+          <span class="toc-t">Results</span>
+          <span class="toc-s">Subsection · Subsection</span>
+        </div>
+      </li>
+      <li data-sec="4" data-short="Outlook">
+        <div>
+          <span class="toc-t">What comes next</span>
+          <span class="toc-s">Subsection · Subsection</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================================================= § DIVIDER -->
+<!-- One before each section. The contents list is cloned in with the
+     current section lit — that clone is what data-toc-clone does. -->
+<section class="slide slide--section" data-sec="1">
+  <div class="motif-layer" data-motif="band"></div>
+  <div class="cols cols--2-3" style="align-items:center">
+    <div>
+      <p class="section-no">01</p>
+      <h2 style="margin-top:var(--sp-s4)">Introduction</h2>
+      <p class="lede">One line on what this section establishes</p>
+    </div>
+    <ol class="toc" data-toc-clone></ol>
+  </div>
+</section>
+
+<!-- ==================================== CONTENT — two columns of prose -->
+<section class="slide" data-sec="1" data-sub="Subsection">
+  <h2>The claim this slide defends, written as a sentence</h2>
+  <div class="body cols cols--3-2">
+    <div class="stack">
+      <ul class="bullets">
+        <li><strong>Lead with the point.</strong>
+          <span class="sub">The smaller line underneath carries the
+            qualification, the caveat or the number.</span></li>
+        <li><strong>Three to five bullets.</strong>
+          <span class="sub">Past five, the slide is a document.</span></li>
+      </ul>
+    </div>
+    <div class="stack">
+      <div class="callout">
+        <span class="label">Callout</span>
+        For the one thing that must survive if nothing else does.
+      </div>
+      <div class="callout callout--caution">
+        <span class="label">Declared assumption</span>
+        Assumptions get declared on the slide, not buried in the notes.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================= CONTENT — the numbers -->
+<section class="slide" data-sec="1" data-sub="Subsection">
+  <h2>Numbers carry units and use tabular figures</h2>
+  <div class="body stack">
+    <div class="stats">
+      <div class="stat">
+        <span class="value">REPLACE_</span>
+        <span class="label">what it counts</span>
+      </div>
+      <div class="stat stat--positive">
+        <span class="value">REPLACE_</span>
+        <span class="label">what improved</span>
+      </div>
+      <div class="stat stat--negative">
+        <span class="value">REPLACE_</span>
+        <span class="label">what did not</span>
+      </div>
+    </div>
+    <div class="cols cols--3">
+      <div class="card"><span class="label">Card</span>
+        <p class="sm">A bordered unit, quieter than a callout.</p></div>
+      <div class="card card--accent"><span class="label">Accent card</span>
+        <p class="sm">For the one that matters most.</p></div>
+      <div class="card card--fill"><span class="label">Filled card</span>
+        <p class="sm">For supporting detail.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================ CONTENT — equation -->
+<section class="slide" data-sec="2" data-sub="Subsection">
+  <h2>An equation, pre-rendered, with its reading beside it</h2>
+  <div class="body stack">
+    <figure class="math-fit">
+      <img src="figures/math-REPLACE_.svg" alt="REPLACE_ plain-language reading">
+    </figure>
+    <div class="cols cols--3" style="flex:0 0 auto">
+      <div class="card card--fill"><span class="label">What it says</span>
+        <p class="sm">In words.</p></div>
+      <div class="card card--fill"><span class="label">Why this form</span>
+        <p class="sm">And not the obvious alternative.</p></div>
+      <div class="card card--fill"><span class="label">What it costs</span>
+        <p class="sm">Rows, variables, or an assumption.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================== CONTENT — figure -->
+<!-- The figure IS the argument on a results slide. Give it the wide
+     column and put the reading instructions beside it. -->
+<section class="slide" data-sec="3" data-sub="Subsection">
+  <h2>What this figure shows, stated as a claim</h2>
+  <div class="body cols cols--3-2">
+    <figure>
+      <img src="figures/REPLACE_.png" alt="REPLACE_ description">
+      <figcaption>
+        What is plotted, on what data.
+        <span class="src">provenance line — see figures/SOURCES.md</span>
+      </figcaption>
+    </figure>
+    <div class="stack legend">
+      <div class="card card--fill">
+        <span class="label">How to read it</span>
+        <ol>
+          <li>What each mark is.</li>
+          <li>What the fitted line is, and what it was fitted to.</li>
+          <li>The number to take away.</li>
+        </ol>
+      </div>
+      <div class="callout callout--caution">
+        <span class="label">What it does not prove</span>
+        Say this yourself, before anyone asks.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================== CONTENT — table -->
+<section class="slide" data-sec="3" data-sub="Subsection">
+  <h2>A table earns its place when the comparison is the point</h2>
+  <div class="body tbl-wrap">
+    <table>
+      <thead>
+        <tr><th>Thing</th><th>Property</th><th class="num">Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>REPLACE_</td><td>REPLACE_</td><td class="num">REPLACE_</td></tr>
+        <tr class="is-key"><td>REPLACE_</td><td>the row that matters</td><td class="num">REPLACE_</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ================================================== CONTENT — a flow -->
+<section class="slide" data-sec="3" data-sub="Subsection">
+  <h2>A process reads as a chain, not as a bullet list</h2>
+  <div class="body stack">
+    <div class="flow">
+      <div class="flow-step">
+        <span class="k">Stage</span><span class="t">Name</span>
+        <span class="d">What happens here</span>
+      </div>
+      <div class="flow-step flow-step--hold">
+        <span class="k">Buffer</span><span class="t">Name</span>
+        <span class="d">What waits here</span>
+      </div>
+      <div class="flow-step flow-step--move">
+        <span class="k">Move</span><span class="t">Name</span>
+        <span class="d">What travels here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================== CLOSING -->
+<section class="slide slide--section">
+  <div class="motif-layer" data-motif="band"></div>
+  <div style="max-width:78%">
+    <p class="eyebrow">In three sentences</p>
+    <h2 style="border-bottom:none;padding-bottom:0">Where this leaves the work</h2>
+    <ol class="bullets" style="font-size:var(--fs-sub);margin-top:var(--sp-s5)">
+      <li>REPLACE_ what was established.</li>
+      <li>REPLACE_ what was measured.</li>
+      <li>REPLACE_ what follows from it.</li>
+    </ol>
+    <p class="lede" style="margin-top:var(--sp-s7)">Questions.</p>
+  </div>
+</section>
+
+</div><!-- /.deck -->
+
+<!--
+  The ornaments, inlined once and cloned into [data-motif] placeholders by
+  the script. Inline rather than <img src> so they stroke themselves with
+  the live theme. _tools/new_deck.py fills these in from _assets/motifs/,
+  so a regenerated motif reaches the next deck automatically.
+
+    motif-band   a wide shallow vault — hero slides
+    motif-dome   a quad-meshed shell, three-quarter view
+    motif-slice  two half-slices with twelve level bands (informative)
+-->
+<template id="motif-band"><!--MOTIF:band--></template>
+<template id="motif-slice"><!--MOTIF:slice--></template>
+<template id="motif-dome"><!--MOTIF:dome--></template>
+
+<div class="hint">
+  <span class="mono">&larr; &rarr;</span> move &middot;
+  <span class="mono">P</span> present &middot;
+  <span class="mono">T</span> theme &middot;
+  <span class="mono">F</span> fullscreen
+</div>
+
+<script>
+/* ------------------------------------------------------------------ *
+ *  Deck runtime. No dependencies: a published Artifact blocks every
+ *  external request, so everything the deck needs lives in this file.
+ *
+ *  Four jobs:
+ *    1. clone the ornaments into their placeholders
+ *    2. build the section rail and breadcrumb from the contents slide
+ *    3. number the slides and stamp the running foot
+ *    4. present mode, and the theme switcher
+ *
+ *  _tools/to_pptx.py reproduces 1-3 for the PowerPoint copy. Change one
+ *  and change the other, or the two lanes stop being the same deck.
+ * ------------------------------------------------------------------ */
+(function () {
+  'use strict';
+
+  var deck = document.querySelector('.deck');
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+
+  /* -- 1. ornaments ------------------------------------------------- */
+  document.querySelectorAll('[data-motif]').forEach(function (host) {
+    var tpl = document.getElementById('motif-' + host.dataset.motif);
+    if (tpl) host.appendChild(tpl.content.cloneNode(true));
+  });
+
+  /* -- 2. the rail -------------------------------------------------- */
+  var tocItems = Array.prototype.slice.call(
+    document.querySelectorAll('#toc > li'));
+
+  var sections = tocItems.map(function (li) {
+    var title = (li.querySelector('.toc-t') || {}).textContent || '';
+    return {
+      n: li.dataset.sec,
+      title: title,
+      short: li.dataset.short || title.replace(/^The\s+/i, '')
+    };
+  });
+
+  /* Distinct subsections per section, in slide order -- this is what the
+     progress dots count. A section with one subsection gets no dots: a
+     single dot communicates nothing. */
+  var subs = {};
+  slides.forEach(function (s) {
+    var sec = s.dataset.sec, sub = s.dataset.sub;
+    if (!sec || !sub) return;
+    (subs[sec] = subs[sec] || []);
+    if (subs[sec].indexOf(sub) === -1) subs[sec].push(sub);
+  });
+
+  function railFor(sec, sub) {
+    var nav = document.createElement('nav');
+    nav.className = 'rail';
+    nav.setAttribute('aria-hidden', 'true');
+
+    var row = document.createElement('div');
+    row.className = 'rail-secs';
+    sections.forEach(function (s) {
+      var el = document.createElement('span');
+      el.className = 'rail-sec' +
+        (s.n === sec ? ' is-current' : (+s.n < +sec ? ' is-past' : ''));
+      el.innerHTML = '<span class="rail-num">' + s.n + '</span>' + s.short;
+      row.appendChild(el);
+    });
+    nav.appendChild(row);
+
+    var crumb = document.createElement('div');
+    crumb.className = 'rail-crumb';
+    var here = sections.filter(function (s) { return s.n === sec; })[0];
+    var path = document.createElement('span');
+    path.innerHTML = (here ? here.title : '') +
+      (sub ? '<span class="crumb-sep">&rsaquo;</span>' +
+             '<span class="crumb-sub">' + sub + '</span>' : '');
+    crumb.appendChild(path);
+
+    var list = subs[sec] || [];
+    if (sub && list.length > 1) {
+      var i = list.indexOf(sub);
+      var dots = document.createElement('span');
+      dots.className = 'crumb-dots';
+      dots.innerHTML = list.map(function (_, j) {
+        return '<i class="' + (j === i ? 'on' : '') + '"></i>';
+      }).join('') + '<span style="margin-left:8px">' +
+        (i + 1) + ' / ' + list.length + '</span>';
+      crumb.appendChild(dots);
+    }
+    nav.appendChild(crumb);
+    return nav;
+  }
+
+  slides.forEach(function (s) {
+    if (!s.dataset.sec) return;
+    if (s.classList.contains('slide--title') ||
+        s.classList.contains('slide--section')) return;
+    s.insertBefore(railFor(s.dataset.sec, s.dataset.sub), s.firstChild);
+  });
+
+  /* Section dividers re-show the contents with the current section lit.
+     This is the single most effective orientation device in a long talk. */
+  document.querySelectorAll('[data-toc-clone]').forEach(function (host) {
+    var sec = host.closest('.slide').dataset.sec;
+    tocItems.forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.classList.remove('is-current', 'is-done');
+      if (c.dataset.sec === sec) c.classList.add('is-current');
+      else if (+c.dataset.sec < +sec) c.classList.add('is-done');
+      host.appendChild(c);
+    });
+  });
+
+  /* -- 3. numbering and running foot -------------------------------- */
+  var foot = (deck && deck.dataset.foot) || '';
+  slides.forEach(function (s, i) {
+    if (s.classList.contains('slide--title')) return;
+    s.dataset.n = String(i + 1);
+    if (!s.dataset.foot) s.dataset.foot = foot;
+  });
+
+  /* -- 4a. theme switcher ------------------------------------------- */
+  var THEMES = [
+    ['azure',      'Sharif Azure',     '#1147D6', '#0A2FA8'],
+    ['ember',      'Steel & Ember',    '#E2521A', '#2C5F8A'],
+    ['petrol',     'Gridshell Petrol', '#0B7C8C', '#D08A1C'],
+    ['blueprint',  'Blueprint (dark)', '#35C5F0', '#0B1B33'],
+    ['terracotta', 'Terracotta',       '#C0522B', '#3B5BA5']
+  ];
+
+  var bar = document.createElement('div');
+  bar.className = 'themebar';
+  bar.innerHTML = '<span class="lbl">Theme</span>';
+
+  function applyTheme(name) {
+    document.documentElement.dataset.theme = name;
+    try { localStorage.setItem('deck-theme', name); } catch (e) {}
+    bar.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.theme === name));
+    });
+  }
+
+  THEMES.forEach(function (t) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.theme = t[0];
+    b.title = t[1];
+    b.setAttribute('aria-label', t[1]);
+    b.style.setProperty('--sw-a', t[2]);
+    b.style.setProperty('--sw-b', t[3]);
+    b.addEventListener('click', function () { applyTheme(t[0]); });
+    bar.appendChild(b);
+  });
+  document.body.appendChild(bar);
+
+  var saved = null;
+  try { saved = localStorage.getItem('deck-theme'); } catch (e) {}
+  applyTheme(saved || document.documentElement.dataset.theme || 'azure');
+
+  /* -- 4b. present mode --------------------------------------------- */
+  var i = 0;
+
+  function fit() {
+    if (!document.body.classList.contains('present')) return;
+    var s = slides[i];
+    if (!s) return;
+    var k = Math.min(window.innerWidth / s.offsetWidth,
+                     window.innerHeight / s.offsetHeight);
+    s.style.transform = 'scale(' + k + ')';
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, j) {
+      s.classList.toggle('is-current', j === i);
+      if (j !== i) s.style.transform = '';
+    });
+    fit();
+    if (!document.body.classList.contains('present')) {
+      slides[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function present(on) {
+    document.body.classList.toggle('present', on);
+    show(i);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (/^(INPUT|TEXTAREA)$/.test((e.target || {}).tagName || '')) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ':
+        show(i + 1); e.preventDefault(); break;
+      case 'ArrowLeft': case 'PageUp':
+        show(i - 1); e.preventDefault(); break;
+      case 'Home': show(0); break;
+      case 'End': show(slides.length - 1); break;
+      case 'p': case 'P':
+        present(!document.body.classList.contains('present')); break;
+      case 't': case 'T': {
+        var names = THEMES.map(function (t) { return t[0]; });
+        var cur = names.indexOf(document.documentElement.dataset.theme);
+        applyTheme(names[(cur + 1) % names.length]);
+        break;
+      }
+      case 'Escape': present(false); break;
+      case 'f': case 'F':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+        break;
+    }
+  });
+
+  window.addEventListener('resize', fit);
+  var start = parseInt((location.hash || '').slice(1), 10);
+  show(Number.isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 2a — Model Verification Status</title>
+<!-- Resolved and inlined by _tools/bundle.py. Leave this tag alone. -->
+<link rel="stylesheet" href="../_design-system/deck.css">
+</head>
+<body>
+
+<!--
+  ==================================================================
+  Phase 2a — Model Verification Status — 2026-08-17
+  ==================================================================
+
+  EDIT THIS FILE. Publish deck.build.html.
+
+    python _tools/bundle.py 2026-08-17_phase2a-status
+
+  Every slide is  <section class="slide" data-n="N" data-foot="...">.
+  data-n is the slide number, data-foot the running footer. Both render
+  from CSS, so renumbering means editing one attribute.
+
+  Components available (all defined in _design-system/deck.css):
+    .eyebrow  .lede  .callout[--caution|--negative|--positive]
+    .stats > .stat[--positive|--caution|--negative]
+    .chip[--done|--wip|--blocked]   .cols--2 / --3 / --3-2 / --2-3
+    ul.bullets  ol.bullets   figure + figcaption   table   pre/code
+    .math (inline Unicode)   .math-block (SVG from tex2svg.py)
+
+  Keep the slide count honest. Eight strong slides beat sixteen thin ones.
+  Delete every example slide below that you do not use.
+-->
+
+<div class="deck">
+
+<!-- ============================================================ 1 -->
+<section class="slide slide--title" data-n="" data-foot="">
+  <p class="eyebrow">Supervisor meeting · 17 August 2026</p>
+  <h1>Phase 2a — Model Verification Status</h1>
+  <p class="lede serif">
+    Bi-objective optimization of the construction process of
+    prefabricated steel gridshells
+  </p>
+  <p class="sm muted" style="margin-top:var(--sp-s6)">
+    Nassrin Sharifi<br>
+    <span class="faint">Phase 2a — model verification via Pyomo + CBC</span>
+  </p>
+</section>
+
+<div class="notes">
+  Open with the ask, not the recap. They know the project; they do not know
+  what you need from them today. Say it in the first thirty seconds.
+</div>
+
+<!-- ============================================================ 2 -->
+<section class="slide" data-n="2" data-foot="Gridshell MO-MILP">
+  <h2>Where we are</h2>
+  <div class="body cols cols--3-2">
+    <ul class="bullets">
+      <li>
+        <strong>Formulation complete.</strong>
+        <span class="sub">All sets, parameters, variables and constraints in <code>formulation/main.tex</code></span>
+      </li>
+      <li>
+        <strong>Pyomo model implemented against the dummy instance.</strong>
+        <span class="sub">~10 module types, ~25 group types, T<sub>max</sub> = 50 days</span>
+      </li>
+      <li>
+        <strong>Single-objective runs verified.</strong>
+        <span class="sub">Cost and weighted duration each solved to optimality; balances and precedence check out</span>
+      </li>
+    </ul>
+    <div class="stack">
+      <div class="callout">
+        <span class="label">Phase 2a gate</span>
+        The formulation must be verified on the dummy instance before any
+        scaling work begins.
+      </div>
+      <div class="row">
+        <span class="chip chip--done">Formulation</span>
+        <span class="chip chip--done">Single-obj</span>
+        <span class="chip chip--wip">Weighted sum</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="slide" data-n="3" data-foot="Gridshell MO-MILP">
+  <h2>Since the last meeting</h2>
+  <div class="body stack">
+    <div class="stats">
+      <!-- Placeholders stay visibly "—" until a real value replaces them.
+           Never fill these with a plausible-looking number. -->
+      <div class="stat stat--positive">
+        <span class="value">—</span>
+        <span class="label">Optimality gap, cost objective</span>
+      </div>
+      <div class="stat">
+        <span class="value">—</span>
+        <span class="label">CBC runtime, dummy instance</span>
+      </div>
+      <div class="stat stat--caution">
+        <span class="value">—</span>
+        <span class="label">Formulation ↔ code gaps found</span>
+      </div>
+    </div>
+    <div class="callout callout--positive">
+      <span class="label">Key claim</span>
+      One sentence stating what the numbers above establish. Write it only
+      once the numbers are real — a claim drafted around placeholders tends
+      to survive the placeholders.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="slide" data-n="4" data-foot="Gridshell MO-MILP">
+  <h2>Trade-off behaviour</h2>
+  <div class="body cols cols--2-3">
+    <div class="stack">
+      <h4>Reading</h4>
+      <ul class="bullets sm">
+        <li>Each point is one weighted-sum solve.</li>
+        <li>The knee sits where on-site duration stops buying cost reduction.</li>
+        <li>Non-convex regions are invisible to weighted sum — flagged for AUGMECON in Phase 2b.</li>
+      </ul>
+    </div>
+    <figure>
+      <img src="figures/2026-08-02_0157_pareto_augmecon.png" alt="Pareto front: total cost against total weighted duration">
+      <figcaption>
+        Cost against weighted duration, dummy instance.
+        <span class="src">results/2026-08-02_0157_pareto_augmecon.png @ 8382e27a</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="notes">
+  Pull the real figure first:
+  python _tools/pull_figures.py 2026-08-17_phase2a-status --pick pareto
+  then fix the src= path and the provenance line in the figcaption.
+</div>
+
+<!-- ============================================================ 5 -->
+<section class="slide" data-n="5" data-foot="Gridshell MO-MILP">
+  <h2>The gap I want to flag</h2>
+  <div class="body cols cols--2">
+    <div class="stack">
+      <h4>In the formulation</h4>
+      <!-- Heavy math must be pre-rendered — CDN math libraries are blocked
+           in a published Artifact. Generate with:
+           python _tools/tex2svg.py 2026-08-17_phase2a-status c14 "\sum_{m} I^{F}_{m,t} \le V^{F}" --display
+           then swap the placeholder below for the .math-block line it prints. -->
+      <span class="math-block"><img src="figures/math-obj1.svg" alt="min C = sum over p of c_p x_p plus sum over m of h_m I^F_{m,t}"></span>
+      <p class="sm muted">Rendered ahead of time by <code>tex2svg.py</code>.</p>
+      <p class="sm muted">
+        Inline Unicode math is fine for light expressions:
+        <span class="math">I<sup>F</sup><sub>m,t</sub> ≥ 0 ∀ m ∈ 𝓜, t ∈ 𝓣</span>
+      </p>
+    </div>
+    <div class="stack">
+      <h4>In the code</h4>
+      <pre><code>GridshellMILP
+  .inventory_balance_factory()</code></pre>
+      <div class="callout callout--caution">
+        <span class="label">Decision needed</span>
+        Withdrawal at completion overstates available capacity when assembly
+        spans several days. Do we refine it now, or record it and move to
+        Phase 2b?
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="slide" data-n="6" data-foot="Gridshell MO-MILP">
+  <h2>Verification results</h2>
+  <div class="body">
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Check</th>
+            <th>Objective</th>
+            <th class="num">Value</th>
+            <th class="num">Gap</th>
+            <th class="num">Runtime</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Min cost, single objective</td>
+            <td>C</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>
+            <td><span class="chip chip--done">Verified</span></td>
+          </tr>
+          <tr>
+            <td>Min weighted duration, single objective</td>
+            <td>T</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>
+            <td><span class="chip chip--done">Verified</span></td>
+          </tr>
+          <tr class="is-key">
+            <td>Weighted sum, λ = 0.5</td>
+            <td>C, T</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>
+            <td><span class="chip chip--wip">In progress</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="xs faint" style="margin-top:var(--sp-s4)">
+      CBC 2.10 · dummy instance · figures and numbers traceable via figures/SOURCES.md
+    </p>
+  </div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="slide slide--section" data-n="" data-foot="">
+  <p class="eyebrow">What I need from you</p>
+  <h1>Two decisions</h1>
+</section>
+
+<!-- ============================================================ 8 -->
+<section class="slide" data-n="8" data-foot="Gridshell MO-MILP">
+  <h2>Decisions needed</h2>
+  <div class="body stack">
+    <ol class="bullets">
+      <li>
+        <strong>Inventory withdrawal timing.</strong>
+        <span class="sub">Refine to per-day consumption now, or record the assumption and revisit in Phase 2b?</span>
+      </li>
+      <li>
+        <strong>Slice-2 start condition.</strong>
+        <span class="sub">Keep "slice 1 fully complete" as a hard constraint, or relax to partial overlap? The relaxation enlarges the feasible region and may move the knee.</span>
+      </li>
+    </ol>
+    <div class="callout">
+      <span class="label">My recommendation</span>
+      Record both, proceed to Phase 2b. Neither changes whether the formulation
+      is correct, and both are cheaper to relax once the scaling method is chosen.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 9 -->
+<section class="slide" data-n="9" data-foot="Gridshell MO-MILP">
+  <h2>Before the next meeting</h2>
+  <div class="body cols cols--2">
+    <ol class="bullets">
+      <li>
+        <strong>Close the weighted-sum sweep.</strong>
+        <span class="sub">Document trade-off behaviour across λ</span>
+      </li>
+      <li>
+        <strong>Write the formulation ↔ code gap log.</strong>
+        <span class="sub">Into <code>20 Model/Decision Log.md</code></span>
+      </li>
+      <li>
+        <strong>Scope the Phase 2b method.</strong>
+        <span class="sub">Shortlist from the MILP scaling literature</span>
+      </li>
+    </ol>
+    <div class="stack">
+      <div class="callout callout--positive">
+        <span class="label">Phase gate</span>
+        Phase 2b opens once the weighted-sum sweep is documented and the gap
+        log is closed.
+      </div>
+      <p class="sm muted">Next meeting: <strong>TBD</strong></p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.deck -->
+
+<div class="hint">→ / space · <kbd>P</kbd> present · <kbd>Esc</kbd> exit · <kbd>Ctrl+P</kbd> PDF</div>
+
+<script>
+/* Present mode. No dependencies — a published Artifact blocks every
+   external request, so everything the deck needs lives in this file. */
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let i = 0;
+
+  function fit() {
+    if (!document.body.classList.contains('present')) return;
+    const s = slides[i];
+    if (!s) return;
+    const k = Math.min(window.innerWidth / s.offsetWidth, window.innerHeight / s.offsetHeight);
+    s.style.transform = 'scale(' + k + ')';
+  }
+
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach(function (s, j) {
+      s.classList.toggle('is-current', j === i);
+      if (j !== i) s.style.transform = '';
+    });
+    fit();
+    if (!document.body.classList.contains('present')) {
+      slides[i].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+
+  function present(on) {
+    document.body.classList.toggle('present', on);
+    show(i);
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': show(i + 1); e.preventDefault(); break;
+      case 'ArrowLeft':  case 'PageUp':          show(i - 1); e.preventDefault(); break;
+      case 'Home': show(0); break;
+      case 'End':  show(slides.length - 1); break;
+      case 'p': case 'P': present(!document.body.classList.contains('present')); break;
+      case 'Escape': present(false); break;
+      case 'f': case 'F':
+        if (document.fullscreenElement) document.exitFullscreen();
+        else document.documentElement.requestFullscreen();
+        break;
+    }
+  });
+
+  window.addEventListener('resize', fit);
+  const start = parseInt((location.hash || '').slice(1), 10);
+  show(Number.isFinite(start) && start > 0 ? start - 1 : 0);
+})();
+</script>
+
+</body>
+</html>

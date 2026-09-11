@@ -1,0 +1,165 @@
+% ====================================================================
+%  {{TITLE}}
+%  {{AUTHOR}} — {{DATE}}
+%
+%  Build:   cd "{{DATE}}_{{SLUG}}"  &&  latexmk -pdf deck.tex
+%  Clean:   latexmk -C
+%
+%  latexmkrc in this folder puts ../_design-system on TEXINPUTS, which is
+%  how \usetheme{thesis} resolves. If you build from an editor instead of
+%  latexmk, point its TEXINPUTS at that folder too.
+%
+%  Colors come from tokens.json via beamercolorthemethesis.sty. Do not set
+%  colors here — edit tokens.json and re-run build_tokens.py so the HTML
+%  decks move with it.
+% ====================================================================
+\documentclass[aspectratio=169, 11pt]{beamer}
+\usetheme{thesis}
+
+\usepackage{siunitx}
+% booktabs, graphicx, amsmath/mathtools/bm and hyperref all come in via the
+% theme. Do NOT load hyperref here -- beamer loads it already and a second
+% \usepackage with options is an option clash.
+
+\title{{{TITLE}}}
+\subtitle{Bi-objective optimization of the construction process of prefabricated steel gridshells}
+\author{{{AUTHOR}}}
+\institute{Construction Management and Engineering}
+\date{{{DATE_LONG}}}
+
+% Short title feeds the footline.
+\titlegraphic{}
+\makeatletter
+\def\insertshorttitle{{{SHORT_TITLE}}}
+\makeatother
+
+\begin{document}
+
+\begin{frame}[plain, noframenumbering]
+  \titlepage
+\end{frame}
+
+% --------------------------------------------------------------------
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ====================================================================
+\section{Problem and scope}
+% ====================================================================
+
+\begin{frame}{The construction process under study}
+  \framesubtitle{Six stages, two objectives, one deterministic model}
+
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{enumerate}
+        \item Factory production lines (steel plate cutting)
+        \item Factory inventory of cut plates
+        \item Module assembly, same factory
+        \item Truck transport, factory $\to$ warehouse
+        \item Truck transport, warehouse $\to$ site
+        \item On-site assembly of gridshell modules
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \keyclaim{Minimize total cost $C$ and total weighted duration $T$
+                over a structure of 216 module types in two symmetrical
+                half-slices.}
+      \vspace{0.6em}
+      \srcnote{formulation/main.tex §1}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+\section{Formulation}
+% ====================================================================
+
+\begin{frame}{Objective functions}
+  % Math is native here — this is the reason the formal lane is Beamer.
+  % Paste straight from formulation/main.tex; \set, \vect, \abs, \obj and
+  % \con are all defined in the theme.
+  \begin{align}
+    \min \quad & C = \sum_{p \in \set{P}} c_p\, x_p + \dots \tag{Obj.1} \\[0.4em]
+    \min \quad & T = w_F T_F + w_W T_W + w_S T_S \tag{Obj.2}
+  \end{align}
+
+  \vspace{0.4em}
+  \keyclaim{Both objectives stay separate. Scalarization is a solution
+            method, not a modelling choice.}
+\end{frame}
+
+\begin{frame}{Verification status}
+  \begin{table}
+    \centering\small
+    \begin{tabular}{@{}llrrr@{}}
+      \toprule
+      \textbf{Run} & \textbf{Objective} & \textbf{Value} & \textbf{Gap} & \textbf{Time (s)} \\
+      \midrule
+      Single objective & $C$    & --- & --- & --- \\
+      Single objective & $T$    & --- & --- & --- \\
+      Weighted sum     & $C, T$ & --- & --- & --- \\
+      \bottomrule
+    \end{tabular}
+  \end{table}
+  \vspace{0.5em}
+  \srcnote{CBC 2.10, dummy instance — see figures/SOURCES.md}
+\end{frame}
+
+% ====================================================================
+\section{Results}
+% ====================================================================
+
+\begin{frame}{Pareto behaviour}
+  \begin{columns}[T]
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}
+        \item Each point is one weighted-sum solve
+        \item The knee marks where duration stops buying cost
+        \item Weighted sum cannot recover non-convex regions
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      % pull first:  python _tools/pull_figures.py {{DATE}}_{{SLUG}} --pick pareto
+      % \deckfigure draws a visible placeholder if the file is not there yet,
+      % so the template compiles before you have pulled anything.
+      \deckfigure{figures/REPLACE_pareto.png}
+      \srcnote{results/YYYY-MM-DD\_pareto\_augmecon.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Where the numbers land}
+  \begin{columns}[T]
+    \begin{column}{0.31\textwidth}\stat{---}{Optimality gap, cost}\end{column}
+    \begin{column}{0.31\textwidth}\stat{---}{CBC runtime}\end{column}
+    \begin{column}{0.31\textwidth}\stat{---}{Formulation--code gaps}\end{column}
+  \end{columns}
+\end{frame}
+
+% ====================================================================
+\section{Next phase}
+% ====================================================================
+
+\begin{frame}{Phase 2b}
+  \begin{itemize}
+    \item Scale to the full 216-module structure
+    \item Select a solution method from the MILP scaling literature
+    \item Relax the flagged assumptions in order of impact
+  \end{itemize}
+
+  \vspace{0.6em}
+  \keyclaim{Phase 2b opens only once the dummy-instance results are
+            verified physically meaningful.}
+\end{frame}
+
+\begin{frame}[plain, noframenumbering]
+  \vfill
+  \centering
+  {\Large\bfseries Thank you}\\[0.4em]
+  {\small\color{tsinkmuted}Questions}
+  \vfill
+\end{frame}
+
+\end{document}
