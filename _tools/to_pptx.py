@@ -29,6 +29,18 @@ happen silently:
 What does not round-trip: shapes you move or restyle, and slides you add
 from scratch. Those live in the .pptx only, and --pull-text says so instead
 of pretending otherwise.
+
+Equations
+---------
+An equation the HTML shows as a pre-rendered SVG goes into the .pptx as a
+native PowerPoint equation, built from the LaTeX that tex2svg.py keeps
+beside it (figures/math-<name>.tex) by tex2omml.py. Click it and the
+equation editor opens; nothing is a picture. The 600-dpi PNG rides along
+only as the fallback that non-Office viewers show.
+
+An edited equation cannot be turned back into LaTeX, so --pull-text does
+not try: it names every equation you changed in PowerPoint and the .tex
+file it came from, so the edit can be carried to the source by hand.
 """
 
 from __future__ import annotations
@@ -52,12 +64,26 @@ from pptx.dml.color import RGBColor  # noqa: E402
 from pptx.enum.dml import MSO_THEME_COLOR  # noqa: E402
 from pptx.enum.shapes import MSO_SHAPE  # noqa: E402
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN  # noqa: E402
+from pptx.oxml.ns import qn  # noqa: E402
 from pptx.util import Emu, Pt  # noqa: E402
 
 from pptx_theme import THEME_PPTX, Grid, load_tokens, px  # noqa: E402
-from tex2svg import SVG_SCALE  # noqa: E402
+from tex2omml import TexMathError, plain_text, to_omml  # noqa: E402
+from tex2svg import PNG_DPI, SVG_SCALE  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+
+# Namespaces a native equation is written in. PowerPoint stores one as an
+# mc:AlternateContent: an a14:m text body for Office 2010+, and a picture
+# of the same equation for anything older.
+URI_P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+URI_A = "http://schemas.openxmlformats.org/drawingml/2006/main"
+URI_R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+URI_A14 = "http://schemas.microsoft.com/office/drawing/2010/main"
+URI_MC = "http://schemas.openxmlformats.org/markup-compatibility/2006"
+
+# alt-text of a shape the exporter owns outright (rail, section number...)
+CHROME = "ts:chrome"
 
 SLOT_TO_MSO = {
     "dk1": MSO_THEME_COLOR.TEXT_1,
@@ -393,6 +419,14 @@ class Reader:
 
         if "notes" in cls:
             return []
+        if tag == "dl" and "notation" in cls:
+            return [self.notation(el, width)]
+        if tag == "div" and "cols" in cls:
+            return [self.cols(el, width)]
+        if "card" in cls:
+            return [self.card(el, width)]
+        if "flow" in cls:
+            return [self.flow(el, width)]
         if tag == "figure":
             return [self.figure(el, width)]
         if tag == "img":
@@ -419,6 +453,11 @@ class Reader:
             return [self.para(el, width, base)]
         if "math-block" in cls:
             img = el.find(".//img")
+            eq = self.equation(img, width) if img is not None else None
+            if eq is not None:
+                eq.elastic = False
+                eq.height = min(eq.meta["natural"][1] * SVG_SCALE, self.g.body_h * 0.55)
+                return [eq]
             if img is not None:
                 b = self.image(img, width)
                 b.elastic = False          # an equation has a natural size
@@ -475,13 +514,20 @@ class Reader:
         return b
 
     def bullets(self, el, width) -> Block:
-        base = Style(self.t.fs["sm"] if "sm" in self.cls(el) else self.t.fs["body"])
+        # .sm on the list, or on a container (.legend is .sm by definition)
+        small = "sm" in self.cls(el) or any(
+            {"sm", "legend"} & self.cls(a) for a in el.iterancestors()
+            if isinstance(a.tag, str))
+        base = Style(self.t.fs["sm"] if small else self.t.fs["body"])
         paras: list[Para] = []
+        # .legend li { margin-bottom: 8px }; everywhere else 16px
+        step = self.t.sp["s2"] if any("legend" in self.cls(a) for a in el.iterancestors()
+                                     if isinstance(a.tag, str)) else self.t.sp["s4"]
         for li in el.findall("li"):
             subs = [c for c in li if "sub" in self.cls(c)]
             main = self.inline.segs(li, base, skip=set(subs))
             paras.append(Para(main, level=0, bullet=True, size=base.size,
-                              space_before=self.t.sp["s4"] if paras else 0))
+                              space_before=step if paras else 0))
             for sub in subs:
                 sst = replace(base, size=self.t.fs["sm"], color="ink_muted")
                 paras.append(Para(self.inline.segs(sub, sst), level=1, bullet=False,
@@ -539,9 +585,150 @@ class Reader:
         b.height = self.t.fs["xs"] * 2.6
         return b
 
+    def equation(self, img, width) -> Block | None:
+        """A pre-rendered equation whose LaTeX was kept: a native equation.
+
+        tex2svg.py writes math-<name>.tex beside every SVG it renders, so
+        the source is always there for decks built with it. Without it the
+        equation stays a picture -- the old behaviour, and still correct.
+        """
+        src = img.get("src") or ""
+        path = self.dir / src
+        if not path.stem.startswith("math-"):
+            return None
+        tex = path.with_suffix(".tex")
+        if not tex.is_file():
+            return None
+        png = path.with_suffix(".png")
+        natural = (640.0, 120.0)
+        if png.is_file():
+            from PIL import Image as PILImage
+            with PILImage.open(png) as im:
+                iw, ih = im.size
+            # the equation at the 12pt it was typeset in, in CSS px
+            natural = (iw * 96.0 / PNG_DPI, ih * 96.0 / PNG_DPI)
+        b = Block("equation", img, [], meta={
+            "tex": tex, "png": png if png.is_file() else None,
+            "alt": img.get("alt") or "", "natural": natural, "caption_h": 0.0})
+        b.elastic = True
+        b.height = natural[1] * SVG_SCALE
+        return b
+
+    def cols(self, el, width) -> Block:
+        """A .cols row nested inside the body -- cards under an equation."""
+        cls = self.cls(el)
+        ratio = next((r for r in ("3-2", "2-3", "3", "2") if f"cols--{r}" in cls), "2")
+        kids = [c for c in el if isinstance(c.tag, str) and c.tag is not LH.etree.Comment]
+        parts = {"2": [1, 1], "3": [1, 1, 1], "3-2": [3, 2], "2-3": [2, 3]}[ratio]
+        if len(parts) != len(kids):
+            parts = [1] * len(kids)
+        avail = width - self.g.gap * (len(parts) - 1)
+        widths = [avail * p / sum(parts) for p in parts]
+        columns = [self.block(k, cw) for k, cw in zip(kids, widths)]
+        gap = self.t.sp["s4"]
+        b = Block("cols", el, meta={"widths": widths, "columns": columns})
+        b.height = max((sum(c.height for c in col) + gap * max(len(col) - 1, 0)
+                        for col in columns), default=0.0)
+        return b
+
+    def notation(self, el, width) -> Block:
+        """dl.notation: symbol | meaning | unit, one row per <dt>.
+
+        In a narrow column (a card in a row of three) the list sets the
+        symbol at .sm and the meaning at .xs, as the Beamer lane's
+        notation[compact] does -- at full size it cannot fit the slide.
+        """
+        rows: list[list] = []
+        for child in el:
+            if not isinstance(child.tag, str):
+                continue
+            if child.tag == "dt":
+                rows.append([child, None, None])
+            elif child.tag == "dd" and rows:
+                rows[-1][2 if "unit" in self.cls(child) else 1] = child
+        fs = self.t.fs
+        compact = width < 400
+        sym_fs, mean_fs = (fs["sm"], fs["xs"]) if compact else (fs["body"], fs["sm"])
+        row_gap = self.t.sp["s1"] if compact else self.t.sp["s2"]
+        # Cambria Math italic and Consolas run wider than the Segoe UI fit
+        sym_w = max((text_w(norm(r[0].text_content()), sym_fs) for r in rows),
+                    default=40.0) * 1.5 + self.t.sp["s3"]
+        unit_w = max((text_w(norm(r[2].text_content()), fs["xs"]) * 1.35
+                      for r in rows if r[2] is not None), default=0.0)
+        unit_w = unit_w + self.t.sp["s4"] if unit_w else 0.0
+        sym_w = min(sym_w, width * 0.45)
+        mean_w = max(width - sym_w - unit_w, 80.0)
+        heights = []
+        for dt, dd, _unit in rows:
+            n = wrapped_lines([(norm(dd.text_content()), mean_fs, False)], mean_w) if dd is not None else 1
+            heights.append(max(n * mean_fs * self.t.leading["normal"],
+                               sym_fs * self.t.leading["normal"]) + row_gap)
+        b = Block("notation", el, meta={"rows": rows, "widths": (sym_w, mean_w, unit_w),
+                                        "heights": heights,
+                                        "sizes": (sym_fs, mean_fs, row_gap)})
+        b.height = sum(heights)
+        return b
+
+    def card(self, el, width) -> Block:
+        """.card: a bordered box holding a label and ordinary blocks."""
+        cls = self.cls(el)
+        variant = ("accent" if "card--accent" in cls
+                   else "fill" if "card--fill" in cls else "plain")
+        pad_x, pad_y = self.t.sp["s5"], self.t.sp["s4"]
+        inner = width - 2 * pad_x
+        children: list[Block] = []
+        label = next((c for c in el if isinstance(c.tag, str)
+                      and "label" in self.cls(c)), None)
+        if label is not None:
+            st = Style(self.t.fs["xs"], bold=True,
+                       color="accent" if variant == "accent" else "ink_muted")
+            segs = self.inline.segs(label, st)
+            for s in segs:
+                s.text = s.text.upper()
+            p = Para(segs, bullet=False, size=st.size)
+            lb = Block("text", label, [p])
+            lb.height = self._measure([p], inner)
+            children.append(lb)
+        for child in el:
+            if child is label or not isinstance(child.tag, str) or child.tag is LH.etree.Comment:
+                continue
+            children.extend(self.block(child, inner))
+        for c in children:
+            c.elastic = False
+        gaps = [self.t.sp["s2"] if (i == 0 and label is not None) else self.t.sp["s4"]
+                for i in range(len(children) - 1)]
+        b = Block("card", el, meta={"variant": variant, "children": children, "gaps": gaps})
+        b.height = 2 * pad_y + sum(c.height for c in children) + sum(gaps)
+        return b
+
+    def flow(self, el, width) -> Block:
+        """.flow: stages in a row, joined by arrows."""
+        steps = [c for c in el if isinstance(c.tag, str) and "flow-step" in self.cls(c)]
+        gap = self.t.sp["s5"]
+        sw = (width - gap * (len(steps) - 1)) / max(len(steps), 1)
+        inner = sw - self.t.sp["s5"] - self.t.sp["s4"]
+        fs, lead = self.t.fs, self.t.leading["normal"]
+        tallest = 0.0
+        for st in steps:
+            h = 0.0
+            for part, size, bold in (("k", fs["xs"], True), ("t", fs["sm"], True),
+                                     ("d", fs["xs"], False)):
+                span = st.find(f".//span[@class='{part}']")
+                if span is not None:
+                    h += wrapped_lines([(norm(span.text_content()), size, bold)],
+                                       inner) * size * lead + 3
+            tallest = max(tallest, h)
+        b = Block("flow", el, meta={"steps": steps, "step_w": sw})
+        b.height = tallest + 2 * self.t.sp["s4"]
+        return b
+
     def figure(self, el, width) -> Block:
         img = el.find(".//img")
         cap = el.find(".//figcaption")
+        if img is not None and cap is None:
+            eq = self.equation(img, width)
+            if eq is not None:
+                return eq
         paras: list[Para] = []
         if cap is not None:
             st = Style(self.t.fs["xs"], color="ink_muted")
@@ -552,7 +739,19 @@ class Reader:
         b.meta["caption_h"] = self._measure(paras, width) + (self.t.sp["s3"] if paras else 0)
         b.elastic = True
         b.height = 240 + b.meta["caption_h"]
+        # figure--strip: its own height at full width, capped as deck.css
+        # caps it (max-height: 160px), never stretched to fill the column
+        if "figure--strip" in self.cls(el) and img is not None and img.get("src"):
+            path = self.dir / img.get("src")
+            if path.suffix.lower() == ".svg":
+                path = svg_to_png(path) or path
+            if path.is_file():
+                nw, nh = natural_size(path)
+                b.elastic = False
+                b.height = min(width * nh / nw, self.STRIP_MAX_H) + b.meta["caption_h"]
         return b
+
+    STRIP_MAX_H = 160.0
 
     def image(self, el, width) -> Block:
         b = Block("figure", el, [], meta={"src": el.get("src"),
@@ -604,6 +803,7 @@ class Writer:
         self.dir = deck_dir
         self.warn = warn
         self.map: dict[str, list] = {}
+        self.equations: dict[str, dict] = {}
         self._n = 0
 
     # -------------------------------------------------------- utilities
@@ -877,6 +1077,219 @@ class Writer:
         for cNvPr in pic._element.xpath(".//p:cNvPr")[:1]:
             cNvPr.set("descr", alt or path.name)
 
+    # ------------------------------------------------------- equations
+    # Office sets a formula in Cambria Math wider than TeX sets it in Latin
+    # Modern, and an equation array's rows further apart. Measured on this
+    # deck's equations: these are the factors a box has to allow for.
+    CAMBRIA_W = 1.12
+    CAMBRIA_H = 1.50
+
+    def put_equation(self, slide, si, b: Block, x, y, w, h):
+        """A native PowerPoint equation, with the PNG as the fallback.
+
+        Sized the way the picture was: the equation's natural size (the PNG
+        at the 12pt it was typeset in), never larger than the HTML shows it
+        (SVG_SCALE) and shrunk to fit the space it is given.
+        """
+        nw, nh = b.meta["natural"]
+        scale = min(SVG_SCALE, w / (nw * self.CAMBRIA_W), h / (nh * self.CAMBRIA_H))
+        dw = min(nw * scale * self.CAMBRIA_W, w)
+        dh = min(nh * scale * self.CAMBRIA_H, h)
+        size_pt = 12.0 * scale
+        tex: Path = b.meta["tex"]
+        try:
+            # tx1 is the theme's text colour (dk1 = ink): a theme recolour
+            # reaches the equations too
+            omml = to_omml(tex.read_text(encoding="utf-8"), size_pt, color="tx1")
+        except TexMathError as e:
+            self.warn(f"slide {si}: {tex.name} could not become a native equation "
+                      f"({e}); placed as a picture instead")
+            png = b.meta.get("png")
+            if png:
+                self._place_picture(slide, png, x, y, w, h, b.meta.get("alt", ""),
+                                    cap_natural=SVG_SCALE)
+            return
+        key = self.key(si)
+        bx, by = x + (w - dw) / 2, y + (h - dh) / 2
+        sid = slide.shapes._next_shape_id
+        name = f"Equation · {tex.stem.removeprefix('math-')}"
+        descr = f"ts:eq:{key}"
+        png = b.meta.get("png")
+        blip = '<a:noFill/>'
+        if png:
+            _, rid = slide.part.get_or_add_image_part(str(png))
+            blip = (f'<a:blipFill><a:blip r:embed="{rid}"/>'
+                    f'<a:stretch><a:fillRect/></a:stretch></a:blipFill>')
+        xfrm = (f'<a:xfrm><a:off x="{px(bx)}" y="{px(by)}"/>'
+                f'<a:ext cx="{px(dw)}" cy="{px(dh)}"/></a:xfrm>'
+                f'<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>')
+        nv = (f'<p:nvSpPr><p:cNvPr id="{sid}" name="{name}" descr="{descr}"/>'
+              f'<p:cNvSpPr txBox="1"/><p:nvPr/></p:nvSpPr>')
+        sz = int(round(size_pt * 100))
+        xml = (
+            f'<mc:AlternateContent xmlns:mc="{URI_MC}" xmlns:a14="{URI_A14}">'
+            f'<mc:Choice Requires="a14">'
+            f'<p:sp xmlns:p="{URI_P}" xmlns:a="{URI_A}">{nv}'
+            f'<p:spPr>{xfrm}<a:noFill/></p:spPr>'
+            f'<p:txBody><a:bodyPr wrap="none" lIns="0" tIns="0" rIns="0" bIns="0" '
+            f'rtlCol="0" anchor="ctr"><a:noAutofit/></a:bodyPr><a:lstStyle/>'
+            f'<a:p><a:pPr algn="ctr"/><a14:m>{omml}</a14:m>'
+            f'<a:endParaRPr lang="en-US" sz="{sz}"/></a:p></p:txBody></p:sp>'
+            f'</mc:Choice><mc:Fallback>'
+            f'<p:sp xmlns:p="{URI_P}" xmlns:a="{URI_A}" xmlns:r="{URI_R}">{nv}'
+            f'<p:spPr>{xfrm}{blip}</p:spPr>'
+            f'<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-US"/></a:p>'
+            f'</p:txBody></p:sp></mc:Fallback></mc:AlternateContent>')
+        slide.shapes._spTree.append(LH.etree.fromstring(xml))
+        self.equations[key] = {
+            "source": tex.relative_to(self.dir).as_posix(),
+            "text": plain_text(omml),
+        }
+
+    # -------------------------------------------------------- notation
+    def put_notation(self, slide, si, b: Block, x, y, w, h):
+        """dl.notation as a borderless three-column table."""
+        rows = b.meta["rows"]
+        sym_w, mean_w, unit_w = b.meta["widths"]
+        ncol = 3 if unit_w else 2
+        gf = slide.shapes.add_table(len(rows), ncol, Emu(px(x)), Emu(px(y)),
+                                    Emu(px(w)), Emu(px(h)))
+        gf.name = "notation"
+        tbl = gf.table
+        tbl._tbl.tblPr.set("firstRow", "0")
+        tbl._tbl.tblPr.set("bandRow", "0")
+        for st in tbl._tbl.tblPr.findall(self._NS_A + "tableStyleId"):
+            tbl._tbl.tblPr.remove(st)
+        widths = [sym_w, w - sym_w - unit_w, unit_w][:ncol]
+        for c, cw in enumerate(widths):
+            tbl.columns[c].width = Emu(px(cw))
+        inline = Inline(self.t)
+        paras_all: list[Para] = []
+        sym_fs, mean_fs, row_gap = b.meta["sizes"]
+        for r, (dt, dd, unit) in enumerate(rows):
+            tbl.rows[r].height = Emu(px(b.meta["heights"][r]))
+            key = "is-key" in set((dt.get("class") or "").split())
+            cells = [(dt, Style(sym_fs, math=True, italic=True,
+                                color="accent" if key else "ink"), "l"),
+                     (dd, Style(mean_fs, color="ink_muted"), "l"),
+                     (unit, Style(self.t.fs["xs"], mono=True, color="ink_faint"), "r")]
+            for c in range(ncol):
+                el, st, align = cells[c]
+                cell = tbl.cell(r, c)
+                cell.margin_left = Emu(0)
+                cell.margin_right = Emu(px(self.t.sp["s4"] if c < ncol - 1 else 0))
+                cell.margin_top = Emu(0)
+                cell.margin_bottom = Emu(px(row_gap))
+                cell.vertical_anchor = MSO_ANCHOR.TOP
+                self._clear_cell_fill(cell)
+                self._no_borders(cell)
+                segs = inline.segs(el, st) if el is not None else []
+                p = Para(segs, bullet=False, size=st.size, align=align)
+                cell.text_frame.word_wrap = True
+                self.write_paras(cell.text_frame, [p])
+                paras_all.append(p)
+        self.stamp(gf, self.key(si), paras_all)
+
+    def _no_borders(self, cell):
+        tcPr = cell._tc.get_or_add_tcPr()
+        ns = self._NS_A
+        for tag in ("lnL", "lnR", "lnT", "lnB"):
+            for old in tcPr.findall(ns + tag):
+                tcPr.remove(old)
+        for tag in ("lnB", "lnT", "lnR", "lnL"):
+            e = tcPr.makeelement(ns + tag, {})
+            e.append(e.makeelement(ns + "noFill", {}))
+            tcPr.insert(0, e)
+
+    # ------------------------------------------------------------ cols
+    def put_cols(self, slide, si, b: Block, x, y, w, h):
+        cx = x
+        for cw, col in zip(b.meta["widths"], b.meta["columns"]):
+            self.emit(slide, si, col, cx, y, cw, h)
+            cx += cw + self.g.gap
+
+    # ------------------------------------------------------------ card
+    def put_card(self, slide, si, b: Block, x, y, w, h):
+        variant = b.meta["variant"]
+        rect = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,
+                                      Emu(px(x)), Emu(px(y)), Emu(px(w)), Emu(px(h)))
+        rect.name = f"card · {variant}"
+        rect.adjustments[0] = min(0.5, self.t.shape["radius_md"] / max(min(w, h), 1))
+        self.fill(rect, "paper_alt" if variant == "fill" else "paper")
+        rect.line.color.rgb = RGBColor.from_string(
+            self.t.hex("accent" if variant == "accent" else "rule"))
+        rect.line.width = Pt(0.75)
+        rect.shadow.inherit = False
+        pad_x, pad_y = self.t.sp["s5"], self.t.sp["s4"]
+        cy = y + pad_y
+        kids, gaps = b.meta["children"], b.meta["gaps"]
+        for i, c in enumerate(kids):
+            getattr(self, f"put_{c.kind}")(slide, si, c, x + pad_x, cy, w - 2 * pad_x, c.height)
+            cy += c.height + (gaps[i] if i < len(gaps) else 0)
+
+    # ------------------------------------------------------------ flow
+    def put_flow(self, slide, si, b: Block, x, y, w, h):
+        steps, sw = b.meta["steps"], b.meta["step_w"]
+        gap = self.t.sp["s5"]
+        inline = Inline(self.t)
+        for i, st in enumerate(steps):
+            cls = set((st.get("class") or "").split())
+            tone, kc = "accent", "accent"
+            if "flow-step--hold" in cls:
+                tone, kc = "caution", "caution"
+            elif "flow-step--move" in cls:
+                tone, kc = "ink_faint", "ink_muted"
+            sx = x + i * (sw + gap)
+            box = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(px(sx)), Emu(px(y)),
+                                         Emu(px(sw)), Emu(px(h)))
+            box.name = "flow step"
+            self.fill(box, "paper_alt")
+            box.line.fill.background()
+            box.shadow.inherit = False
+            bar = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(px(sx)), Emu(px(y)),
+                                         Emu(px(self.t.shape["rule_accent"])), Emu(px(h)))
+            bar.name = "flow step rule"
+            self.fill(bar, tone)
+            bar.line.fill.background()
+            bar.shadow.inherit = False
+            paras = []
+            for part, style in (
+                    ("k", Style(self.t.fs["xs"], bold=True, color=kc)),
+                    ("t", Style(self.t.fs["sm"], bold=True)),
+                    ("d", Style(self.t.fs["xs"], color="ink_muted"))):
+                span = st.find(f".//span[@class='{part}']")
+                if span is None:
+                    continue
+                segs = inline.segs(span, style)
+                if part == "k":
+                    for s in segs:
+                        s.text = s.text.upper()
+                paras.append(Para(segs, bullet=False, size=style.size,
+                                  space_before=3 if paras else 0))
+            pad = self.t.sp["s4"]
+            tb, tf = self.textbox(slide, sx + self.t.sp["s5"], y + pad,
+                                  sw - self.t.sp["s5"] - pad, h - 2 * pad)
+            tb.name = "flow step text"
+            self.write_paras(tf, paras)
+            self.stamp(tb, self.key(si), paras)
+            if i:
+                # the connector the CSS draws in the gap: a 2px line, a head
+                gx, my = sx - gap, y + h / 2
+                line = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Emu(px(gx)),
+                                              Emu(px(my - 1)), Emu(px(gap)), Emu(px(2)))
+                line.name = "flow arrow"
+                self.fill(line, "rule")
+                line.line.fill.background()
+                line.shadow.inherit = False
+                head = slide.shapes.add_shape(MSO_SHAPE.ISOSCELES_TRIANGLE,
+                                              Emu(px(sx - 9 - 2.5)), Emu(px(my - 2.5)),
+                                              Emu(px(10)), Emu(px(5)))
+                head.rotation = 90
+                head.name = "flow arrow head"
+                self.fill(head, "rule")
+                head.line.fill.background()
+                head.shadow.inherit = False
+
     def put_code(self, slide, si, b: Block, x, y, w, h):
         rect = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE,
                                       Emu(px(x)), Emu(px(y)), Emu(px(w)), Emu(px(h)))
@@ -954,18 +1367,37 @@ class Writer:
         self.stamp(gf, self.key(si), paras_all)
 
     def _table_widths(self, tbl, b: Block, ncol: int, total_w: float):
-        """Proportional columns: a label column earns more than a number."""
+        """Proportional columns: a label column earns more than a number.
+
+        A short column -- a status chip, a one- or two-word label -- keeps
+        its natural one-line width, so "adopted" never breaks as "adopte|d";
+        only the wide columns share what is left, in proportion."""
         head, rows = b.meta["head"], b.meta["rows"]
-        weights = []
+        pad = 2 * self.t.sp["s3"] + 4          # the cell margins, plus slack
+        weights, natural = [], []
         for c in range(ncol):
             cells = ([head[c]] if c < len(head) else [])
             cells += [r["cells"][c] for r in rows if c < len(r["cells"])]
             widest = max((text_w(norm(e.text_content()), self.t.fs["sm"])
                           for e in cells), default=40.0)
+            # a header is set in tracked capitals (th in deck.css), and
+            # never wraps there either
+            th = (text_w(norm(head[c].text_content()).upper(), self.t.fs["xs"], True) * 1.15
+                  if c < len(head) else 0.0)
+            natural.append(max(widest, th) + pad)
             weights.append(min(max(widest, 48.0), total_w * 0.45))
-        scale = total_w / sum(weights)
+        short = {c for c in range(ncol) if natural[c] <= total_w * 0.2}
+        rest = [c for c in range(ncol) if c not in short]
+        fixed = sum(natural[c] for c in short)
+        if short and rest and fixed <= total_w * 0.5:
+            scale = (total_w - fixed) / sum(weights[c] for c in rest)
+            widths = [natural[c] if c in short else weights[c] * scale
+                      for c in range(ncol)]
+        else:
+            scale = total_w / sum(weights)
+            widths = [wt * scale for wt in weights]
         for c in range(ncol):
-            tbl.columns[c].width = Emu(px(weights[c] * scale))
+            tbl.columns[c].width = Emu(px(widths[c]))
 
     _NS_A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
@@ -1028,6 +1460,27 @@ def build_slide(prs, t, g: Grid, w: Writer, section, index: int, notes_el) -> No
     # ---- title slide -------------------------------------------------
     if "slide--title" in cls:
         slide = prs.slides.add_slide(prs.slide_layouts[LAYOUT["title"]])
+
+        # Cover drawing (.cover-layer): full bleed, behind everything on
+        # the slide, at the opacity deck.css gives it.
+        cover = _first(section, ".//*[contains(concat(' ',@class,' '),' cover-layer ')]//img")
+        if cover is not None and cover.get("src"):
+            path = (w.dir / cover.get("src")).resolve()
+            if path.suffix.lower() == ".svg":
+                path = path.with_suffix(".png")
+            if path.is_file():
+                w._place_picture(slide, path, 0, 0, g.w, g.h, cover.get("alt") or "")
+                pic = slide.shapes[-1]._element
+                for blip in pic.xpath(".//a:blip"):
+                    alpha = LH.etree.Element(qn("a:alphaModFix"))
+                    alpha.set("amt", "60000")
+                    blip.insert(0, alpha)
+                tree = slide.shapes._spTree
+                tree.remove(pic)
+                tree.insert(2, pic)            # after nvGrpSpPr and grpSpPr
+            else:
+                w.warn(f"slide {index}: missing cover {cover.get('src')} "
+                       f"(the .pptx needs the PNG beside the SVG)")
 
         # Institution block: seal, university, department. Fixed position,
         # fixed order -- it is the same on every deck this system makes.
@@ -1110,7 +1563,17 @@ def build_slide(prs, t, g: Grid, w: Writer, section, index: int, notes_el) -> No
             w.write_paras(box.text_frame,
                           [Para(inline.segs(lede, st), bullet=False, size=st.size)])
         # A closing slide is a section divider with no list of its own.
-        for ol in section.xpath(".//ol[contains(@class,'bullets')]"):
+        # Its heading goes to the top, eyebrow above it, so the list below
+        # never runs under a title the layout centres on the slide.
+        closing = section.xpath(".//ol[contains(@class,'bullets')]")
+        if closing:
+            for idx, top, height in ((13, g.pad_y, t.fs["xs"] * 2),
+                                     (0, g.pad_y + 34, t.fs["display"] * 1.3)):
+                ph = _ph(slide, idx)
+                if ph is not None:
+                    ph.left, ph.top = Emu(px(g.pad_x)), Emu(px(top))
+                    ph.width, ph.height = Emu(px(g.body_w)), Emu(px(height))
+        for ol in closing:
             st = Style(t.fs["sub"])
             paras = [Para(inline.segs(li, st), bullet=True, size=st.size)
                      for li in ol.findall("li")]
@@ -1253,6 +1716,8 @@ def _text_box(slide, x, y, w, h, name: str):
     """
     box = slide.shapes.add_textbox(Emu(px(x)), Emu(px(y)), Emu(px(w)), Emu(px(h)))
     box.name = name
+    # tagged, so --pull-text knows it is chrome and not a box the user added
+    box._element.xpath(".//p:cNvPr")[0].set("descr", CHROME)
     tf = box.text_frame
     tf.word_wrap = False
     tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0
@@ -1420,8 +1885,28 @@ def stamp_chrome(doc, sections) -> None:
             s.set("data-foot", foot)
 
 
+def _html5_entities(raw: bytes) -> bytes:
+    """Turn HTML5-only named entities (&ell;, &varepsilon;...) into numbers.
+
+    libxml2's HTML parser knows the HTML 4 set only, so &ell; used to reach
+    the .pptx as the literal text "&ell;". A browser knows them all; the
+    exporter has to read the page the way the browser does.
+    """
+    import html.entities as H
+
+    def fix(m):
+        name = m.group(1)
+        if name in H.name2codepoint:           # HTML 4: libxml2 has it
+            return m.group(0)
+        ch = H.html5.get(name + ";")
+        return "".join(f"&#{ord(c)};" for c in ch) if ch else m.group(0)
+
+    text = raw.decode("utf-8")
+    return re.sub(r"&([A-Za-z][A-Za-z0-9]*);", fix, text).encode("utf-8")
+
+
 def parse_deck(html_path: Path):
-    doc = LH.fromstring(html_path.read_bytes())
+    doc = LH.fromstring(_html5_entities(html_path.read_bytes()))
     sections = doc.xpath("//section[contains(@class,'slide')]")
     pairs = []
     for s in sections:
@@ -1476,11 +1961,13 @@ def export(deck: Path, force=False, quiet=False) -> int:
         "pptx_sha256": sha(out),
         "slides": order,
         "shapes": w.map,
+        "equations": w.equations,
     }, indent=1, ensure_ascii=False), encoding="utf-8")
 
     if not quiet:
         mb = out.stat().st_size / 1_048_576
         print(f"  slides           {len(pairs)}")
+        print(f"  equations        {len(w.equations)} native (editable in PowerPoint)")
         try:
             shown = out.relative_to(ROOT)
         except ValueError:
@@ -1577,6 +2064,8 @@ def pull(deck: Path) -> int:
             if not cNvPr:
                 continue
             descr = cNvPr[0].get("descr") or ""
+            if descr == CHROME:
+                continue
             if not descr.startswith("ts:"):
                 # Footer and slide-number placeholders are deck chrome, not
                 # something the user typed; don't report them as new content.
@@ -1603,6 +2092,8 @@ def pull(deck: Path) -> int:
                     applied += 1
                 else:
                     skipped.append((si, old, new))
+
+    eq_edits, eq_new = _equation_report(prs, meta.get("equations", {}))
 
     # --- structure: reorder / deletion --------------------------------
     exported = meta.get("slides", [])
@@ -1655,8 +2146,54 @@ def pull(deck: Path) -> int:
     if unknown:
         print(f"\n  {unknown} text shape(s) you added in PowerPoint have no source "
               f"in deck.html and stay .pptx-only.")
+    if eq_edits:
+        print(f"\n  {len(eq_edits)} equation(s) were changed in PowerPoint. An edited "
+              f"equation cannot be read back into LaTeX, and the re-export below "
+              f"rebuilds it from its .tex -- carry the change into the source first:")
+        for si, source, state in eq_edits:
+            print(f"    slide {si}: {source}  ({state})")
+        print("    then re-render it:  python <deck>/render_math.py, "
+              "or _tools/tex2svg.py for one equation")
+    if eq_new:
+        print(f"\n  {eq_new} equation(s) you added in PowerPoint have no LaTeX source "
+              f"and stay .pptx-only.")
     print("\n  re-exporting so both files agree...")
     return export(deck, force=True, quiet=False)
+
+
+def _equation_report(prs, exported: dict) -> tuple[list, int]:
+    """Which native equations changed since the export, judged by their text.
+
+    python-pptx does not list shapes wrapped in mc:AlternateContent, which
+    is how PowerPoint stores an equation, so they are found in the XML. The
+    fingerprint is the equation's characters in order: moving or resizing
+    one is not an edit, changing a symbol is.
+    """
+    # python-pptx's own .xpath() takes no namespace map: compile with lxml
+    ns = {"mc": URI_MC, "p": URI_P, "a14": URI_A14}
+    choices = LH.etree.XPath("./mc:AlternateContent/mc:Choice/p:sp", namespaces=ns)
+    has_math = LH.etree.XPath(".//a14:m", namespaces=ns)
+    descr_of = LH.etree.XPath("./p:nvSpPr/p:cNvPr/@descr", namespaces=ns)
+    m_t = "{http://schemas.openxmlformats.org/officeDocument/2006/math}t"
+    seen, edits, new = set(), [], 0
+    for si, slide in enumerate(prs.slides, start=1):
+        for sp in choices(slide.shapes._spTree):
+            if not has_math(sp):
+                continue
+            descr = (descr_of(sp) or [""])[0]
+            if not descr.startswith("ts:eq:"):
+                new += 1
+                continue
+            key = descr[len("ts:eq:"):]
+            seen.add(key)
+            rec = exported.get(key)
+            text = "".join(t.text or "" for t in sp.iter(m_t))
+            if rec is not None and text != rec["text"]:
+                edits.append((si, rec["source"], "edited"))
+    for key, rec in exported.items():
+        if key not in seen:
+            edits.append((int(key[1:3]), rec["source"], "deleted"))
+    return edits, new
 
 
 _BANNER = re.compile(r"^\s*=+\s*(\d+)\s*$")

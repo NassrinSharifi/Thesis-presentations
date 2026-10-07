@@ -15,6 +15,18 @@
 *.bbl
 *.blg
 *.run.xml
+*.xdv
+
+# the theme files each Beamer deck's latexmkrc copies in on every build --
+# the originals in _design-system/ are the tracked ones
+/*/beamerthemethesis.sty
+/*/beamercolorthemethesis.sty
+/*/thesistokens.sty
+# ...and the same copies in a deck that keeps its LaTeX lane in latex/
+/*/latex/beamerthemethesis.sty
+/*/latex/beamercolorthemethesis.sty
+/*/latex/thesistokens.sty
+!/_design-system/*.sty
 
 # Beamer PDFs ARE tracked — the PDF is the deliverable you presented.
 # Remove the next line if the repo gets heavy and you archive elsewhere.

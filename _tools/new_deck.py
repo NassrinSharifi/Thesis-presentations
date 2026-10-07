@@ -123,7 +123,9 @@ def main() -> int:
     print(f"  1. draft the argument in   {dest.name}/outline.md")
     print(f"  2. pull figures            python _tools/pull_figures.py {dest.name} --since {on}")
     if args.template.endswith("beamer"):
-        print(f"  3. build                   cd \"{dest.name}\" && latexmk -pdf deck.tex")
+        # plain `latexmk`: the deck's latexmkrc picks the engine (XeLaTeX),
+        # and -pdf would override it with pdfLaTeX
+        print(f"  3. build                   cd \"{dest.name}\" && latexmk deck.tex")
     else:
         print(f"  3. bundle for publishing   python _tools/bundle.py {dest.name}")
         print(f"  4. editable PowerPoint     python _tools/to_pptx.py {dest.name}")

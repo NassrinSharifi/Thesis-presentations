@@ -1,0 +1,1620 @@
+% ====================================================================
+%  Thesis progress presentation — 10 October 2026
+%  Scheduling the Construction of a Prefabricated Steel Gridshell
+%
+%  The Beamer copy of ../deck.html: the same 51 slides, in the same
+%  order, so a slide number said aloud holds in both. Equations are
+%  native LaTeX, transcribed from ../render_math.py, which is itself
+%  transcribed from the formulation document.
+%
+%  This lane lives in latex/. Figures are shared with the HTML and
+%  PowerPoint lanes in ../figures/; the theme's assets are two levels up.
+%
+%  Build:   latexmk deck.tex          (XeLaTeX, set up by latexmkrc)
+%  Notes:   add \setbeameroption{show notes on second screen} to see them
+%
+%  Numbers: ../outline.md, "Numbers used, and where each comes from".
+%  Figure provenance: ../figures/SOURCES.md.
+% ====================================================================
+\documentclass{beamer}
+\usetheme[assets=../../_assets]{thesis}
+
+\title{Scheduling the Construction of a Prefabricated Steel Gridshell}
+\subtitle{A bi-objective mixed-integer programme for the whole chain ---
+  from plate cutting to crane assembly --- and the measurement that
+  decides how it has to be solved}
+\occasion{Thesis progress presentation}
+\institute{Sharif University of Technology}
+\department{Department of Civil Engineering}
+\supervisor{Prof. Shafahi}
+\author{Nassrin Sharifi}
+\date{10 October 2026}
+\runningfoot{Nassrin Sharifi · 10 Oct 2026}
+\titlecover{../figures/cover-16x9.pdf}
+
+\begin{document}
+
+% ============================================================ 1 TITLE
+\begin{frame}[plain, hero]
+  \titlepage
+\end{frame}
+\note{Say the title claim out loud before advancing: the model is finished
+  and verified; today is about what the measurement says we must do next.
+  Do not open with a status report.}
+
+% ========================================================= 2 CONTENTS
+\begin{frame}{Contents}
+  \tstoc
+  \vskip\tssp{s2}
+  \aside{Sections 1--4 state what was built. Section 5 is the measurement
+    that decides section 6.}
+\end{frame}
+
+% ======================================================= 3 § 1 DIVIDER
+\sectionlede{What is being built, what moves, and what has to be decided}
+\section[Introduction]{Introduction}
+
+% ================================================== 4 · 1.1 STRUCTURE
+\subsection{The structure}
+\begin{frame}{The structure is built in a fixed order, and the order is not free}
+  \begin{cols}{2}
+    \tsfigure{../figures/levels.pdf}
+      {Level 0 on the ground, level 11 at the crown; half-slice 2 waits.}
+      {schematic}
+  \nextcol
+    \begin{stats}{3}
+      \stat{216}{module types}
+      \stat{2}{symmetrical half-slices}
+      \stat{12}{installation levels}
+    \end{stats}
+    \vskip\tssp{s4}
+
+    \begin{itemize}
+      \item \textbf{Every module type appears twice}
+        \sub{once in each half-slice --- 432 physical modules to place}
+      \item \textbf{A module waits for the level below it}
+        \sub{the shell is not self-supporting until a ring closes}
+      \item \textbf{The second half-slice waits for the first}
+        \sub{a working assumption, flagged for relaxation}
+    \end{itemize}
+
+    \begin{callout}{The consequence}
+      Precedence alone forces at least \textbf{12 × 2 = 24 distinct
+      assembly days}, whatever the resources.
+    \end{callout}
+  \end{cols}
+\end{frame}
+\note{The drawing is a schematic: right topology (two half-slices, twelve
+  courses, slice 2 after slice 1), idealised geometry. Say so if asked. The
+  number to plant here is 24: it is the analytic floor on the site span,
+  and it reappears in every bound later in the talk (the bounds slide, the
+  model-size slide).}
+
+% =============================================== 5 · 1.2 SUPPLY CHAIN
+\subsection{The supply chain}
+\begin{frame}{From steel plate to installed module: one problem, not five}
+  \tsstrip{../figures/chain-strip.pdf}
+
+  \begin{flow}{4}
+    \flowstep{Factory}{Plate cutting}{Parallel lines; a setup each time a
+      group restarts}
+    \flowstep[hold]{Inventory 1}{Plate store}{Volume-capped, priced per
+      m³-day}
+    \flowstep{Factory}{Module welding}{Four plates each; a shared welder
+      pool}
+    \flowstep[hold]{Buffer}{Finished modules}{Awaiting dispatch}
+  \end{flow}
+
+  \begin{flow}{5}
+    \flowstep[move]{Leg A}{Truck to warehouse}{Own fleet; minimum load}
+    \flowstep[hold]{Inventory 2}{Warehouse}{Volume-capped, priced}
+    \flowstep[move]{Leg B}{Truck to site}{Own fleet; no direct route}
+    \flowstep[hold]{Inventory 3}{Site store}{Volume-capped, priced}
+    \flowstep{Site}{Crane assembly}{Level by level, slice by slice}
+  \end{flow}
+
+  \begin{callout}[caution]{Why it cannot be decomposed}
+    The three inventories couple the stages: optimising any one of them
+    alone moves cost into another.
+  \end{callout}
+\end{frame}
+\note{The example, if asked: cutting earlier to free a production line
+  fills the plate store and is charged for it; shipping later to save
+  truck trips starves the crane.}
+
+% ================================================== 6 · 1.3 DECISIONS
+\subsection{The decisions}
+\begin{frame}{Every arrow in that chain is a quantity chosen for every single day}
+  \begin{cols}{3-2}
+    \begin{itemize}
+      \item \textbf{How many plates of each group to cut today}
+        \sub{and therefore how many cutting lines to run, and whether a
+          group restarts and pays a setup}
+      \item \textbf{How many modules of each type to weld today}
+        \sub{and how many welders to deploy}
+      \item \textbf{What to ship on each leg today}
+        \sub{and how many trucks to dispatch on each}
+      \item \textbf{Which module instance to assemble on which day}
+        \sub{this is the binary decision, and it is the one that makes the
+          problem hard}
+      \item \textbf{When each stage opens}
+        \sub{the site mobilisation date is chosen by the model, not given
+          to it}
+    \end{itemize}
+  \nextcol
+    \begin{card}[accent]{The decision that dominates}
+      \small Assigning 432 module instances to days, subject to
+      precedence, is a scheduling problem in its own right. Everything
+      upstream exists to make those assignments feasible --- and
+      everything upstream is priced.
+    \end{card}
+
+    \begin{card}[fill]{Resolution}
+      \small One day. Effort is expressed in person-day equivalents, so a
+      change of shift length is a parameter change, not a remodelling.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ================================================= 7 · 1.4 OBJECTIVES
+\subsection{The objectives}
+\begin{frame}{Cost and duration disagree, and they disagree through inventory}
+  \begin{cols}{2}
+    \begin{card}{Objective 1 --- total cost}
+      \small
+      \begin{itemize}
+        \item Production lines, welders, trucks on both legs, assembly crew
+        \item Crane, charged per active assembly day
+        \item Cutting setups
+        \item Holding, at all three inventories, per m³ per day
+      \end{itemize}
+
+      \aside{Cheap schedules run few resources for a long time --- and pay
+        holding for every day of it.}
+    \end{card}
+  \nextcol
+    \begin{card}{Objective 2 --- weighted duration}
+      \small
+      \begin{itemize}
+        \item Factory span, warehouse span, on-site span
+        \item Weighted, with the largest weight on site
+        \item Weights are parameters the decision-maker sets, not
+          constants baked into the model
+      \end{itemize}
+
+      \aside{Fast schedules run many resources at once --- and pay for all
+        of them.}
+    \end{card}
+  \end{cols}
+  \vskip\tssp{s2}
+
+  \begin{callout}{The trade-off is real, not rhetorical}
+    Pre-positioning modules at the warehouse shortens the on-site span and
+    lengthens the holding bill. There is no single schedule that wins on
+    both, which is why the two objectives are kept separate rather than
+    added together.
+  \end{callout}
+\end{frame}
+\note{If the supervisor asks why not just weight them into one objective:
+  a weighted sum only reaches the convex part of the front, and we do not
+  know the front is convex. That is the reason the front is built in a
+  later stage, by a method that can reach non-convex parts of it, rather
+  than scalarised now.}
+
+% =================================================== 8 · 1.5 QUESTION
+\subsection{The question}
+\begin{frame}{The question this talk answers}
+  \tsfill
+  \begin{callout}<roomy>{Research question}
+    \Large\mdseries The whole chain can be written as one exact
+    mathematical programme. \textbf{Can that programme actually be solved,
+    by an exact method, at the size this project has?}
+  \end{callout}
+  \vskip\tssp{s5}
+
+  \begin{stats}{4}
+    \stat{§ 2--3}{The programme, and the instance it is written for}
+    \stat{§ 4}{Evidence that the implementation is that programme}
+    \stat[negative]{§ 5}{The answer with branch-and-cut --- and it is no}
+    \stat{§ 6}{Whether a second exact method changes that answer}
+  \end{stats}
+  \tsfill
+\end{frame}
+\note{Tell them the answer now. A talk that hides its conclusion until
+  section 5 makes the audience spend the middle guessing instead of
+  listening. And say the qualifier with it: ``no'' is a measurement of one
+  solving method, which is exactly why section 6 tests a second one before
+  anything else.}
+
+% ====================================================== 9 § 2 DIVIDER
+\sectionlede{Stated in full: what is indexed, what is given, what is
+  chosen, what is minimised, what is forbidden}
+\section[Formulation]{The optimization model}
+
+% ======================================================= 10 · 2.1 SETS
+\subsection{Sets}
+\begin{frame}{Six index sets, every one of them read from the data}
+  \tsstrip{../figures/hierarchy.pdf}
+
+  \begin{cols}{3-2}
+    \begin{notation}
+      \sym[day]{t \in \set{T}}{Day; the horizon is
+        \(\set{T} = \{1, \dots, T_{\max}\}\)}
+      \sym[\(|\set{M}| = 216\)]{m \in \set{M}}{Module type: a distinct
+        geometry the factory makes}
+      \sym[\(|\set{K}| = 2\)]{k \in \set{K}}{Half-slice; the pair
+        \((m, k)\) is one \emph{physical} module}
+      \sym[\(|\set{P}| = 237\)]{p \in \set{P}}{Plate group: plates
+        identical by area, so interchangeable}
+      \sym[\(|\set{L}| = 12\)]{\ell \in \set{L}}{Installation level;
+        defines on-site precedence within a slice}
+      \sym[18 each]{\set{M}_\ell}{Module types on level
+        \(\ell\); the levels partition \(\set{M}\)}
+      \sym[\(|\set{A}| = 432\)]{\set{A} = \set{M} \times \set{K}}{Every
+        physical module instance}
+    \end{notation}
+  \nextcol
+    \begin{callout}{The one distinction that matters}
+      \small \textbf{Type} versus \textbf{instance}. The factory produces
+      types and does not care which slice a module ends up in. The site
+      assembles instances, and precedence is defined on instances. That
+      split is why production is indexed by \(m\) and assembly by
+      \((m, k)\).
+    \end{callout}
+  \end{cols}
+\end{frame}
+\note{Nothing is hardcoded: every cardinality on this slide is read from
+  the structure file. Changing the structure changes the instance, not the
+  model.}
+
+% ============================================= 11 · 2.2a PARAMETERS 1
+\subsection{Parameters}
+\begin{frame}{Structural parameters come from the geometry and are not negotiable}
+  \begin{cols}{3-2}
+    \begin{notation}
+      \sym[binary]{a_{mp} \in \{0,1\}}{1 if an edge of module type \(m\)
+        uses a plate of group \(p\). Four edges per module, so
+        \(\sum_p a_{mp} = 4\)}
+      \sym[---]{\ell(m)}{Installation level of module type \(m\), stored
+        as a general predecessor relation so strict level ordering can be
+        relaxed later without restructuring}
+      \sym[= 2]{N_m}{Instances of type \(m\) in the whole structure ---
+        one per half-slice}
+      \sym[m³]{v^{\mathrm{mod}}_m}{Volume of one module of type \(m\)}
+      \sym[m³]{v^{\mathrm{pl}}_p}{Volume of one plate of group \(p\),
+        derived as area × thickness}
+      \sym[7.5 mm]{\theta}{Plate thickness, fixed for every plate}
+      \sym[plates]{D_p}{Total demand for plate group \(p\) over the whole
+        structure, \(D_p = \sum_m a_{mp} N_m\)}
+    \end{notation}
+  \nextcol
+    \begin{callout}[caution]{Declared assumption}
+      \small The structure file carries no thickness column.
+      \textbf{\(\theta\) = 7.5 mm} is taken from the project specification
+      and applied to every plate. All plate volumes, and therefore all
+      holding cost upstream of welding, inherit it.
+    \end{callout}
+
+    \begin{card}[accent]{Why this is the useful part}
+      \small Because \(a_{mp}\) is binary and the plate-to-edge map is a
+      bijection, demand propagates \emph{backwards} from site assembly all
+      the way to the cutting floor with an exact equality --- no scrap
+      term, no shortage term, no safety factor.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ============================================= 12 · 2.2b PARAMETERS 2
+\begin{frame}{Operational and economic parameters are all exposed, none are constants}
+  \begin{cols}{3}
+    \begin{card}{Capacity}
+      \begin{notation}[compact]
+        \sym{\kappa}{Cutting per line-day}
+        \sym{\bar{L}}{Max cutting lines}
+        \sym{\bar{W}}{Max welders a day}
+        \sym{\bar{C}}{Max crew a day}
+        \sym{q^A, q^B}{Truck volume, each leg}
+        \sym{\mu^A, \mu^B}{Minimum truck load}
+        \sym{\bar{N}^A, \bar{N}^B}{Trucks a day, each fleet}
+        \sym{Q^{\mathrm{fac}}, Q^{\mathrm{wh}}, Q^{\mathrm{st}}}{Inventory volume caps}
+      \end{notation}
+    \end{card}
+  \nextcol
+    \begin{card}{Effort and time}
+      \begin{notation}[compact]
+        \sym{e^{\mathrm{fac}}}{Welder effort per module}
+        \sym{e^{\mathrm{site}}}{Crew effort per module on site}
+        \sym{H}{Working-day length, hours to person-days}
+        \sym{L_A, L_B}{Lead times, both zero for now}
+        \sym{T_{\max}}{Horizon: a computed bound, not a deadline}
+      \end{notation}
+    \end{card}
+  \nextcol
+    \begin{card}{Price}
+      \begin{notation}[compact]
+        \sym{c^L, c^W, c^C}{Line-day, welder-day, crew-day}
+        \sym{c^A, c^B}{Per truck trip, each leg}
+        \sym{c^{\mathrm{cr}}}{Crane, per active assembly day}
+        \sym{c^{su}}{Setup, per plate-group activation}
+        \sym{h^{\mathrm{pl}}, h^{\mathrm{wh}}, h^{\mathrm{st}}}{Holding, per
+          m³ per day}
+        \sym{\alpha^{\mathrm{fac}}, \alpha^{\mathrm{wh}},
+          \alpha^{\mathrm{site}}}{Stage weights; default 0.25, 0.25, 1.0}
+      \end{notation}
+    \end{card}
+  \end{cols}
+\end{frame}
+\note{Lead times, working-day length, horizon and objective weights are
+  deliberately parameters. A shift pattern or a lead-time change is a
+  number, not a rewrite.}
+
+% ============================================== 13 · 2.3a VARIABLES 1
+\subsection{Variables}
+\begin{frame}{The physical decisions: what is made, held, shipped and placed}
+  \begin{cols}{2}
+    \begin{notation}
+      \sym[integer]{n^L_t}{Cutting lines running on day \(t\)}
+      \sym[integer]{q_{pt}}{Plates of group \(p\) cut on day \(t\)}
+      \sym[continuous]{I^{\mathrm{pl}}_{pt}}{Plate stock of group \(p\),
+        end of day}
+      \sym[integer]{g^W_t}{Welders deployed on day \(t\)}
+      \sym[integer]{y_{mt}}{Modules of type \(m\) completed on day \(t\)}
+      \sym[continuous]{I^{\mathrm{FM}}_{mt}}{Finished-module buffer at the
+        factory}
+    \end{notation}
+  \nextcol
+    \begin{notation}
+      \sym[integer]{s^A_{mt}, s^B_{mt}}{Modules shipped on leg A / leg B on
+        day \(t\)}
+      \sym[integer]{n^A_t, n^B_t}{Trucks dispatched on each leg}
+      \sym[continuous]{I^{\mathrm{WH}}_{mt}, I^{\mathrm{ST}}_{mt}}{Warehouse
+        and site stock of type \(m\)}
+      \sym*[binary]{x_{mkt}}{\textbf{1 if instance (m, k) is assembled on
+        day t.} This is the decision the whole model exists to make}
+      \sym[integer]{g^C_t}{Assembly crew deployed on day \(t\)}
+      \sym[binary]{z_{pt}, \sigma_{pt}}{Group \(p\) is being cut today /
+        was restarted today}
+    \end{notation}
+  \end{cols}
+
+  \begin{callout}{Note on the inventories}
+    The four inventory families are declared \textbf{continuous}, not
+    integer. They cannot take fractional values at any feasible point ---
+    the balance equations force whole numbers --- so declaring them integer
+    would add nothing but branching work. On the test instances this
+    withdrew 468 variables from the search.
+  \end{callout}
+\end{frame}
+
+% ============================================== 14 · 2.3b VARIABLES 2
+\begin{frame}{The timing decisions: when each stage opens, and when it closes}
+  \begin{cols}{2}
+    \begin{notation}
+      \sym[binary]{w_t}{1 if the crane is operating on day \(t\). Exactly
+        equivalent to “assembly happens today”}
+      \sym[binary]{u^P_t, u^A_t, u^B_t}{Production / leg A / leg B is
+        active on day \(t\)}
+      \sym[binary]{\zeta^P_t, \zeta^A_t, \zeta^B_t}{\textbf{Cumulative}
+        activity: has this stage \emph{ever} been active on or before day
+        \(t\)? Non-decreasing by construction}
+      \sym[day]{c_{mk}}{The day instance \((m,k)\) is assembled}
+      \sym[day]{\Gamma_{k\ell}}{Last completion day among all instances of
+        level \(\ell\) in slice \(k\)}
+      \sym[day]{S_s, F_s, \Delta_s}{Start, end and span of stage
+        \(s \in \{\text{factory, warehouse, site}\}\)}
+    \end{notation}
+  \nextcol
+    \begin{card}[accent]{The cumulative indicator is the device}
+      \small “When did this stage start?” is not a linear question --- it
+      is a minimum over the days on which something happened. Counting the
+      cumulative indicator turns it into a sum, which is linear, and exact.
+
+      \aside{Worked through on the linearity slides.}
+    \end{card}
+
+    \begin{card}[fill]{Site mobilisation is endogenous}
+      \small \(S_{\mathrm{site}}\) is a variable, not an input. The model
+      decides when to open the site, trading warehouse pre-positioning
+      against on-site duration.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ================================================== 15 · 2.4a F1 COST
+\subsection{Objectives}
+\begin{frame}{Objective 1 --- every resource that costs money, priced by the day it is used}
+  \begin{mathfit}[\large]
+    \begin{aligned}
+    \min\ F_1 =\;
+      &\underbrace{\sum_{t \in \set{T}} c^L n^L_t}_{\text{production lines}}
+      +\underbrace{\sum_{t} c^W g^W_t}_{\text{welders}}
+      +\underbrace{\sum_{t} c^A n^A_t + \sum_{t} c^B n^B_t}_{\text{transport}}
+      +\underbrace{\sum_{t} c^C g^C_t}_{\text{assembly crew}}
+      \\[6pt]
+      &+\underbrace{h^{\mathrm{pl}}\sum_{t}\sum_{p} v^{\mathrm{pl}}_p I^{\mathrm{pl}}_{pt}}_{\text{plate holding}}
+      +\underbrace{h^{\mathrm{wh}}\sum_{t}\sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{WH}}_{mt}}_{\text{warehouse holding}}
+      +\underbrace{h^{\mathrm{st}}\sum_{t}\sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{ST}}_{mt}}_{\text{site holding}}
+      \\[6pt]
+      &+\underbrace{c^{\mathrm{cr}}\sum_{t} w_t}_{\text{crane}}
+      +\underbrace{c^{su}\sum_{t}\sum_{p} \sigma_{pt}}_{\text{cutting setup}}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{2}
+    \begin{card}[fill]{Four rate terms}
+      \small Lines, welders, trucks and crew are all “how many, for how
+      long”: a count per day multiplied by a daily rate.
+    \end{card}
+  \nextcol
+    \begin{card}[fill]{Five structural terms}
+      \small Three holding terms make waiting expensive; the crane term
+      makes a long site span expensive; the setup term makes a fragmented
+      cutting plan expensive.
+    \end{card}
+  \end{cols}
+\end{frame}
+\note{The setup term is worth pausing on. Without it the model would
+  happily cut one plate of every group every day, because in a pure rate
+  model that is free. It is what keeps the cutting plan physically
+  sensible.}
+
+% ============================================== 16 · 2.4b F2 DURATION
+\begin{frame}{Objective 2 --- three stage spans, weighted, not one makespan}
+  \vskip\tssp{s6}
+  \begin{mathblock}
+    \begin{aligned}
+    \min\ F_2 \;=\;
+      \alpha^{\mathrm{fac}}\,\Delta_{\mathrm{fac}}
+      \;+\; \alpha^{\mathrm{wh}}\,\Delta_{\mathrm{wh}}
+      \;+\; \alpha^{\mathrm{site}}\,\Delta_{\mathrm{site}}
+      \qquad
+      \Delta_s = F_s - S_s + 1
+    \end{aligned}
+  \end{mathblock}
+  \vskip\tssp{s6}
+
+  \begin{cols}{3}
+    \begin{card}{Why not one makespan}
+      \small A single project makespan cannot express that a week saved on
+      site is worth more than a week saved at the factory. Here it can: the
+      weights say so.
+    \end{card}
+  \nextcol
+    \begin{card}{Inclusive day counting}
+      \small A stage that opens and closes on the same day has a span of
+      one day, not zero. Stated explicitly so the arithmetic is
+      reproducible.
+    \end{card}
+  \nextcol
+    \begin{card}[accent]{Both objectives stay separate}
+      \small They are minimised independently. Nothing here adds them
+      together --- the trade-off curve is built in a later stage.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ================================================== 17 · 2.5a CUTTING
+\subsection{Constraints}
+\begin{frame}{Cutting: capacity, exact demand, and a store that has to balance}
+  \begin{mathfit}
+    \begin{aligned}
+      \sum_{p \in \set{P}} q_{pt} &\leq \kappa\, n^L_t
+         &&\forall\, t \in \set{T} &&\text{(C1) cutting capacity}\\
+      \sum_{t \in \set{T}} q_{pt} &= D_p
+         &&\forall\, p \in \set{P} &&\text{(C2) exact plate demand}\\
+      I^{\mathrm{pl}}_{pt} &= I^{\mathrm{pl}}_{p,t-1} + q_{pt}
+         - \sum_{m \in \set{M}} a_{mp}\, y_{mt}
+         &&\forall\, p,\, t &&\text{(C3) plate balance}\\
+      \sum_{p \in \set{P}} v^{\mathrm{pl}}_p I^{\mathrm{pl}}_{pt} &\leq Q^{\mathrm{fac}}
+         &&\forall\, t \in \set{T} &&\text{(C4) store capacity}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{3}
+    \begin{card}[fill]{C2 is an equality}
+      \small Not “at least”. The plate-to-edge map is a bijection, so the
+      system is closed: cutting one plate too many is infeasible, not
+      merely wasteful.
+    \end{card}
+  \nextcol
+    \begin{card}[fill]{C3 couples two stages}
+      \small Plates leave the store when a module is \emph{completed}, so
+      welding pulls directly on cutting.
+    \end{card}
+  \nextcol
+    \begin{card}[fill]{C4 is measured end of day}
+      \small Consistent with the daily resolution: intraday peaks are not
+      modelled, and are not claimed to be.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ==================================================== 18 · 2.5b SETUP
+\begin{frame}{Restarting a plate group costs money, so the model has to notice restarts}
+  \begin{cols}[f]{2}
+    \begin{mathfit}
+      \begin{aligned}
+        z_{pt} &\leq q_{pt} &&\forall\, p,\,t &&\text{(CS1a)}\\
+        q_{pt} &\leq D_p\, z_{pt} &&\forall\, p,\,t &&\text{(CS1b)}\\
+        \sigma_{pt} &\geq z_{pt} - z_{p,t-1} &&\forall\, p,\; t > 1 &&\text{(CS2)}\\
+        \sigma_{p1} &\geq z_{p1} &&\forall\, p &&\text{(CS3)}
+      \end{aligned}
+    \end{mathfit}
+  \nextcol
+    \begin{card}[accent]{How a restart is detected linearly}
+      \small CS1a and CS1b together force \(z_{pt} = 1\) exactly when group
+      \(p\) is cut that day. CS2 then says: on today, off yesterday
+      \(\Rightarrow\) a setup happened.
+
+      The inequality is one-sided on purpose. Minimising cost pushes
+      \(\sigma\) down to its lower bound, which is precisely the number of
+      restarts --- so an equality is unnecessary, and would be a larger
+      model.
+    \end{card}
+
+    \begin{card}[fill]{The bound is tight, not arbitrary}
+      \small CS1b multiplies by \(D_p\), not by a large round number. Total
+      demand is the most that could ever be cut in one day, so the bound
+      cannot be tightened, and a looser one would weaken the relaxation for
+      nothing.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ================================================== 19 · 2.5c FACTORY
+\begin{frame}{Welding: a shared effort pool, not a queue of individual modules}
+  \begin{mathfit}
+    \begin{aligned}
+      e^{\mathrm{fac}} \sum_{m \in \set{M}} \sum_{\tau=1}^{t} y_{m\tau}
+        &\;\leq\; \sum_{\tau=1}^{t} g^W_\tau
+        &&\forall\, t \in \set{T} &&\text{(C5) effort pool}\\
+      \sum_{t \in \set{T}} y_{mt} &= N_m
+        &&\forall\, m \in \set{M} &&\text{(C6) build every module}\\
+      I^{\mathrm{FM}}_{mt} &= I^{\mathrm{FM}}_{m,t-1} + y_{mt} - s^A_{mt}
+        &&\forall\, m,\, t &&\text{(C7) finished-module buffer}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{3-2}
+    \begin{callout}[caution]{Declared assumption --- work-conserving pool}
+      \small C5 says the welder-days deployed up to today must cover the
+      effort of every module finished up to today. It does \emph{not} track
+      which welder worked on which module. That is a real simplification,
+      and it is mild here only because a module is welded within one
+      working day.
+    \end{callout}
+  \nextcol
+    \begin{card}[fill]{Cumulative, not per day}
+      \small Writing it cumulatively lets effort bank: a quiet Monday pays
+      for a busy Tuesday, which is how a workshop behaves.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ================================================ 20 · 2.5d TRANSPORT
+\begin{frame}{Two legs, two fleets, and a load window on every dispatch}
+  \begin{mathfit}
+    \begin{aligned}
+      \mu^A n^A_t \;\leq\; \sum_{m} v^{\mathrm{mod}}_m s^A_{mt} &\;\leq\; q^A n^A_t
+         &&\forall\, t &&\text{(C8, C9) leg A load window}\\
+      I^{\mathrm{WH}}_{mt} &= I^{\mathrm{WH}}_{m,t-1}
+           + s^A_{m,\,t-L_A}\mathbf{1}[t > L_A] - s^B_{mt}
+         &&\forall\, m,\,t &&\text{(C10)}\\
+      \mu^B n^B_t \;\leq\; \sum_{m} v^{\mathrm{mod}}_m s^B_{mt} &\;\leq\; q^B n^B_t
+         &&\forall\, t &&\text{(C12, C13) leg B load window}\\
+      I^{\mathrm{ST}}_{mt} &= I^{\mathrm{ST}}_{m,t-1}
+           + s^B_{m,\,t-L_B}\mathbf{1}[t > L_B] - \sum_{k \in \set{K}} x_{mkt}
+         &&\forall\, m,\,t &&\text{(C15)}\\
+      \sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{WH}}_{mt} \leq Q^{\mathrm{wh}},
+      \qquad
+      \sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{ST}}_{mt} &\leq Q^{\mathrm{st}}
+         &&\forall\, t &&\text{(C11, C16)}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{3}
+    \begin{card}[fill]{Upper and lower together}
+      \small Capacity alone would let the model dispatch a truck carrying
+      one module. The minimum load forbids it.
+    \end{card}
+  \nextcol
+    \begin{callout}[caution]<compact>{Declared assumption}
+      \small The minimum is enforced on the \emph{aggregate} --- mean load
+      per truck. Individual bin-packing is not modelled.
+    \end{callout}
+  \nextcol
+    \begin{card}[fill]{Lead times are parameters}
+      \small Both are currently zero, but they appear in the balance
+      equations, so a non-zero lead time needs no remodelling.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ===================================================== 21 · 2.5e SITE
+\begin{frame}{On site: every instance placed exactly once, under a crew pool and a crane}
+  \begin{mathfit}
+    \begin{aligned}
+      \sum_{t \in \set{T}} x_{mkt} &= 1
+         &&\forall\, m,\,k &&\text{(C17) assembled once}\\
+      e^{\mathrm{site}} \sum_{m}\sum_{k}\sum_{\tau=1}^{t} x_{mk\tau}
+        &\;\leq\; \sum_{\tau=1}^{t} g^C_\tau
+         &&\forall\, t &&\text{(C18) crew effort pool}\\
+      g^C_t &\leq \bar{C}\, w_t
+         &&\forall\, t &&\text{(C19a) crew needs the crane}\\
+      c_{mk} &= \sum_{t \in \set{T}} t\, x_{mkt}
+         &&\forall\, m,\,k &&\text{(C21) completion day}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{2}
+    \begin{card}[accent]{C21 turns a schedule into a number}
+      \small Because \(x_{mkt}\) is one for exactly one day, the sum
+      \(\sum_t t \cdot x_{mkt}\) \emph{is} the assembly day. That is what
+      makes precedence expressible as a linear inequality on the next
+      slide.
+    \end{card}
+  \nextcol
+    \begin{card}[fill]{The crane gates the crew}
+      \small C19a allows crew only on days the crane runs. The crane is
+      priced but has no throughput limit --- a cost driver, not a capacity
+      constraint. A deliberate simplification.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% =============================================== 22 · 2.5f PRECEDENCE
+\begin{frame}{Precedence: the constraint that makes this a scheduling problem}
+  \begin{mathfit}
+    \begin{aligned}
+      \Gamma_{k\ell} &\;\geq\; c_{mk}
+        &&\forall\, k,\; \ell,\; m \in \set{M}_\ell
+        &&\text{(C22) level finish}\\[4pt]
+      c_{mk} &\;\geq\; \Gamma_{k,\,\ell-1} + 1
+        &&\forall\, k,\; \ell > \min(\set{L}),\; m \in \set{M}_\ell
+        &&\text{(C23) level precedence}\\[4pt]
+      c_{mk} &\;\geq\; \Gamma_{k-1,\,\max(\set{L})} + 1
+        &&\forall\, m,\; k > \min(\set{K})
+        &&\text{(C24) slice precedence}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{3}
+    \begin{card}[accent]{C23 --- within a slice}
+      \small No module on level \(\ell\) may be placed until \emph{every}
+      module on level \(\ell-1\) in that slice is done. The \(+1\) makes
+      the gap strict: two levels cannot share a day.
+    \end{card}
+  \nextcol
+    \begin{card}[accent]{C24 --- between slices}
+      \small Slice 2 may not begin until slice 1 is complete at every
+      level. Written generically over any number of slices and levels, so
+      relaxing it later deletes a constraint rather than rewriting a model.
+    \end{card}
+  \nextcol
+    \begin{callout}[caution]<compact>{Declared assumption}
+      \small Sequential slices is a working assumption, flagged for
+      relaxation. Allowing concurrent slices would roughly halve the
+      precedence-forced floor. Explicitly future work.
+    \end{callout}
+  \end{cols}
+\end{frame}
+
+% ==================================================== 23 · 2.5g CRANE
+\begin{frame}{Two inequalities make one variable mean exactly what it says}
+  \begin{cols}[f]{2}
+    \begin{mathfit}
+      \begin{aligned}
+        w_t \;\leq\; \sum_{m \in \set{M}}\sum_{k \in \set{K}} x_{mkt}
+          &\qquad \forall\, t \in \set{T} &&\text{(C25)}\\[4pt]
+        x_{mkt} \;\leq\; w_t
+          &\qquad \forall\, m,\,k,\,t &&\text{(C26)}\\[8pt]
+        \Longrightarrow\quad w_t = 1 \iff \text{assembly happens on day } t &
+      \end{aligned}
+    \end{mathfit}
+  \nextcol
+    \begin{card}[accent]{Both directions are needed}
+      \small C25 alone would let the model claim the crane is idle on a day
+      it assembles. C26 alone would let it pay for a crane it never uses.
+      Together they pin \(w_t\) to the truth --- which is what lets the
+      crane be priced honestly in the cost objective and counted honestly
+      in the site span.
+    \end{card}
+
+    \begin{card}[fill]{C26 is written per instance, deliberately}
+      \small One inequality for every \((m, k, t)\) rather than one
+      aggregate inequality per day. Logically identical --- but not equally
+      useful to a solver. That is the subject of the next two slides.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ================================================ 24 · 2.5h DURATIONS
+\begin{frame}{Stage starts are computed by counting, not by searching}
+  \begin{mathfit}
+    \begin{aligned}
+      \sum_{p} q_{pt} \leq \bar{L}\kappa\, u^P_t,
+      \quad
+      \sum_{m} v^{\mathrm{mod}}_m s^A_{mt} \leq q^A \bar{N}^A u^A_t,
+      \quad
+      \sum_{m} v^{\mathrm{mod}}_m s^B_{mt} &\leq q^B \bar{N}^B u^B_t
+      &&\text{(C27a--c)}\\[8pt]
+      \zeta^s_1 = u^s_1, \qquad
+      \zeta^s_t \geq u^s_t, \qquad
+      \zeta^s_t \geq \zeta^s_{t-1}, \qquad
+      \zeta^s_t &\leq \zeta^s_{t-1} + u^s_t
+      &&\text{(C27d)}\\[8pt]
+      \Longrightarrow\quad
+      S_s \;=\; T_{\max} + 1 - \sum_{t \in \set{T}} \zeta^s_t
+      \qquad\text{exactly the first active day} &
+      &&\text{(C28a, C29a, C30a)}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{callout}{Read the last line carefully}
+    Because \(\zeta^s_t\) is zero until the stage first becomes active and
+    one from then on, \(\sum_t \zeta^s_t\) counts the days from the first
+    active day to the end of the horizon. Subtracting from
+    \(T_{\max} + 1\) gives the first active day itself --- exactly, with no
+    tolerance and no large constant.
+  \end{callout}
+\end{frame}
+
+% ================================================ 25 · 2.6a LINEARITY
+\subsection{Linearity}
+\begin{frame}{Keeping it linear: the same fact, written two ways}
+  \begin{mathfit}
+    \begin{aligned}
+    \text{\textbf{Big-M, discarded:}}\quad
+      S_{\mathrm{fac}} &\;\leq\; t + T_{\max}\bigl(1 - u^P_t\bigr)
+      \qquad \forall\, t \in \set{T}
+      \\[10pt]
+    \text{\textbf{Cumulative indicator, adopted:}}\quad
+      S_{\mathrm{fac}} &\;=\; T_{\max} + 1 - \sum_{t \in \set{T}} \zeta^P_t
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{2}
+    \begin{card}{Why the first was discarded}
+      \small Both are correct over whole numbers. But when the solver
+      relaxes integrality to get a lower bound, every \emph{inactive} day
+      in the first form contributes a bound of “the start is at most day
+      \(t\) plus the entire horizon” --- which forbids nothing. The
+      relaxation learns almost nothing about when the stage starts.
+    \end{card}
+  \nextcol
+    \begin{card}[accent]{Why the second works}
+      \small The replacement is an \emph{equality} with unit coefficients.
+      It pins the start day in the relaxed problem too --- which is where a
+      lower bound actually comes from. Same physics, same optimum, a far
+      more informative relaxation.
+    \end{card}
+  \end{cols}
+\end{frame}
+\note{This is the slide that answers ``did you just throw a large constant
+  at it''. If time is short it can be merged with the next one, but it is
+  the clearest evidence of modelling craft in the deck.}
+
+% ================================================ 26 · 2.6b TIGHTNESS
+\begin{frame}{The same fact again: one inequality per day, or one per module}
+  \begin{mathfit}
+    \begin{aligned}
+    \text{\textbf{Aggregated:}}\quad
+      \sum_{m \in \set{M}} \sum_{k \in \set{K}} x_{mkt} &\;\leq\; \abs{\set{A}}\, w_t
+      \qquad \forall\, t
+      \\[10pt]
+    \text{\textbf{Disaggregated:}}\quad
+      x_{mkt} &\;\leq\; w_t
+      \qquad \forall\, m,\,k,\,t
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{3-2}
+    \begin{card}[accent]{What the aggregated form leaks}
+      \small Over whole numbers the two are equivalent. In the relaxation
+      the aggregated form lets the solver spread assembly thinly across
+      the horizon and buy the crane at a fraction of its real price --- on
+      the test instance it priced roughly one crane-day where precedence
+      forces six. Close to \textbf{40\,\% of the cost lower bound} was lost
+      at that single constraint.
+    \end{card}
+  \nextcol
+    \begin{card}[fill]{The cost of the fix}
+      \small More rows --- one per module instance per day instead of one
+      per day. Negligible at every size considered, and it buys back a
+      bound that no amount of extra solving time could have recovered.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% =============================================== 27 · 2.6c TIGHTENING
+\begin{frame}{Two further strengthenings, both removing work without removing solutions}
+  \begin{cols}[f]{2}
+    \subhead{Precedence time windows}
+    \begin{mathfit}
+      \begin{aligned}
+        \underline{t}_{mk} &= \bigl(k-\min(\set{K})\bigr)\abs{\set{L}} + r(m) + 1
+          &&\text{(TW-a) earliest}\\[4pt]
+        \overline{t}_{mk} &= T_{\max} - \Bigl[\bigl(\max(\set{K})-k\bigr)\abs{\set{L}}
+           + \bigl(\abs{\set{L}}-1-r(m)\bigr)\Bigr]
+          &&\text{(TW-b) latest}\\[4pt]
+        x_{mkt} &= 0
+          \qquad \forall\, m,\,k,\;\; t \notin \bigl[\underline{t}_{mk},\, \overline{t}_{mk}\bigr]
+          &&\text{(TW-c)}
+      \end{aligned}
+    \end{mathfit}
+    \aside{Precedence already implies that an instance cannot be placed
+      before a certain day, nor after another. Fixing those variables to
+      zero in advance deletes them from the search. Nothing feasible is
+      lost --- the constraints said so already.}
+  \nextcol
+    \subhead{Valid inequalities}
+    \begin{mathfit}
+      \begin{aligned}
+        \sum_{t} w_t &\geq \abs{\set{L}}\abs{\set{K}} &&\text{(VI1) crane-days}
+          &\sum_{t} n^A_t &\geq \bigl\lceil V / q^A \bigr\rceil &&\text{(VI5)}\\
+        \sum_{t} g^W_t &\geq \bigl\lceil e^{\mathrm{fac}} \abs{\set{A}} \bigr\rceil &&\text{(VI2)}
+          &\sum_{t} n^B_t &\geq \bigl\lceil V / q^B \bigr\rceil &&\text{(VI6)}\\
+        \sum_{t} g^C_t &\geq \bigl\lceil e^{\mathrm{site}} \abs{\set{A}} \bigr\rceil &&\text{(VI3)}
+          &\sum_{t} \sigma_{pt} &\geq 1 \;\; \forall p : D_p > 0 &&\text{(VI7)}\\
+        \sum_{t} n^L_t &\geq \bigl\lceil \textstyle\sum_{p} D_p / \kappa \bigr\rceil &&\text{(VI4)}
+          &\Delta_{\mathrm{site}} &\geq \abs{\set{L}}\abs{\set{K}} &&\text{(VI8)}
+      \end{aligned}
+    \end{mathfit}
+    \aside{Each states a minimum that every feasible schedule already
+      satisfies --- at least this many crane-days, at least this many truck
+      trips. Adding them cannot change the optimum. It only tells the
+      relaxation something it could not work out for itself.}
+  \end{cols}
+\end{frame}
+
+% =============================================== 28 · 2.7 ASSUMPTIONS
+\subsection{Assumptions}
+\begin{frame}{Nine assumptions, each with what it buys and what it costs}
+  \begin{datatable}{colspec={X[0.95,l] X[1.27,l] X[1.25,l]}, rowsep=\tssp{s1}, colsep=\tssp{s2}}
+    Assumption & What it buys & What it gives up \\
+    Plate thickness fixed at 7.5 mm & Plate volumes, so all upstream
+      holding cost & Sensitivity to a thickness the data does not record \\
+    Plates withdrawn at completion & No work-in-progress bookkeeping &
+      Plates stay reserved during assembly \\
+    \keyrow Work-conserving effort pools & Effort banks across days & Who
+      built which module --- mild, as a module takes a day \\
+    Daily-resolution precedence & A tractable time index & Sub-daily
+      compression of a level transition \\
+    Eight-hour working day & Hours convert to person-days & Nothing
+      structural --- it is a parameter \\
+    Aggregate minimum truck load & No bin-packing inside a scheduling
+      model & A per-truck guarantee; only the mean is enforced \\
+    Uncapacitated module buffer & One fewer capacity parameter to source
+      & A real factory constraint, if it binds \\
+    \keyrow Sequential half-slices & A clean precedence structure &
+      Concurrent erection --- flagged for relaxation \\
+    Crane priced, not capacity-limited & No lift-level sequencing & Crane
+      congestion, which is real on site \\
+  \end{datatable}
+\end{frame}
+\note{Do not rush this slide. The first question is always ``why did you
+  assume that'', and the answer lands better when the cost column is
+  already on screen. The two highlighted rows are the ones most likely to
+  be probed.}
+
+% ============================================= 29 · 2.8 CONTRIBUTIONS
+\subsection{Contributions}
+\begin{frame}{Three things this formulation does that standard construction scheduling does not}
+  \begin{cols}{3}
+    \begin{card}[accent]{01 --- Site start as a decision}
+      \small The mobilisation date is chosen by the model, trading
+      warehouse pre-positioning cost against on-site duration. Standard
+      construction scheduling takes it as an input.
+
+      {\footnotesize\color{tsinkmuted}No module can reach the site before
+        that date; after it, deliveries are free to happen on any day.\par}
+    \end{card}
+  \nextcol
+    \begin{card}[accent]{02 --- Stage-weighted duration}
+      \small Factory, warehouse and site spans aggregated into one
+      objective with tunable weights, instead of the single makespan
+      standard in project scheduling.
+
+      {\footnotesize\color{tsinkmuted}Lets a decision-maker say that
+        on-site time is worth four times factory time --- and change their
+        mind without a new model.\par}
+    \end{card}
+  \nextcol
+    \begin{card}[accent]{03 --- Closed cutting--assembly balance}
+      \small Plate-group equivalence plus a bijective plate-to-edge map
+      gives exact backward demand propagation from site assembly down to
+      the cutting floor.
+
+      {\footnotesize\color{tsinkmuted}Production is scheduled per group
+        against a hard equality, not against a forecast.\par}
+    \end{card}
+  \end{cols}
+  \vskip\tssp{s2}
+
+  \aside{Stated as claims to be defended, not as settled results. Each
+    needs a literature check before it goes into the thesis as a
+    contribution.}
+\end{frame}
+
+% ====================================================== 30 § 3 DIVIDER
+\sectionlede{The real structure the model was written for, and what it
+  weighs as an optimization problem}
+\section[Case data]{The case study data}
+
+% =================================================== 31 · 3.1 DATASET
+\subsection{The dataset}
+\begin{frame}{The structure file describes the whole shell in two tables}
+  \begin{cols}{2}
+    \tsfigure{../figures/module-exploded.pdf}
+      {\textbf{Modules, one row per type:} how many exist, the installation
+       order index (the level, and so the precedence), the four edges A to
+       D each naming one plate, and the volume that drives holding cost and
+       truck loading. The glass panel is in the file and out of scope.}
+      {schematic}
+  \nextcol
+    \begin{stats}{3}
+      \stat{216}{module types}
+      \stat{864}{plate instances}
+      \stat{237}{plate group types}
+    \end{stats}
+
+    \begin{stats}{2}
+      \stat{432}{physical modules to place}
+      \stat{250.0 m³}{total steel volume, both slices}
+    \end{stats}
+
+    \begin{card}{Plates --- one row per physical plate}
+      \small Label, area, and the group of plates identical to it by area
+      --- what the cutting floor schedules.
+    \end{card}
+
+    \begin{callout}{The spread the model has to cope with}
+      Module volumes run from \textbf{0.003 m³} to \textbf{1.102 m³}, a
+      factor of about 340: truck loading is written on volume, not module
+      count.
+    \end{callout}
+  \end{cols}
+\end{frame}
+
+% ==================================================== 32 · 3.2 LEVELS
+\subsection{Levels}
+\begin{frame}{Twelve levels, eighteen module types each --- the precedence is perfectly regular}
+  \tsfigure[height=230\tsunit]{../figures/assembly-stages.pdf}
+    {The order of installation. Half-slice 1 rises course by course to the
+     crown; only then does half-slice 2 begin. Every level holds exactly 18
+     module types --- 36 instances across both slices --- so the levels
+     partition the structure.}
+    {states at level boundaries · consistent with precedence · not a
+     schedule: no days are implied}
+
+  \begin{cols}{2}
+    \begin{callout}[positive]{Why regularity helps}
+      \small Because each level holds exactly 18 types, the earliest and
+      latest day any instance can be assembled follow from its level alone.
+      That is what makes the time-window preprocessing in section 2
+      possible.
+    \end{callout}
+  \nextcol
+    \begin{callout}[caution]{Why regularity also hurts}
+      \small Eighteen module types at the same level are mutually unordered
+      --- the model may place them in any order, on any permitted day. That
+      freedom is exactly the symmetry a branch-and-bound search is worst
+      at, and it is the mechanism behind the growth measured in section 5.
+    \end{callout}
+  \end{cols}
+\end{frame}
+\note{The second callout is the intellectual bridge to section 5. If you
+  only land one idea from this section, land that one: the difficulty
+  comes from interchangeable modules with slack, not from the size of the
+  matrix.}
+
+% ================================================ 33 · 3.3 VALIDATION
+\subsection{Validation}
+\begin{frame}{The data was checked before a single equation was written}
+  \begin{cols}{3-2}
+    \begin{datatable}{X[1,l] X[2.2,l] Q[r]}
+      Check & What it establishes & Violations \\
+      Group instance counts & Every plate group has either 2 or 4 members
+        --- 195 groups of 4, 42 of 2 & 0 \\
+      Closed system & The plate-to-edge map is a bijection: every plate is
+        used by exactly one module edge. No scrap, no shortage & 0 \\
+      Within-module distinctness & Each module's four edges use four
+        \emph{different} groups, so the composition parameter is genuinely
+        binary & 0 \\
+      \keyrow Total plate demand & Demand per group is 4 or 8, consistent
+        with two instances of every module type & 0 \\
+      Positivity & All plate areas and module volumes strictly positive
+        & 0 \\
+    \end{datatable}
+  \nextcol
+    \begin{card}[accent]{Why the bijection matters so much}
+      \small It is what licenses the equality in the cutting constraint. If
+      plates could be shared between modules, or scrapped, demand would
+      become an inequality with a waste term --- and the exact backward
+      propagation from site to cutting floor would be gone.
+    \end{card}
+
+    \begin{card}[fill]{One gap, stated}
+      \small The file has no plate thickness column. That is the one
+      structural quantity taken from outside the data.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ================================================ 34 · 3.4 MODEL SIZE
+\subsection{Model size}
+\begin{frame}{What the real instance weighs: 913 binary variables for every day of the horizon}
+  \begin{mathfit}
+    \begin{aligned}
+    \text{binaries} \;=\;
+      \underbrace{\abs{\set{M}}\abs{\set{K}}}_{x_{mkt}}
+      \;+\; \underbrace{2\abs{\set{P}}}_{z_{pt},\, \sigma_{pt}}
+      \;+\; \underbrace{7}_{w_t,\, u^s_t,\, \zeta^s_t}
+    \quad\text{per day} \;=\;
+      432 + 474 + 7 \;=\; 913
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{3}
+    \begin{card}[fill]{The horizon has a floor}
+      \small Precedence forces at least 24 assembly days. Any workable
+      horizon is longer than that --- and every extra day adds another 913
+      binaries.
+    \end{card}
+  \nextcol
+    \begin{card}[fill]{And roughly 2,700 variables per day in total}
+      \small Cutting quantities, four inventory families, module
+      completions and both shipment families all carry a value for every
+      day as well.
+    \end{card}
+  \nextcol
+    \begin{callout}[negative]<compact>{For comparison}
+      \small The largest instance that has been solved to certified
+      optimality carries \textbf{968 binaries in total}. The real instance
+      carries that many \emph{per day}.
+    \end{callout}
+  \end{cols}
+
+  \aside{The extra days are not merely more variables --- they are more
+    \emph{slack}. Slack is where interchangeable modules become
+    interchangeable schedules, and that is what the search has to work
+    through.}
+\end{frame}
+
+% ====================================================== 35 § 4 DIVIDER
+\sectionlede{Evidence that what was solved is what was written}
+\section[Verification]{Verifying the model}
+
+% ================================================ 36 · 4.1 WHY VERIFY
+\subsection{Why verify}
+\begin{frame}{A model that solves quickly and answers the wrong question is worse than no model}
+  \begin{cols}{2}
+    \subhead{Two failures that look identical from outside}
+    \begin{itemize}
+      \item \textbf{The programme does not say what the formulation says.}
+        \sub{A constraint dropped, an index off by one, a capacity on the
+          wrong stage --- and the solver returns a perfect schedule for a
+          different problem.}
+      \item \textbf{The programme says it, but the answer is physically
+        absurd.}
+        \sub{Negative inventory, modules assembled before they arrive, a
+          stage that ends before it starts.}
+    \end{itemize}
+
+    \begin{callout}[caution]{Why this had to come before scaling}
+      A scaling study measures how hard a problem is. If the programme is
+      not the problem, the measurement is of nothing.
+    \end{callout}
+  \nextcol
+    \begin{card}[accent]{The approach}
+      \small
+      \begin{enumerate}
+        \item Build small synthetic instances with the same structural
+          shape as the real data
+        \item Solve them exactly, so the answer is not in doubt
+        \item Re-derive every constraint independently from the raw
+          solution values, and check it holds
+        \item Re-derive the stage spans from the physical decisions
+      \end{enumerate}
+    \end{card}
+
+    \aside{Step 3 is the one that matters: it checks the answer, not the
+      model that produced it.}
+  \end{cols}
+\end{frame}
+
+% ============================================= 37 · 4.2 TEST INSTANCES
+\subsection{Test instances}
+\begin{frame}{Synthetic instances that share the schema, so one code path loads both}
+  \begin{cols}{3-2}
+    \begin{card}{What is preserved from the real data}
+      \small
+      \begin{itemize}
+        \item Exactly the same two-table schema --- the loader cannot tell
+          them apart
+        \item Four edges per module, four distinct plate groups
+        \item Two instances of every module type, one per half-slice
+        \item Levels partitioning the module types
+        \item The closed system: demand per group equals what the modules
+          consume
+      \end{itemize}
+    \end{card}
+
+    \begin{card}[fill]{What is scaled down}
+      \small Module types from 2 to 14, with plate groups and the horizon
+      scaled to match. Small enough that an exact solver can finish ---
+      which is the whole point.
+    \end{card}
+  \nextcol
+    \begin{callout}[positive]{Every invariant is checked before a file is written}
+      \small Four plates per module; four distinct groups; demand per group
+      in the permitted set; the closed-system identity; all areas and
+      volumes positive. A generator that can emit an invalid instance will
+      eventually emit one.
+    \end{callout}
+
+    \begin{callout}[caution]{The limitation, stated plainly}
+      \small These instances share the real structure's \emph{shape}, not
+      its numerical character. Difficulty on the real data may differ ---
+      in either direction.
+    \end{callout}
+  \end{cols}
+\end{frame}
+
+% ============================================= 38 · 4.3 SOLVER CHOICE
+\subsection{Solver choice}
+\begin{frame}{The solver had to be exact, and it had to be free}
+  \begin{cols}{3-2}
+    \begin{datatable}{colspec={X[1,l] Q[l] X[2,l]}, rowsep=\tssp{s1}}
+      Candidate & Status & Why \\
+      \keyrow {\textbf{CBC}\\[-2pt]{\footnotesize\mdseries\color{tsinkmuted}branch and cut, open source}}
+        & \chip[done]{adopted} & Open source, full branch-and-cut with
+        automatic cuts. The strongest free exact solver on this model. \\
+      {GLPK\\[-2pt]{\footnotesize\color{tsinkmuted}open source}}
+        & \chip[blocked]{dropped} & Materially weaker on this model; not
+        worth its runtime as a cross-check. \\
+      {CPLEX\\[-2pt]{\footnotesize\color{tsinkmuted}commercial}}
+        & \chip[blocked]{unavailable} & Academic licence applied for;
+        activation failed. Worth retrying: it would very likely move the
+        frontier. \\
+      {Gurobi\\[-2pt]{\footnotesize\color{tsinkmuted}commercial}}
+        & \chip{not pursued} & Same argument as CPLEX: stronger cuts and
+        primal heuristics than any open-source solver. \\
+      {CP-SAT\\[-2pt]{\footnotesize\color{tsinkmuted}constraint programming}}
+        & \chip[wip]{next} & Proves optimality by a different mechanism. The
+        subject of section 6. \\
+    \end{datatable}
+  \nextcol
+    \begin{callout}[caution]{Stated judgement, not a logged measurement}
+      \small Every run in the study is CBC. The comparison against GLPK was
+      made during development and recorded as a decision, but no
+      side-by-side measurement was kept. If that comparison is to appear in
+      the thesis, it has to be re-run and logged.
+    \end{callout}
+
+    \begin{card}[fill]{Why the modelling language matters here}
+      \small The model is written once in an algebraic modelling language
+      and handed to whichever solver is available. Swapping CBC for CPLEX
+      is a configuration change, not a reimplementation.
+    \end{card}
+  \end{cols}
+\end{frame}
+\note{Be first to say the one-solver limitation. If the supervisor raises
+  it before you do, the result looks weaker than it is. The honest
+  position: a stronger solver would move the frontier, but section 5 shows
+  it would have to move it by a factor of about 27 in module count. The
+  last row is the answer to the limitation: section 6 tests a solver that
+  works differently before anything else is tried.}
+
+% ==================================================== 39 · 4.4 RESULT
+\subsection{Result}
+\begin{frame}{Twenty-six independent checks, recomputed from the raw solution}
+  \begin{cols}{2}
+    \begin{card}[accent]{What was checked}
+      \small
+      \begin{itemize}
+        \item Every inventory balance, at every location, on every day
+        \item Every capacity: cutting, storage, truck load windows, crew
+          and welder ceilings
+        \item Every module built, shipped once on each leg, assembled once
+        \item Level precedence and slice precedence, instance by instance
+        \item The crane indicator against actual assembly activity
+        \item Stage starts, ends and spans re-derived from the physical
+          decisions alone
+      \end{itemize}
+    \end{card}
+  \nextcol
+    \begin{callout}[positive]{Outcome}
+      Every check passes on every test instance. Each objective was solved
+      on its own, and the resulting schedules are physically meaningful:
+      nothing is assembled before it arrives, no inventory goes negative, no
+      stage closes before it opens.
+    \end{callout}
+
+    \begin{card}[fill]{The subtle one}
+      \small The stage spans are recomputed from the cutting, shipping and
+      assembly decisions and compared against the values the model
+      reported for them. That catches the failure mode where the timing
+      bookkeeping drifts away from the physics it is supposed to describe
+      --- which is exactly the failure the linearity work in section 2 was
+      guarding against.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ====================================================== 40 § 5 DIVIDER
+\sectionlede{The measurement that decides what is tried next}
+\section[Scalability]{Where exact solution stops}
+
+% ==================================================== 41 · 5.1 DESIGN
+\subsection{Design}
+\begin{frame}{One dimension varies; everything that could confound it is pinned}
+  \begin{cols}{3-2}
+    \begin{datatable}{colspec={X[0.85,l] X[1.5,l] X[1.65,l]}, rowsep=\tssp{s1}, colsep=\tssp{s2}}
+      Element & Setting & Why \\
+      \keyrow Varied & 2--10 and 12 module types, 3 seeds each & The branching
+        dimension: it drives the number of assembly binaries \\
+      Held fixed & 2 levels, 2 half-slices & Precedence depth must not move
+        with size \\
+      Held fixed & 16-day horizon & Slack must not grow with size, or slack
+        would be the variable \\
+      Held fixed & Strengthened formulation & So the measurement is of the
+        problem, not the modelling \\
+      Stopping rule & 0.1 \% gap, 30-minute cap & A practical criterion,
+        not an idealised one \\
+      Censoring & 3 duration runs re-run uncapped; 9 cost runs not &
+        Duration curve complete; cost curve censored \\
+    \end{datatable}
+  \nextcol
+    \begin{stats}[vertical]{3}
+      \stat{63}{runs in total}
+      \stat[positive]{51}{terminated on the gap rule}
+      \stat[caution]{12}{hit the cap and stopped}
+    \end{stats}
+
+    \begin{callout}{Why fix the horizon}
+      Letting the horizon grow with instance size would have confounded two
+      effects: more modules, and more days to place them in. Holding it at
+      16 means the growth measured is attributable to the module count
+      alone.
+    \end{callout}
+  \end{cols}
+\end{frame}
+\note{Three seeds per size because one instance is an anecdote: the
+  scatter between seeds of the same size is itself one of the findings.}
+
+% ====================================== 42 · 5.2 DURATION OBJECTIVE
+\subsection{Duration objective}
+\begin{frame}{Duration: the fastest and the slowest run at each size both grow by about ×1.4 per module type}
+  \begin{cols}{3-2}
+    \tsfigure{../figures/f2-growth-band.png}
+      {Duration objective: all 30 instances, none missing.}
+      {3 seeds per size · 3 re-run uncapped}
+  \nextcol
+    \begin{card}[fill]{How to read it}
+      \small
+      \begin{enumerate}
+        \item One dot per run, three per size; all 30 closed the gap to
+          zero.
+        \item Orange: through the \textbf{fastest} run per size. Red:
+          through the \textbf{slowest}. Grey: between.
+        \item Blue: through all 30 --- only R² = 0.63, as seeds scatter:
+          438 s and 2,427 s at 9.
+      \end{enumerate}
+    \end{card}
+
+    \begin{card}[accent]{The number to take away}
+      {\large\textbf{×1.40 to ×1.45 of solve time per module type
+        added.}\par}
+      \vskip-\parskip\vskip\tssp{s2}
+      \small The band's two edges, each R² = 0.91: a doubling every 1.9 to
+      2.1 module types.
+    \end{card}
+  \end{cols}
+\end{frame}
+\note{Resist saying ``it explodes''. On a linear axis every exponential
+  looks flat then vertical. The claim is the rate, and it is the same at
+  both edges of the band. If asked for a single number: a straight line
+  fitted in log space to all 30 runs gives ×1.47 per module type
+  (R² = 0.83), in line with the band.}
+
+% ================================================ 43 · 5.3 READING IT
+\subsection{Reading it}
+\begin{frame}{What that curve does and does not prove}
+  \begin{cols}{2}
+    \begin{callout}[positive]{Sound to say}
+      Over the range measured, each module type added multiplies solve
+      time by a roughly constant factor --- about \textbf{×1.4}, at both
+      the fast and the slow edge of the band (R² = 0.91 each).
+    \end{callout}
+
+    \begin{callout}[negative]{Not sound to say}
+      “Growth is exponential with rate 0.367.” Ten sizes cannot separate
+      an exponential from other fast-growing forms. The fit is
+      \emph{consistent with} exponential growth, not proof of it --- and
+      no solve time for 216 can be read off it.
+    \end{callout}
+  \nextcol
+    \subhead{Three caveats, and which way each one bites}
+    \small
+    \begin{itemize}
+      \item \textbf{The duration curve is complete; the cost curve is not.}
+        \sub{The three duration runs that hit the cap were re-run without
+          it, so no duration instance is missing. Nine cost runs hit the
+          cap and were not re-run --- the cost data understate the problem,
+          never overstate it.}
+      \item \textbf{“Converged” is stricter for duration than for cost.}
+        \sub{Every duration run closed its gap to exactly zero. Of the 21
+          cost runs that converged, 6 closed to zero and 15 stopped within
+          the 0.1 \% rule.}
+      \item \textbf{Ten sizes is a short range.}
+        \sub{The conclusion is about where exactness stops, which is
+          measured directly --- not about the exact functional form, which
+          is not.}
+    \end{itemize}
+  \end{cols}
+\end{frame}
+\note{This slide is the one that protects the result. Say the caveats
+  yourself, in this order. The first one cuts in your favour: censoring
+  only ever hides slow runs, so the cost data can only flatter the solver.}
+
+% ============================================ 44 · 5.4 COST OBJECTIVE
+\subsection{Cost objective}
+\begin{frame}{Cost does not even produce a curve --- and it stops certifying at eight module types}
+  \begin{cols}{3-2}
+    \tsfigure{../figures/f1-growth-band.png}
+      {Cost objective: the 21 runs that converged; none did above 8.}
+      {3 seeds per size · 0.1 \% gap rule}
+  \nextcol
+    \begin{card}[fill]{Same construction, no signal}
+      \small R² = 0.20 through all runs, 0.07 and 0.46 through the fastest
+      and slowest per size. At 8 module types the three runs took 10 s,
+      62 s and 303 s.
+    \end{card}
+
+    \begin{callout}[negative]{Read this the right way round}
+      \small A flat fit is \textbf{not} evidence that cost scales better.
+      Past 8 module types certification simply stops: a cliff, not a curve.
+    \end{callout}
+
+    \begin{callout}[caution]{Consequence for the bi-objective goal}
+      \small A trade-off curve needs \emph{both} objectives, many times
+      over. Cost binds: nothing certified beyond \textbf{8 of 216}.
+    \end{callout}
+  \end{cols}
+\end{frame}
+
+% ============================================== 45 · 5.5 THE FRONTIER
+\subsection{The frontier}
+\begin{frame}{The frontier of exact solution sits at roughly one twenty-seventh of the target}
+  \begin{stats}{4}
+    \stat[positive]{12}{largest instance certified --- duration objective}
+    \stat[caution]{8}{largest certified for \emph{both} objectives}
+    \stat[negative]{216}{module types in the real structure}
+    \stat{73 min}{slowest certified run, at 12 module types}
+  \end{stats}
+
+  \begin{cols}{2}
+    \begin{card}[accent]{The arithmetic, made deliberately conservative}
+      \small Suppose solve time merely \textbf{doubled every ten module
+      types} --- nearly five times slower than the gentlest rate measured,
+      a doubling every 2.1. Going from 12 to 216 is 204 more module types:
+      about twenty doublings applied to a 73-minute run.
+
+      {\large\textbf{Roughly 190 years of solver time.}\par}
+    \end{card}
+  \nextcol
+    \begin{callout}[negative]{The conclusion}
+      The obstacle is not a constant factor. A bigger machine, a longer
+      weekend or a faster implementation of the same method does not close
+      a gap of this shape. Only a method whose growth is different could.
+    \end{callout}
+
+    \aside{And this is after the formulation was strengthened as far as
+      analysis could take it --- the relaxation on the test instances is
+      already as tight as the best bound derivable by hand. The remaining
+      difficulty is search, not modelling.}
+  \end{cols}
+\end{frame}
+\note{The 190 years is a conservative illustration and must be said as
+  one. The defensible claim is the measured frontier: 12 for duration, 8
+  for both, against 216 required. Do not let the big number become the
+  headline --- the frontier is the headline. The last sentence of the
+  callout is the bridge to section 6.}
+
+% ====================================================== 46 § 6 DIVIDER
+\sectionlede{Where the measurement leads, and what could still overturn it}
+\section[Outlook]{What comes next}
+
+% ============================================= 47 · 6.1 WHY TEST AGAIN
+\subsection{Why test again}
+\begin{frame}{Branch-and-cut has run out; exact solution as such has not been tested yet}
+  \begin{cols}{3-2}
+    \subhead{What section 5 established}
+    \begin{enumerate}
+      \item \textbf{The formulation is not the bottleneck.}
+        \sub{It was strengthened until its relaxation matched the best
+          bound derivable by hand.}
+      \item \textbf{More time does not help.}
+        \sub{Doubling the budget changed the bound, the incumbent and the
+          gap by nothing at all.}
+      \item \textbf{Each module type added costs about ×1.4 in solve time.}
+        \sub{Measured directly, over ten sizes, three seeds each.}
+    \end{enumerate}
+
+    \begin{callout}[caution]{What it did not establish}
+      \small All 63 runs used one mechanism: branch-and-cut, which proves
+      optimality through a linear relaxation. Until a different method
+      stops at the same place, the frontier belongs to that mechanism, not
+      yet to the problem.
+    \end{callout}
+  \nextcol
+    \begin{callout}[positive]{Either outcome is a result}
+      \small If a second exact method stops at the same place, the frontier
+      belongs to the problem, and the move to heuristics rests on two
+      measurements instead of one. If it gets further, the frontier belonged
+      to the solver --- and the thesis keeps exact answers at larger sizes.
+    \end{callout}
+
+    \begin{card}[fill]{What is kept either way}
+      \small The model and its certified optima at small sizes remain the
+      reference every later method is checked against. The hand-derived
+      lower bounds hold for any feasible schedule, at any size.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ===================================== 48 · 6.2 CONSTRAINT PROGRAMMING
+\subsection{Constraint programming}
+\begin{frame}{Constraint programming reasons directly about the structure that branch-and-cut handles worst}
+  \begin{cols}{2}
+    \begin{card}{Branch-and-cut proves optimality by relaxing}
+      \small It drops integrality, bounds the objective with a linear
+      programme, and branches on whatever comes back fractional. Logical,
+      symmetric structure --- eighteen interchangeable module types on
+      every level --- is exactly where that bound is weakest.
+    \end{card}
+
+    \begin{card}[accent]{Constraint programming proves it by elimination}
+      \small It works on whole-number values directly. Every constraint
+      removes the values it rules out, and every dead end is analysed and
+      kept as a new rule, so the same conflict is never searched twice.
+    \end{card}
+  \nextcol
+    \subhead{What carries over directly}
+    \small
+    \begin{itemize}
+      \item \textbf{“Is this stage active today?”}
+        \sub{stated as logic --- no pair of inequalities, no large constant}
+      \item \textbf{Level and slice precedence}
+        \sub{propagated by the solver itself, not bounded through a
+          relaxation}
+      \item \textbf{No quantity needs fractions}
+        \sub{inventories and stage days are whole numbers at every feasible
+          point, so moving to integer arithmetic loses nothing}
+    \end{itemize}
+
+    \begin{callout}[caution]{Expectation, not evidence}
+      \small No constraint-programming run exists yet. The fit is an
+      argument from how the methods work; the next slide turns it into a
+      measurement.
+    \end{callout}
+  \end{cols}
+\end{frame}
+\note{The solver intended is CP-SAT, an open-source constraint-programming
+  solver that also learns from conflicts and keeps a linear relaxation of
+  its own. If asked what it costs: every coefficient inside a constraint
+  must be a whole number, so volumes and capacities are scaled exactly, and
+  every variable needs a finite range --- the precedence time windows
+  already give one for each assembly day.}
+
+% ==================================== 49 · 6.3 THE DECISION RULE
+\subsection{The decision rule}
+\begin{frame}{The next step is a test whose verdict is written down before it runs}
+  \begin{flow}{4}
+    \flowstep{Step 1}{Model}{The same problem as a constraint-programming
+      model, in exact whole-number arithmetic}
+    \flowstep{Step 2}{Validate}{Reproduce the certified optima on the small
+      instances; until it does, no larger result counts}
+    \flowstep{Step 3}{Measure}{The same instances, the same 30-minute cap,
+      the same reading as section 5}
+    \flowstep[hold]{Step 4}{Decide}{By the rule below, fixed before the
+      first run}
+  \end{flow}
+
+  \begin{cols}{2}
+    \begin{callout}[positive]{If it moves the frontier}
+      It certifies instances branch-and-cut could not, and its solve time
+      grows clearly more slowly. \textbf{Constraint programming becomes the
+      method at full scale}, run under a time budget and reported with its
+      optimality gap.
+    \end{callout}
+  \nextcol
+    \begin{callout}[caution]{If it does not}
+      It stops where branch-and-cut stopped, or its curve climbs as
+      steeply. \textbf{The next step is a heuristic method} --- a genetic
+      algorithm or another population-based search.
+    \end{callout}
+  \end{cols}
+
+  \aside{What counts as “clearly” is set before the first run, not after
+    the results are in.}
+\end{frame}
+\note{If asked for the threshold: it has not been set yet, and that is
+  said plainly. What matters today is that it will be set in advance, so
+  the result cannot be read to suit the preferred method.}
+
+% ================================================== 50 · 6.4 THREATS
+\subsection{Threats}
+\begin{frame}{Four things that could overturn this conclusion}
+  \begin{cols}{2}
+    \begin{card}{01 --- One solving method}
+      \small All 63 runs used one open-source branch-and-cut solver. A
+      method that works differently, or a commercial solver with stronger
+      cuts, could move the frontier.
+
+      {\footnotesize\color{tsinkmuted}\textbf{This is the threat the next
+        step tests directly.} To reach the real structure it would have to
+        move the frontier by a factor of about 27 in module count.\par}
+    \end{card}
+
+    \begin{card}{02 --- Synthetic instances}
+      \small The test instances share the real structure's shape but not
+      its numbers. Real difficulty may differ.
+
+      {\footnotesize\color{tsinkmuted}\textbf{But:} the real structure has
+        six times the precedence depth and eighteen times the module count.
+        Both point the wrong way.\par}
+    \end{card}
+  \nextcol
+    \begin{card}{03 --- A different formulation}
+      \small This is one way of writing the problem. A different
+      decomposition --- separating the site block from the supply chain and
+      solving them in alternation --- is competitive with heuristics on
+      related production-scheduling problems.
+
+      {\footnotesize\color{tsinkmuted}\textbf{This is the strongest
+        argument against going to heuristics}, and it deserves a proper
+        reading before that step is taken.\par}
+    \end{card}
+
+    \begin{card}{04 --- Budget tested only so far}
+      \small The claim is that doubling the budget does not help, not that
+      no budget would ever help.
+
+      {\footnotesize\color{tsinkmuted}\textbf{But:} the progress between
+        the two budgets tested was exactly zero, which makes a large gain
+        implausible.\par}
+    \end{card}
+  \end{cols}
+\end{frame}
+\note{Item 01 is no longer a weakness to apologise for: it is the next
+  piece of work. Item 03 is the one to raise deliberately rather than wait
+  for. Naming the strongest objection to your own plan, before anyone else
+  does, is what makes the rest of the deck credible.}
+
+% ===================================================== 51 · CLOSING
+\begin{frame}[hero]
+  \begin{closing}{In three sentences}{Where this leaves the project}
+    \begin{enumerate}
+      \item The whole construction chain --- cutting, welding, two
+        transport legs, three inventories and a precedence-bound site ---
+        is written as one exact bi-objective programme, and the
+        implementation has been verified against it constraint by
+        constraint.
+      \item With that formulation strengthened as far as analysis can take
+        it, branch-and-cut certifies nothing beyond eight module types
+        against a structure of two hundred and sixteen, and each module
+        type added multiplies solve time by about 1.4.
+      \item The next step tests whether that limit belongs to the problem
+        or to the solver, with a constraint-programming model of the same
+        problem; if it does not move the frontier, a heuristic method --- a
+        genetic algorithm or another population-based search --- takes
+        over.
+    \end{enumerate}
+    \vskip\tssp{s7}
+    \lede{Questions.}
+  \end{closing}
+\end{frame}
+
+\end{document}

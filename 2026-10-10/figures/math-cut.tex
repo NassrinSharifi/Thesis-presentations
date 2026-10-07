@@ -1,0 +1,11 @@
+$\displaystyle \begin{aligned}
+  \sum_{p \in \set{P}} q_{pt} &\leq \kappa\, n^L_t
+     &&\forall\, t \in \set{T} &&\text{(C1) cutting capacity}\\
+  \sum_{t \in \set{T}} q_{pt} &= D_p
+     &&\forall\, p \in \set{P} &&\text{(C2) exact plate demand}\\
+  I^{\mathrm{pl}}_{pt} &= I^{\mathrm{pl}}_{p,t-1} + q_{pt}
+     - \sum_{m \in \set{M}} a_{mp}\, y_{mt}
+     &&\forall\, p,\, t &&\text{(C3) plate balance}\\
+  \sum_{p \in \set{P}} v^{\mathrm{pl}}_p I^{\mathrm{pl}}_{pt} &\leq Q^{\mathrm{fac}}
+     &&\forall\, t \in \set{T} &&\text{(C4) store capacity}
+\end{aligned}$

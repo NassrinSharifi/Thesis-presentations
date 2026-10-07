@@ -9,7 +9,7 @@ Every deck ships as **both** a published HTML artifact and an editable
 ```
 D:\thesis presentations\
 ├── _design-system\     tokens.json is the single source of truth
-├── _templates\         academic-talk (HTML) · formal-beamer (LaTeX)
+├── _templates\         academic-talk (HTML) · academic-beamer (its LaTeX twin) · formal-beamer
 ├── _tools\             six scripts, described below
 ├── _assets\            logos, shared images
 ├── CLAUDE.md           working rules for Claude Code
@@ -59,12 +59,26 @@ The split is deliberate: **the outline is reviewed before any slide is built.**
 
 | | HTML | PowerPoint | Beamer |
 |---|---|---|---|
-| Template | `academic-talk` | generated from the HTML | `formal-beamer` |
+| Template | `academic-talk` | generated from the HTML | `academic-beamer` |
 | Use for | Supervisor meetings, working sessions | Anything you want to edit yourself | Progress reviews, committee, defense |
-| Math | Unicode, or SVG from `tex2svg.py` | PNG, written by the same command | Native LaTeX |
-| Output | Artifact URL, or Ctrl+P → PDF | `deck.pptx` | `deck.pdf` via `latexmk` |
+| Math | Unicode, or SVG from `tex2svg.py` | Native, editable PowerPoint equations | Native LaTeX |
+| Output | Artifact URL, or Ctrl+P → PDF | `deck.pptx` | `deck.pdf` via `latexmk` (XeLaTeX) |
 
 All three consume the same `tokens.json`, so they look like siblings.
+
+**Equations in PowerPoint are real equations.** `tex2svg.py` keeps each
+equation's LaTeX as `figures/math-<name>.tex`; `to_pptx.py` turns it into a
+native PowerPoint equation (via `tex2omml.py`), so clicking one opens the
+equation editor. An equation changed in PowerPoint cannot be read back into
+LaTeX — `--pull-text` lists each one with its `.tex` file, so the change can
+be carried over before the next export.
+
+**The Beamer lane is the HTML deck in PDF.** `academic-beamer` has the same
+title slide, contents slide, section rail, dividers and components, on the
+same 13.33 × 7.5 in page, in Segoe UI. Any of the five palettes:
+`\usetheme[palette=blueprint]{thesis}`. Build with `latexmk deck.tex`.
+(`formal-beamer` is the older Beamer template; it still builds on the new
+theme.)
 
 ---
 
@@ -108,7 +122,8 @@ to someone who will not open a link.
 _design-system/tokens.json          ← edit ONLY this
         │
         ├── deck.css                   HTML decks
-        ├── beamercolorthemethesis.sty Beamer decks
+        ├── beamercolorthemethesis.sty Beamer decks (all five palettes)
+        ├── thesistokens.sty           Beamer decks (type, space, shape)
         ├── thesis-theme.pptx          PowerPoint decks
         └── thesis_slides.mplstyle     matplotlib figures
 ```
@@ -135,12 +150,14 @@ type, and grid — no recoloring, no visual seam between figure and slide.
 
 | Script | Does |
 |---|---|
-| `build_tokens.py` | `tokens.json` → CSS + Beamer theme + PowerPoint theme + mplstyle |
+| `build_tokens.py` | `tokens.json` → CSS + Beamer palettes and tokens + PowerPoint theme + mplstyle |
 | `new_deck.py` | Scaffolds `YYYY-MM-DD_<slug>/` from a template |
 | `pull_figures.py` | Copies figures from `results/` **with SHA provenance** |
 | `bundle.py` | Flattens an HTML deck into one publishable file |
 | `to_pptx.py` | `deck.html` → editable `deck.pptx`, and wording back again |
-| `tex2svg.py` | LaTeX math → SVG (HTML lane) + PNG (PowerPoint lane) |
+| `tex2svg.py` | LaTeX math → SVG (HTML lane) + PNG + the `.tex` source it keeps |
+| `tex2omml.py` | LaTeX math → native PowerPoint equation (called by `to_pptx.py`) |
+| `make_motif.py` | Gridshell ornaments as SVG (HTML) and TikZ (Beamer), and the white seal |
 
 All take `--help`.
 

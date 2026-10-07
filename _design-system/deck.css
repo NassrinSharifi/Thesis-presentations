@@ -640,6 +640,18 @@ figcaption .src {
 }
 .slide--full figure img { height: 100%; object-fit: cover; }
 
+/* A wide, short illustration -- a row of pictograms, a nesting, a
+   sequence of states -- above or between the slide's other content. It
+   keeps its own height instead of growing to fill the column, and is
+   capped so a strip never pushes the argument off the slide.
+   to_pptx.py sizes it the same way. */
+figure.figure--strip { flex: 0 0 auto; }
+figure.figure--strip img {
+  flex: 0 0 auto;
+  height: auto;
+  max-height: 160px;
+}
+
 /* ================================================================== *
  *  CALLOUT / KEY CLAIM
  * ================================================================== */
@@ -1063,6 +1075,25 @@ ol.toc > li.is-done  { opacity: .45; }
 }
 .motif--slice { width: 100%; height: auto; display: block; }
 
+/* A cover drawing behind the title slide: a full-slide line drawing
+   (the illustration set's cover-16x9) with its left half clear for the
+   title block. An <img> inside the motif layer, not an inline motif, so
+   to_pptx.py can lay the same file behind the PowerPoint title, and the
+   Beamer theme's \titlecover draws it behind the title page. The drawing
+   is coloured for one palette: it does not follow T.
+
+     <div class="motif-layer cover-layer">
+       <img src="figures/cover-16x9.svg" alt="">
+     </div>                                                              */
+.motif-layer.cover-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .6;
+}
+
 /* ================================================================== *
  *  EQUATION ROW
  *  A displayed equation with its constraint tag set flush right, the way
@@ -1262,7 +1293,9 @@ body.present .themebar { display: none; }
   .notes, .hint, .themebar { display: none !important; }
   .slide {
     display: flex !important;
-    position: static !important;
+    /* relative, not static: rails, motifs and covers are absolutely
+       positioned inside their slide, and must print on its page */
+    position: relative !important;
     inset: auto !important;
     transform: none !important;
     border: none;
@@ -1281,10 +1314,11 @@ body.present .themebar { display: none; }
  *  RESPONSIVE  (small screens: let the deck scroll, scaled down)
  * ================================================================== */
 
-@media (max-width: 1360px) {
+/* screen only: a 1280px print page would otherwise match and shrink */
+@media screen and (max-width: 1360px) {
   .deck { padding: var(--sp-s4); }
   .slide, .notes { zoom: 0.72; }
 }
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .slide, .notes { zoom: 0.5; }
 }

@@ -42,8 +42,12 @@ Beamer lane (`deck.tex`):
   `\obj`, `\con` are all available.
 - Colors come from the generated theme (`tsaccent`, `tsinkmuted`, …). Never
   `\definecolor` in the deck.
-- Build with `latexmk -pdf deck.tex` and report any warning that would change
-  the output.
+- Build with `latexmk deck.tex` (the deck's latexmkrc picks XeLaTeX; `-pdf`
+  would force pdfLaTeX) and report any warning that would change the output.
+  An `Overfull \vbox` means a slide runs past its safe area.
+- Build slides from the theme's components (`cols`, `callout`, `card`,
+  `stats`, `notation`, `datatable`, `flow`, `mathfit`); they are listed at
+  the top of `_templates/academic-beamer/deck.tex`.
 
 **3. Never invent a number.** If the outline's evidence table has a blank,
 leave a visible `---` or `REPLACE_` and list every one of them in your report.

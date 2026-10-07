@@ -17,7 +17,8 @@
 
 use File::Copy qw(copy);
 
-foreach my $sty ('beamerthemethesis.sty', 'beamercolorthemethesis.sty') {
+foreach my $sty ('beamerthemethesis.sty', 'beamercolorthemethesis.sty',
+                 'thesistokens.sty') {
     my $src = "../_design-system/$sty";
     if (-e $src) {
         copy($src, $sty) or warn "latexmkrc: could not refresh $sty: $!\n";
@@ -28,4 +29,4 @@ foreach my $sty ('beamerthemethesis.sty', 'beamercolorthemethesis.sty') {
 
 $pdf_mode  = 1;
 $pdflatex  = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
-$clean_ext = 'nav snm vrb bbl run.xml synctex.gz beamerthemethesis.sty beamercolorthemethesis.sty';
+$clean_ext = 'nav snm vrb bbl run.xml synctex.gz beamerthemethesis.sty beamercolorthemethesis.sty thesistokens.sty';

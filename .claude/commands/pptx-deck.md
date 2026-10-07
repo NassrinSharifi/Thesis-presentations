@@ -41,6 +41,10 @@ Then **read its report and act on it**, rather than just relaying it:
 - *"edit(s) could not be attributed to one piece of markup"* — the change
   crossed a `<strong>`/`<span>` boundary, so it was not guessed at. Open
   `deck.html`, apply those by hand, and say which slides you touched.
+- *"equation(s) were changed in PowerPoint"* — equations are native and
+  editable, but an edit cannot be read back into LaTeX. Tell the user each
+  slide and `.tex` file; the re-export rebuilds equations from source, so the
+  change has to go into the `.tex` (and `render_math.py`) first.
 - *"text shape(s) you added in PowerPoint have no source"* — slides or boxes
   that exist only in the .pptx. Tell the user which ones, and that they will
   not survive a future regeneration unless added to `deck.html`.

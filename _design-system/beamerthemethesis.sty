@@ -1,190 +1,854 @@
 % ====================================================================
-%  beamerthemethesis.sty  --  layout/geometry for thesis presentations
+%  beamerthemethesis.sty  --  the academic-talk layout, in Beamer
 %
-%  HAND-WRITTEN. Safe to edit.
-%  Colors are NOT defined here -- they come from
-%  beamercolorthemethesis.sty, which is generated from tokens.json.
-%  Edit tokens.json + run build_tokens.py to change color.
+%  HAND-WRITTEN. Safe to edit. It holds layout and geometry only:
+%      colours  <- beamercolorthemethesis.sty   (generated, all 5 palettes)
+%      sizes    <- thesistokens.sty             (generated: type/space/shape)
+%  Both come from tokens.json through build_tokens.py. Never write a hex
+%  value or a bare size in here: write tsaccent, \tssp{s4}, \tsfs{body}.
+%  The few literals that remain mirror literals in deck.css and say so.
 %
-%  Usage in a deck:
-%      \documentclass[aspectratio=169, 11pt]{beamer}
-%      \usetheme{thesis}
+%  This is the Beamer twin of _templates/academic-talk/deck.html. Same
+%  page (1280 x 720 px = 960 x 540 bp, PowerPoint's own 13.33 x 7.5 in),
+%  same type scale, same grid, same six-part title slide, same contents
+%  slide, same section rail and dividers.
 %
-%  Requires _design-system on TEXINPUTS. The latexmkrc shipped in each
-%  Beamer deck folder handles that.
+%  Usage:
+%      \documentclass{beamer}
+%      \usetheme{thesis}                   % palette from tokens.json
+%      \usetheme[palette=blueprint]{thesis} % or any of the five
+%
+%  Compile with XeLaTeX (the latexmkrc next to every deck does) to get
+%  Segoe UI, the face the HTML and PowerPoint lanes use. pdfLaTeX still
+%  works and falls back to Latin Modern Sans.
+%
+%  HOW THE NAVIGATION WORKS -- the same contract as the HTML lane:
+%  a slide declares where it is and nothing else.
+%
+%      \sectionlede{What is being built, and what has to be decided}
+%      \section[Introduction]{Introduction}   % [rail label]{contents title}
+%      \subsection{The structure}
+%      \begin{frame}{The claim, as a sentence} ... \end{frame}
+%
+%  From those, the theme draws the section rail, the breadcrumb, the
+%  progress dots, the divider before each section (contents re-shown,
+%  current section lit), the contents slide, the slide number and the
+%  running foot. Never hand-write any of them. The section list is
+%  collected on one run and drawn on the next; latexmk reruns for you.
 % ====================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{beamerthemethesis}[2026/08/17 Thesis presentation theme]
+\ProvidesPackage{beamerthemethesis}[2026/09/25 v2.0 Thesis presentation theme]
+
+\def\ts@palette@choice{}
+\def\ts@assets{../_assets}
+\DeclareOptionBeamer{palette}{\def\ts@palette@choice{#1}}
+\DeclareOptionBeamer{assets}{\def\ts@assets{#1}}
+\ProcessOptionsBeamer
 
 \RequirePackage{etoolbox}
+\RequirePackage{iftex}
+\RequirePackage{thesistokens}
 \RequirePackage{tikz}
+\usetikzlibrary{calc}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{tabularx}
+\RequirePackage{array}
 \RequirePackage{booktabs}
-\RequirePackage{amsmath, amssymb, mathtools, bm}
+\RequirePackage{tabularray}
+\RequirePackage{adjustbox}
 
-% Mirror the custom commands from formulation/main.tex so equations can be
-% pasted between the formulation and the slides without rewriting.
+% ---- the page: the HTML slide, at 0.75 bp per px -------------------
+\geometry{papersize={\tsslidew\tsunit,\tsslideh\tsunit}}
+\setbeamersize{text margin left=\tssp{slide_pad_x},
+               text margin right=\tssp{slide_pad_x}}
+\newdimen\ts@fullw
+\ts@fullw=\dimexpr\tsslidew\tsunit-\tssp{slide_pad_x}*2\relax
+
+% ---- fonts ----------------------------------------------------------
+% Sans for text, as in the HTML. Maths stays Latin Modern so that
+% \mathcal, \sum and friends keep the shapes of the formulation document.
+% professionalfonts MUST come first: beamer's default font theme would
+% otherwise re-declare the maths alphabets as sans.
+\usefonttheme{professionalfonts}
+\ifPDFTeX
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern}
+  \newcommand\ts@serif{\rmfamily}
+  \newcommand\ts@heavy{\bfseries}
+  \newcommand\ts@track{}
+  \newcommand\ts@tighten{}
+\else
+  \RequirePackage{lmodern}% maths alphabets that scale to any size
+  \RequirePackage{fontspec}
+  \IfFontExistsTF{\ts@font@sans}{%
+    \setsansfont{\ts@font@sans}[
+      BoldFont       = {* Semibold},
+      BoldItalicFont = {* Semibold Italic}]%
+    \newfontfamily\ts@heavy{\ts@font@sans}[UprightFont = {* Bold}, Ligatures = TeX]%
+  }{%
+    \PackageWarningNoLine{beamerthemethesis}{Font `\ts@font@sans' not
+      found; falling back to Latin Modern Sans}%
+    \setsansfont{Latin Modern Sans}%
+    \newcommand\ts@heavy{\bfseries}%
+  }
+  \IfFontExistsTF{\ts@font@serif}
+    {\newfontfamily\ts@serif{\ts@font@serif}[Ligatures = TeX]}
+    {\newcommand\ts@serif{\rmfamily}}
+  \IfFontExistsTF{\ts@font@mono}{\setmonofont{\ts@font@mono}}{}
+  % letter-spacing: var(--ls-wide) and var(--ls-tight)
+  \newcommand\ts@track{\addfontfeatures{LetterSpace=8}}
+  \newcommand\ts@tighten{\addfontfeatures{LetterSpace=-2}}
+\fi
+\renewcommand\familydefault{\sfdefault}
+
+\RequirePackage{amsmath, amssymb, mathtools}
+\RequirePackage{bm}
+% Without exscale the big-operator font stays at 10pt whatever the size, so
+% a display \sum at 27px would be drawn at text size.
+\RequirePackage{exscale}
+
+% Mirror the custom commands from formulation/main.tex so equations paste
+% between the formulation, tex2svg.py and the slides without rewriting.
 \providecommand{\set}[1]{\mathcal{#1}}
 \providecommand{\vect}[1]{\mathbf{#1}}
 \providecommand{\abs}[1]{\left|#1\right|}
 \providecommand{\obj}[1]{\text{(Obj.#1)}}
 \providecommand{\con}[1]{\text{(C#1)}}
 
-% ---- palette -------------------------------------------------------
+% ---- palette --------------------------------------------------------
 \usecolortheme{thesis}
+\ifx\ts@palette@choice\@empty\else\tsusepalette{\ts@palette@choice}\fi
 
-% ---- fonts ---------------------------------------------------------
-% Sans for text; math stays serif so symbols keep their conventional shapes.
-% A projected MILP set symbol in sans is unreadable.
-%
-% professionalfonts MUST come first. Beamer's default font theme re-declares
-% the math alphabets to sans, which clashes with lmodern ("Command \mathbf
-% already defined"). This tells beamer to keep its hands off math entirely --
-% which is also exactly the behaviour we want.
-\usefonttheme{professionalfonts}
-\RequirePackage[T1]{fontenc}
-\RequirePackage{lmodern}
-\renewcommand{\familydefault}{\sfdefault}
+% ---- the type scale, on LaTeX's own size commands -------------------
+% So \small is .sm, \footnotesize is .xs, \LARGE is an h2 -- ordinary
+% LaTeX lands on the token scale without anyone learning new commands.
+\def\ts@listI{\leftmargin\leftmargini \topsep\z@ \partopsep\z@
+  \parsep\z@ \itemsep\tssp{s4}}
+\renewcommand\normalsize{\tsfont{body}%
+  \abovedisplayskip\tssp{s3}\belowdisplayskip\tssp{s3}%
+  \abovedisplayshortskip\tssp{s2}\belowdisplayshortskip\tssp{s2}%
+  \let\@listi\ts@listI}
+\renewcommand\small{\tsfont{sm}\let\@listi\ts@listI}
+\renewcommand\footnotesize{\tsfont{xs}}
+\renewcommand\scriptsize{\tsfont{nav}}
+\renewcommand\large{\tsfont{sub}}
+\renewcommand\Large{\tsfont[tight]{head}}
+\renewcommand\LARGE{\tsfont[tight]{title}}
+\renewcommand\huge{\tsfont[tight]{display}}
+\normalsize
+\setbeamerfont{normal text}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\LARGE}
+\setlength\parskip{\tssp{s4}}% p { margin: 0 0 16px }
+\setlength\parindent{\z@}
 
-\setbeamerfont{title}{size=\LARGE, series=\bfseries}
-\setbeamerfont{subtitle}{size=\large, series=\mdseries}
-\setbeamerfont{author}{size=\normalsize}
-\setbeamerfont{date}{size=\small}
-\setbeamerfont{institute}{size=\small}
-\setbeamerfont{frametitle}{size=\Large, series=\bfseries}
-\setbeamerfont{framesubtitle}{size=\normalsize, series=\mdseries}
-\setbeamerfont{footline}{size=\tiny}
-\setbeamerfont{caption}{size=\scriptsize}
-\setbeamerfont{block title}{size=\normalsize, series=\bfseries}
+% ---- frames: top-aligned, no stray top skip -------------------------
+% The HTML slide is a flex column starting at the padding edge. Beamer's
+% own [t] adds .2cm on top; this [t] adds nothing, and \tsfill (filll
+% glue) beats beamer's fill, so it can centre or push things down.
+\define@key{beamerframe}{t}[true]{%
+  % beamer reads frame options outside any group, and [t] is always read
+  % first -- so this is where every frame drops the previous one's [hero]
+  \global\ts@herofalse \global\ts@coverpagefalse
+  \setbeamercolor{normal text}{fg=tsink}%
+  \beamer@frametopskip=\z@\relax
+  \beamer@framebottomskip=\z@ plus 1fill\relax
+  \beamer@frametopskipautobreak=\beamer@frametopskip\relax
+  \beamer@framebottomskipautobreak=\beamer@framebottomskip\relax}
+\beamer@centeredfalse
+% (the \kern keeps it: \endminipage \unskip's a trailing glue away)
+\newcommand\tsfill{\par\vskip\z@ plus 1filll\relax\kern\z@}
+\newif\ifts@hero
+\newif\ifts@coverpage % the title page, when \titlecover is set
 
-% ---- chrome: strip it out ------------------------------------------
+% [hero]: the title / section / closing ground. No rail; the running
+% foot turns hero-muted. Reset by [t] at the start of the next frame.
+\define@key{beamerframe}{hero}[true]{\global\ts@herotrue
+  \setbeamercolor{normal text}{fg=tsheroink}}
+
 \setbeamertemplate{navigation symbols}{}
-\setbeamertemplate{headline}{}
-\beamertemplatenavigationsymbolsempty
+% text-align: left, as in the HTML (a ragged margin also stops TeX
+% hyphenating lines it has no reason to stretch)
+\setbeamertemplate{frame begin}{\raggedright}
 
-% ---- itemize: a small accent disc, matching the HTML lane ----------
-\setbeamertemplate{itemize item}{\raisebox{0.18ex}{\scriptsize$\bullet$}}
-\setbeamertemplate{itemize subitem}{\raisebox{0.18ex}{\tiny$\circ$}}
-\setbeamertemplate{itemize subsubitem}{\raisebox{0.18ex}{\tiny$-$}}
-\setbeamertemplate{enumerate item}{\insertenumlabel.}
+% ---- colour helpers ---------------------------------------------------
+\def\ts@tone#1{\ifcsname ts@tone@#1\endcsname\csname ts@tone@#1\endcsname\else tsaccent\fi}
+\def\ts@tone@accent{tsaccent}
+\def\ts@tone@positive{tspositive}
+\def\ts@tone@caution{tscaution}
+\def\ts@tone@negative{tsnegative}
+\def\ts@soft#1{\ifcsname ts@soft@#1\endcsname\csname ts@soft@#1\endcsname\else tsaccentsoft\fi}
+\def\ts@soft@accent{tsaccentsoft}
+\def\ts@soft@positive{tspositivesoft}
+\def\ts@soft@caution{tscautionsoft}
+\def\ts@soft@negative{tsnegativesoft}
+\def\ts@ink{\ifts@hero tsheroink\else tsink\fi}
+\def\ts@muted{\ifts@hero tsheromuted\else tsinkmuted\fi}
+
+% ====================================================================
+%  The section registry. \section and \subsection write it to the .aux;
+%  the next run reads it back, so every frame knows the whole list --
+%  the same job <ol id="toc"> does in the HTML lane.
+% ====================================================================
+\def\ts@nsec{0}
+\newcommand\ts@regsec[3]{%
+  \csgdef{ts@sec@short@#1}{#2}%
+  \csgdef{ts@sec@title@#1}{#3}%
+  \ifnum#1>\ts@nsec\relax\xdef\ts@nsec{#1}\fi}
+\newcommand\ts@regsub[3]{%
+  \ifcsundef{ts@sec@subs@#1}%
+    {\csgdef{ts@sec@subs@#1}{#3}}%
+    {\csgappto{ts@sec@subs@#1}{\ \textperiodcentered\ #3}}%
+  \csxdef{ts@nsub@#1}{#2}}
+\def\ts@nsubs#1{\ifcsname ts@nsub@#1\endcsname\csname ts@nsub@#1\endcsname\else0\fi}
+
+\def\ts@nextlede{}
+\newcommand\sectionlede[1]{\gdef\ts@nextlede{#1}}
+
+\AtBeginSection[]{%
+  \immediate\write\@auxout{\string\ts@regsec{\thesection}%
+    {\detokenize\expandafter{\lastsection}}%
+    {\detokenize\expandafter{\secname}}}%
+  \let\ts@lede\ts@nextlede
+  \gdef\ts@nextlede{}%
+  \begin{frame}[hero]
+    \ts@divider
+  \end{frame}}
+\AtBeginSubsection[]{%
+  \immediate\write\@auxout{\string\ts@regsub{\thesection}{\thesubsection}%
+    {\detokenize\expandafter{\subsecname}}}}
+
+\newcount\ts@i
+\def\ts@twodigit#1{\ifnum#1<10 0\fi#1}
+
+% ====================================================================
+%  Rail: the section tabs and the breadcrumb (.rail in deck.css)
+% ====================================================================
+\def\ts@tab#1{%
+  \ifnum#1=\c@section
+    \def\ts@tc{tsaccent}\def\ts@tn{tsaccent!70!tspaper}%
+  \else\ifnum#1<\c@section
+    \def\ts@tc{tsinkfaint!50!tspaper}\def\ts@tn{tsinkfaint!35!tspaper}%
+  \else
+    \def\ts@tc{tsinkfaint!75!tspaper}\def\ts@tn{tsinkfaint!52!tspaper}%
+  \fi\fi
+  \setbox\z@\hbox{\scriptsize\bfseries\ts@track
+    \textcolor{\ts@tn}{#1}\hskip.45em
+    \textcolor{\ts@tc}{\MakeUppercase{\csuse{ts@sec@short@#1}}}}%
+  \ifnum#1=\c@section
+    % border-bottom: 2px, 3px below the line box
+    \rlap{\color{tsaccent}\vrule height -7\tsunit depth 9\tsunit width \wd\z@}%
+  \fi
+  \box\z@}
+
+\def\ts@railtabs{%
+  \ts@i=\@ne
+  \loop\ifnum\ts@i>\ts@nsec\relax\else
+    \ts@tab{\the\ts@i}%
+    \ifnum\ts@i<\ts@nsec\relax\hskip\tssp{s4}\fi
+    \advance\ts@i\@ne
+  \repeat}
+
+\def\ts@crumb{%
+  \scriptsize
+  \textcolor{tsinkmuted}{\csuse{ts@sec@title@\the\c@section}}%
+  \ifnum\c@subsection>\z@
+    \hskip.45em\textcolor{tsinkfaint}{\guilsinglright}\hskip.45em
+    \textcolor{tsink}{\bfseries\subsecname}%
+  \fi}
+
+\def\ts@rail{%
+  \begin{tikzpicture}[x=\tsunit, y=\tsunit,
+      every node/.style={inner sep=0pt, outer sep=0pt}]
+    \path[use as bounding box] (0,0) rectangle (\tsslidew,-\ts@sp@rail@h);
+    \fill[tspaper] (0,0) rectangle (\tsslidew,-\ts@sp@rail@h);
+    \fill[tsrule] (0,-\ts@sp@rail@h+\ts@sh@hairline@w) rectangle (\tsslidew,-\ts@sp@rail@h);
+    \node[anchor=base west] at (\ts@padx,-21) {\ts@railtabs};
+    \node[anchor=base west] at (\ts@padx,-43) {\ts@crumb};
+    \edef\ts@n{\ts@nsubs{\the\c@section}}%
+    \ifnum\c@subsection>\z@\ifnum\ts@n>\@ne
+      \node[anchor=base east] (cnt) at (\tsslidew-\ts@padx,-43)
+        {\scriptsize\color{tsinkmuted}\the\c@subsection\ /\ \ts@n};
+      \foreach \k in {1,...,\ts@n}{%
+        \ifnum\k=\c@subsection\def\ts@dc{tsaccent}\else\def\ts@dc{tsrule}\fi
+        \fill[fill=\ts@dc] ($(cnt.base west)+({-11-(\ts@n-\k)*11},5.2)$) circle (3);
+      }%
+    \fi\fi
+  \end{tikzpicture}}
+% plain numbers for tikz coordinates (all in px, i.e. \tsunit)
+\edef\ts@sp@rail@h{\csname ts@sp@rail_h\endcsname}
+\edef\ts@padx{\csname ts@sp@slide_pad_x\endcsname}
+\edef\ts@pady{\csname ts@sp@slide_pad_y\endcsname}
+\edef\ts@sh@hairline@w{\csname ts@sh@hairline\endcsname}
+
+\setbeamertemplate{headline}{%
+  \ifts@hero\else\ifnum\c@section>\z@\ts@rail\fi\fi}
+
+% ---- footline: running foot left, slide number right ---------------
+\def\ts@foot{\insertshortauthor}
+\newcommand\runningfoot[1]{\def\ts@foot{#1}}
+\setbeamertemplate{footline}{%
+  \ifts@hero\def\ts@fc{tsheromuted}\else\def\ts@fc{tsinkfaint}\fi
+  \begin{tikzpicture}[x=\tsunit, y=\tsunit,
+      every node/.style={inner sep=0pt, outer sep=0pt}]
+    \path[use as bounding box] (0,0) rectangle (\tsslidew,\ts@pady);
+    \node[anchor=base west] at (\ts@padx,25)
+      {\footnotesize\ts@track\color{\ts@fc}\MakeUppercase{\ts@foot}};
+    \node[anchor=base east] at (\tsslidew-\ts@padx,25)
+      {\footnotesize\color{\ts@fc}\insertframenumber};
+  \end{tikzpicture}}
+
+% ---- the frame title: an h2 with its accent rule --------------------
+\newdimen\ts@tw
+\setbeamertemplate{frametitle}{%
+  \begingroup
+    \hsize\ts@fullw \linewidth\hsize
+    \LARGE\bfseries\ts@tighten
+    % CSS sets the first baseline .16em higher than TeX does: Segoe UI's
+    % line box (1.33em) is taller than the 1.15 leading it is set at
+    \ifnum\c@section>\z@\vskip\dimexpr\tssp{s5}-.16em\relax
+    \else\vskip\dimexpr\tssp{slide_pad_y}-.16em\relax\fi
+    \leavevmode\color{tsink}%
+    \setbox\z@\hbox{\insertframetitle}%
+    \ts@tw=\wd\z@ \ifdim\ts@tw>\ts@fullw \ts@tw=\ts@fullw\fi
+    \raggedright\insertframetitle\par
+    \ifx\insertframesubtitle\@empty\else
+      {\large\mdseries\color{tsinkmuted}\insertframesubtitle\par}%
+    \fi
+    % the line box ends ~6px under the baseline; padding-bottom 12px
+    \vskip-\prevdepth\vskip18\tsunit
+    {\color{tsaccent}\hrule width\ts@tw height\tsshape{rule_accent}}%
+    % margin-bottom 24px (the body is its own box: no \parskip on top)
+    \vskip\tssp{s5}%
+  \endgroup
+  \vskip-.25em}% beamer adds .25em after this template
+
+% The height a frame body has left under its title: what `flex: 1`
+% resolves to in the HTML. Figures size themselves against it.
+\newdimen\ts@bodyh
+\newbox\ts@tbox
+\def\ts@measurebody{%
+  \setbox\ts@tbox\vbox{\ifx\insertframetitle\@empty\else
+    \usebeamertemplate***{frametitle}\vskip.25em\fi}%
+  \ts@bodyh=\dimexpr\textheight-\ht\ts@tbox-\dp\ts@tbox\relax}
+
+% ====================================================================
+%  Hero ground: gradient + the band motif (.slide--title/.slide--section)
+% ====================================================================
+\newif\ifts@motifbbox \ts@motifbboxtrue
+\newdimen\ts@mw \newdimen\ts@mh
+% called by the generated motif-*.tikz files
+\newcommand\tsmotifframe[2]{%
+  \pgfmathsetmacro\ts@mx{\ts@mw/#1}%
+  \ifdim\ts@mh>\z@\pgfmathsetmacro\ts@my{\ts@mh/#2}\else\let\ts@my\ts@mx\fi
+  \pgfmathsetmacro\ts@ms{min(\ts@mx,\ts@my)}%
+  \pgfmathsetmacro\ts@dashon{6*\ts@ms}\pgfmathsetmacro\ts@dashoff{5*\ts@ms}%
+  \tikzset{x=\ts@mx pt, y=-\ts@my pt}%
+  \ifts@motifbbox\path[use as bounding box] (0,0) rectangle (#1,#2);\fi}
+\tikzset{
+  motif band/.style={draw=tsmotif, line width=\tsshape{hairline}, line cap=round},
+  motif dome/.style={draw=tsmotif, line width=\tsshape{hairline}, line cap=round, line join=round},
+  motif slice s1 a/.style={fill=tsaccent, fill opacity=.22},
+  motif slice s1 b/.style={fill=tsaccent, fill opacity=.11},
+  motif slice s2 a/.style={fill=tsinkfaint, fill opacity=.13},
+  motif slice s2 b/.style={fill=tsinkfaint, fill opacity=.06},
+  motif slice level/.style={draw=tsaccent, line width=1.3*\ts@ms pt, draw opacity=.55},
+  motif slice edge/.style={draw=tsaccent, line width=2*\ts@ms pt, draw opacity=.9},
+  motif slice meridian/.style={draw=tsinkfaint, line width=.8*\ts@ms pt, draw opacity=.45},
+  motif slice axis/.style={draw=tsaccent, line width=2.2*\ts@ms pt,
+    dash pattern=on \ts@dashon pt off \ts@dashoff pt},
+}
+% \motif{slice}  or  \motif[<width>]{band}  -- an ornament from _assets/motifs
+\NewDocumentCommand\motif{O{\linewidth} m}{%
+  \IfFileExists{\ts@assets/motifs/motif-#2.tikz}{%
+    \begingroup\ts@mw=#1\relax\ts@mh=\z@
+    \begin{tikzpicture}[line cap=round, line join=round]
+      \input{\ts@assets/motifs/motif-#2.tikz}%
+    \end{tikzpicture}%
+    \endgroup}{\ts@missing{motif-#2.tikz}{python \_tools/make\_motif.py}}}
+
+\def\ts@heroground{%
+  \begin{tikzpicture}[x=\tsunit, y=\tsunit]
+    \path[use as bounding box] (0,0) rectangle (\tsslidew,\tsslideh);
+    % linear-gradient(135deg, hero-bg, hero-bg2)
+    \shade[top color=tsherobg, bottom color=tsherobg2, shading angle=45]
+      (0,0) rectangle (\tsslidew,\tsslideh);
+    \ifts@coverpage
+      % .cover-layer img: full bleed, object-fit: cover, opacity .6
+      \node[anchor=south west, inner sep=0, opacity=.6] at (0,0)
+        {\includegraphics[width=\paperwidth, height=\paperheight]{\ts@cover}};
+    \else
+    \IfFileExists{\ts@assets/motifs/motif-band.tikz}{%
+      % .motif--band: bottom -2px, height 210px, opacity .55 x .5
+      \begin{scope}[shift={(0,208)}, transparency group, opacity=.275]
+        \ts@mw=\paperwidth \ts@mh=210\tsunit \ts@motifbboxfalse
+        \input{\ts@assets/motifs/motif-band.tikz}%
+      \end{scope}}{}%
+    \fi
+  \end{tikzpicture}}
+
+\setbeamertemplate{background canvas}{%
+  \ifts@hero\ts@heroground\else
+    \color{tspaper}\vrule width\paperwidth height\paperheight
+  \fi}
+
+% ====================================================================
+%  Title slide: the six things, in this order. Nothing else.
+%  seal, institution, department, title, subtitle, then supervisor /
+%  presenter / date as labelled rows.
+% ====================================================================
+\def\ts@supervisor{}\newcommand\supervisor[1]{\def\ts@supervisor{#1}}
+\def\ts@department{}\newcommand\department[1]{\def\ts@department{#1}}
+\def\ts@occasion{}\newcommand\occasion[1]{\def\ts@occasion{#1}}
+\def\ts@seal{\ts@assets/logo/sharif-white.png}
+% \titlecover{figures/cover-16x9.pdf}: a full-slide drawing behind the
+% title page, in place of the band (.cover-layer in the HTML). Optional.
+\def\ts@cover{}\newcommand\titlecover[1]{\def\ts@cover{#1}}
+\newcommand\seal[1]{\def\ts@seal{#1}}
+
+\def\ts@metacell#1#2{%
+  \vtop{\hbox{\footnotesize\ts@track\color{tsheromuted}\MakeUppercase{#1}}%
+        \vskip3\tsunit
+        \hbox{\large\bfseries\color{tsheroink}#2}}}
+
+\setbeamertemplate{title page}{%
+  % the title always stands on the hero ground, [hero] or not: the page is
+  % shipped after this runs, so the background canvas sees the flag
+  \global\ts@herotrue
+  \ifx\ts@cover\@empty\else\IfFileExists{\ts@cover}{\global\ts@coverpagetrue}{}\fi
+  \nointerlineskip
+  \vbox to\textheight{%
+    \hsize\ts@fullw \parskip\z@
+    \vskip\tssp{slide_pad_y}%
+    % .org
+    \hbox{%
+      \IfFileExists{\ts@seal}%
+        {$\vcenter{\hbox{\includegraphics[width=84\tsunit,height=84\tsunit,
+                                           keepaspectratio]{\ts@seal}}}$%
+         \hskip\tssp{s5}}{}%
+      $\vcenter{\hsize.8\ts@fullw\parskip\z@
+        {\large\bfseries\tsfont[tight]{sub}\color{tsheroink}\insertinstitute\par}%
+        \ifx\ts@department\@empty\else
+          \vskip2\tsunit{\small\color{tsheromuted}\ts@department\par}\fi}$}%
+    \vskip\tssp{s6} plus 1fill
+    % .titleblock
+    \vbox{\hsize.76\ts@fullw \raggedright
+      \ifx\ts@occasion\@empty\else
+        {\footnotesize\bfseries\ts@track\color{tsmotif}\MakeUppercase{\ts@occasion}\par}%
+        \vskip\tssp{s3}\fi
+      {\huge\ts@heavy\ts@tighten\color{tsheroink}\inserttitle\par}%
+      \ifx\insertsubtitle\@empty\else
+        \vskip\tssp{s4}%
+        {\large\ts@serif\color{tsheromuted}\insertsubtitle\par}\fi}%
+    \vskip\tssp{s6} plus 1fill
+    % .meta
+    {\color{tsmotif}\hrule width\ts@fullw height\tsshape{hairline}}%
+    \vskip\tssp{s5}%
+    \hbox{%
+      \ifx\ts@supervisor\@empty\else
+        \ts@metacell{Supervisor}{\ts@supervisor}\hskip\tssp{s8}\fi
+      \ts@metacell{Presented by}{\insertauthor}\hskip\tssp{s8}%
+      \ts@metacell{Date}{\insertdate}}%
+    \vskip\tssp{slide_pad_y}\vskip\z@ plus 1fil
+  }}
+
+% ====================================================================
+%  Contents: <ol class="toc">, drawn from the registry
+% ====================================================================
+% \ts@tocitem{n}{width}{mode}   mode: paper | hero
+\def\ts@tocitem#1#2#3{%
+  \edef\ts@k{#1}%
+  \ifx\ts@k\@empty\hbox to#2{\hss}\else
+  \ifnum#3=\z@ % paper
+    \def\ts@rc{tsrule}\def\ts@nc{tsrule}\def\ts@tc{tsink}\def\ts@sc{tsinkmuted}%
+    \let\ts@showsubs\@firstofone
+  \else\ifnum\ts@k=\c@section % hero, current
+    \def\ts@rc{tsmotif}\def\ts@nc{tsheroink}\def\ts@tc{tsheroink}\def\ts@sc{tsheromuted}%
+    \let\ts@showsubs\@firstofone
+  \else\ifnum\ts@k<\c@section % hero, done: opacity .35
+    \def\ts@rc{tsheroink!6!tsherobg}\def\ts@nc{tsheroink!10!tsherobg}%
+    \def\ts@tc{tsheromuted!35!tsherobg}\let\ts@showsubs\@gobble
+  \else % hero, still to come
+    \def\ts@rc{tsheroink!18!tsherobg}\def\ts@nc{tsheroink!28!tsherobg}%
+    \def\ts@tc{tsheromuted}\let\ts@showsubs\@gobble
+  \fi\fi\fi
+  \vtop{\hsize#2\parskip\z@
+    {\color{\ts@rc}\hrule height\tsshape{hairline}}%
+    \vskip\tssp{s3}%
+    \hbox{%
+      \hbox to 48\tsunit{\Large\ts@heavy\color{\ts@nc}\ts@twodigit{\ts@k}\hss}%
+      \hskip\tssp{s3}%
+      \vtop{\hsize\dimexpr#2-48\tsunit-\tssp{s3}\relax\raggedright
+        {\large\bfseries\tsfont[tight]{sub}\leavevmode\color{\ts@tc}%
+          \csuse{ts@sec@title@\ts@k}\par}%
+        \ts@showsubs{\ifcsdef{ts@sec@subs@\ts@k}{\vskip3\tsunit
+          {\small\leavevmode\color{\ts@sc}\csuse{ts@sec@subs@\ts@k}\par}}{}}}}%
+    \vskip\tssp{s3}}%
+  \fi}
+
+% \ts@tocgrid{width}{mode}: two columns, row-major, like the CSS grid
+\def\ts@tocgrid#1#2{%
+  \begingroup
+  \dimen@=\dimexpr(#1-\tssp{s7})/2\relax
+  \ts@i=\@ne
+  \loop\ifnum\ts@i>\ts@nsec\relax\else
+    \edef\ts@a{\the\ts@i}%
+    \advance\ts@i\@ne
+    \edef\ts@b{\ifnum\ts@i>\numexpr\ts@nsec\relax\else\the\ts@i\fi}% \numexpr eats the \relax
+    \advance\ts@i\@ne
+    \hbox{\ts@tocitem{\ts@a}{\dimen@}{#2}\hskip\tssp{s7}\ts@tocitem{\ts@b}{\dimen@}{#2}}%
+    \ifnum\ts@i>\ts@nsec\relax\else\vskip\tssp{s4}\fi
+  \repeat
+  \endgroup}
+
+\newcommand\tstoc{%
+  \par
+  \ifnum\ts@nsec=\z@
+    {\small\color{tsinkfaint}The contents appear on the next run
+     (latexmk reruns by itself).\par}%
+  \else
+    \ts@tocgrid{\linewidth}{0}\par
+  \fi}
+\renewcommand\tableofcontents[1][]{\tstoc}
+
+% ---- section divider (made automatically by \section) --------------
+\def\ts@divider{%
+  \nointerlineskip
+  \vbox to\textheight{%
+    \hsize\ts@fullw \parskip\z@
+    \vskip\tssp{slide_pad_y}\vfil
+    \hbox{%
+      $\vcenter{\hsize\dimexpr(\ts@fullw-\tssp{s6})*2/5\relax \raggedright
+        % .section-no mirrors deck.css: 120px, line-height .85, opacity .55
+        {\fontsize{120\tsunit}{102\tsunit}\selectfont\ts@heavy\ts@tighten
+          \color{tsmotif!55!tsherobg}\ts@twodigit{\the\c@section}\par}%
+        \vskip\tssp{s4}%
+        \setbox\z@\hbox{\LARGE\bfseries\secname}%
+        \ts@tw=\wd\z@ \ifdim\ts@tw>\hsize\ts@tw=\hsize\fi
+        {\LARGE\bfseries\ts@tighten\color{tsheroink}\secname\par}%
+        \vskip-\prevdepth\vskip18\tsunit
+        {\color{tsmotif}\hrule width\ts@tw height\tsshape{rule_accent}}%
+        \ifx\ts@lede\@empty\else
+          \vskip\tssp{s5}{\large\color{tsheromuted}\ts@lede\par}\fi}$%
+      \hskip\tssp{s6}%
+      $\vcenter{\hsize\dimexpr(\ts@fullw-\tssp{s6})*3/5\relax
+        \ts@tocgrid{\hsize}{1}}$}%
+    \vfil}}
+
+% ---- closing slide ----------------------------------------------------
+% \begin{frame}[hero] \begin{closing}{In three sentences}{Title} ... \end{closing}
+\NewDocumentEnvironment{closing}{m m}{%
+  \nointerlineskip
+  \vbox to\textheight\bgroup
+    \hsize\ts@fullw
+    \vskip\tssp{slide_pad_y}\vfil
+    \hbox\bgroup\vbox\bgroup\hsize.78\ts@fullw \raggedright
+      \setbeamercolor{itemize/enumerate body}{fg=tsheroink}%
+      \color{tsheroink}%
+      {\footnotesize\bfseries\ts@track\color{tsmotif}\MakeUppercase{#1}\par}%
+      \vskip\tssp{s3}%
+      {\LARGE\bfseries\ts@tighten\color{tsheroink}#2\par}%
+      \vskip\tssp{s5}%
+      \large
+}{%
+    \egroup\egroup
+    \vfil\egroup}
+
+% ====================================================================
+%  Lists (ul.bullets / ol.bullets)
+% ====================================================================
+\setlength\leftmargini{\tssp{s5}}
+\setlength\leftmarginii{\tssp{s5}}
+\setlength\labelsep{\z@}
+\setbeamertemplate{itemize item}{%
+  \edef\ts@bc{\ifts@hero tsmotif\else tsaccent\fi}%
+  \makebox[\tssp{s5}][l]{\tikz[baseline=-.34em]\fill[fill=\ts@bc]
+    (3.5\tsunit,0) circle (3.5\tsunit);}}
+\setbeamertemplate{itemize subitem}{%
+  \makebox[\tssp{s5}][l]{\tikz[baseline=-.34em]\draw[tsinkmuted, line width=\tsshape{hairline}]
+    (3\tsunit,0) circle (2.5\tsunit);}}
+\setbeamertemplate{enumerate item}{%
+  \makebox[\tssp{s5}][l]{\small\bfseries\color{\ifts@hero tsmotif\else tsaccent\fi}\insertenumlabel}}
+\setbeamertemplate{enumerate subitem}{%
+  \makebox[\tssp{s5}][l]{\small\bfseries\color{tsaccent}\insertsubenumlabel}}
+\setbeamercolor{itemize item}{fg=tsaccent}
+\setbeamercolor{enumerate item}{fg=tsaccent}
+\setbeamertemplate{itemize/enumerate body begin}{\let\@listi\ts@listI}
+
+% \sub{...} -- the smaller, muted line under a bullet (.bullets .sub)
+\newcommand\sub[1]{\par\vskip\tssp{s1}{\small\color{\ts@muted}#1\par}}
+
+% ====================================================================
+%  Text roles
+% ====================================================================
+\newcommand\eyebrow[1]{{\footnotesize\bfseries\ts@track
+  \color{\ifts@hero tsmotif\else tsaccent\fi}\MakeUppercase{#1}\par}}
+\newcommand\lede[1]{{\large\color{\ts@muted}#1\par}}
+\newcommand\subhead[1]{{\large\bfseries\color{tsinkmuted}#1\par}\vskip-\parskip\vskip\tssp{s2}}
+\newcommand\aside[1]{{\small\color{tsinkmuted}#1\par}}
+\newcommand\muted[1]{\textcolor{\ts@muted}{#1}}
+\newcommand\faint[1]{\textcolor{tsinkfaint}{#1}}
+\newcommand\ts@label[2]{{\footnotesize\bfseries\ts@track\color{#1}\MakeUppercase{#2}\par}%
+  \vskip-\parskip\vskip\tssp{s2}}
+
+% ====================================================================
+%  Callout, card
+% ====================================================================
+\tcbset{
+  % before skip: the 16px .stack gap. \addvspace drops it at the top of a
+  % column, so a box that opens a column sits flush with the others.
+  ts base/.style={enhanced, boxsep=\z@, before skip=\tssp{s4}, after skip=\tssp{s4},
+    left=\tssp{s5}, right=\tssp{s5}, top=\tssp{s4}, bottom=\tssp{s4},
+    colupper=tsink, fontupper=\normalsize,
+    before upper={\raggedright\setlength\parskip{\tssp{s4}}}},
+  % .callout: soft ground, 3px rule on the left, square west corners
+  ts callout/.style={ts base, frame hidden, colback=\ts@soft{#1},
+    arc=\tsshape{radius_md}, sharp corners=west,
+    overlay={\fill[\ts@tone{#1}] (frame.south west) rectangle
+      ([xshift=\tsshape{rule_accent}]frame.north west);}},
+  % .card: hairline border, paper ground (--fill: paper-alt; --accent: accent border)
+  ts card/.style={ts base, arc=\tsshape{radius_md}, boxrule=\tsshape{hairline},
+    colframe=tsrule, colback=tspaper},
+  ts card accent/.style={ts card, colframe=tsaccent},
+  ts card fill/.style={ts card, colback=tspaperalt},
+  compact/.style={top=\tssp{s3}, bottom=\tssp{s3}, left=\tssp{s4}, right=\tssp{s4}},
+  roomy/.style={top=\tssp{s6}, bottom=\tssp{s6}, left=\tssp{s7}, right=\tssp{s7}},
+}
+% \begin{callout}[caution]{Declared assumption} ... \end{callout}
+% \begin{callout}[caution]<compact>{...}  tighter padding, for a narrow column
+% \begin{callout}<roomy>{...}             more air, for a slide's one statement
+\NewDocumentEnvironment{callout}{O{accent} D<>{} m}
+  {\tcolorbox[ts callout=#1, #2]\ifx\relax#3\relax\else\ts@label{\ts@tone{#1}}{#3}\fi}
+  {\endtcolorbox}
+% \begin{card}[accent|fill]{Label} ... \end{card}
+\NewDocumentEnvironment{card}{O{} m}
+  {\def\ts@cardstyle{ts card}\def\ts@cardlabel{tsinkmuted}%
+   \ifx\relax#1\relax\else\def\ts@cardstyle{ts card #1}\fi
+   \ifstrequal{#1}{accent}{\def\ts@cardlabel{tsaccent}}{}%
+   \expandafter\tcolorbox\expandafter[\ts@cardstyle]%
+   \ifx\relax#2\relax\else\ts@label{\ts@cardlabel}{#2}\fi}
+  {\endtcolorbox}
+
+% ====================================================================
+%  Stat tiles (.stats / .stat)
+% ====================================================================
+\newdimen\ts@statw \newcount\ts@statk
+\newif\ifts@statsvertical
+% \begin{stats}{3} \stat{216}{module types} ... \end{stats}
+% \begin{stats}[vertical]{3} for grid-auto-flow: row
+\NewDocumentEnvironment{stats}{O{} m}{%
+  \par\nointerlineskip\noindent
+  \ifx\relax#1\relax\ts@statsverticalfalse
+    \ts@statw=\dimexpr(\linewidth-\tssp{s4}*\numexpr#2-1\relax)/#2\relax
+  \else\ts@statsverticaltrue\ts@statw=\linewidth\fi
+  \global\ts@statk=\z@\ignorespaces}{\par}
+\NewDocumentCommand\stat{O{accent} m m}{%
+  \ifnum\ts@statk>\z@
+    \ifts@statsvertical\par\vskip\tssp{s4}\noindent\else\hskip\tssp{s4}\fi
+  \fi
+  \ifdim\ts@statw=\z@\ts@statw=\linewidth\fi
+  \begin{minipage}[t]{\ts@statw}\parskip\z@\raggedright
+    {\color{\ts@tone{#1}}\hrule height\tsshape{rule_accent}}%
+    \vskip\tssp{s3}%
+    {\LARGE\ts@heavy\ts@tighten
+      \ifstrequal{#1}{accent}{\color{tsink}}{\color{\ts@tone{#1}}}#2\par}%
+    \vskip\tssp{s1}%
+    {\small\color{tsinkmuted}#3\par}%
+  \end{minipage}%
+  \global\advance\ts@statk\@ne\ignorespaces}
+
+% ====================================================================
+%  Columns (.cols--2 / --3 / --3-2 / --2-3), 32px gutter
+% ====================================================================
+% (names hold digits, so every one is built with \csname)
+\def\ts@defcw#1#2{\expandafter\def\csname ts@cw@#1\endcsname{\dimexpr#2\relax}}
+\ts@defcw{2@1}{(\linewidth-\tssp{s6})/2}
+\ts@defcw{2@2}{(\linewidth-\tssp{s6})/2}
+\ts@defcw{3@1}{(\linewidth-\tssp{s6}*2)/3}
+\ts@defcw{3@2}{(\linewidth-\tssp{s6}*2)/3}
+\ts@defcw{3@3}{(\linewidth-\tssp{s6}*2)/3}
+\ts@defcw{3-2@1}{(\linewidth-\tssp{s6})*3/5}
+\ts@defcw{3-2@2}{(\linewidth-\tssp{s6})*2/5}
+\ts@defcw{2-3@1}{(\linewidth-\tssp{s6})*2/5}
+\ts@defcw{2-3@2}{(\linewidth-\tssp{s6})*3/5}
+\newcount\ts@colk
+\newif\ifts@incol
+\def\ts@colstart#1{%
+  \if f#1%
+    \begin{minipage}[t][\dimexpr\ts@bodyh-1pt\relax][t]{\dimexpr\csname ts@cw@\ts@colratio @\the\ts@colk\endcsname\relax}%
+    \vspace{\z@}%
+  \else
+    \begin{minipage}[#1]{\dimexpr\csname ts@cw@\ts@colratio @\the\ts@colk\endcsname\relax}%
+    \if t#1\vspace{\z@}\fi
+  \fi
+  \ts@incoltrue\raggedright
+  \setlength\parskip{\tssp{s4}}\ignorespaces}
+% \begin{cols}{3-2} left ... \nextcol right ... \end{cols}
+% \begin{cols}[c]{2-3} to centre the columns on each other
+% \begin{cols}[f]{2}   full-height columns: the body's whole height, so a
+%                      mathfit or \tsfill inside one can centre or push down
+\NewDocumentEnvironment{cols}{O{t} m}{%
+  \par\nointerlineskip\noindent
+  \ts@measurebody
+  \edef\ts@colratio{#2}\def\ts@colalign{#1}%
+  \global\ts@colk=\@ne
+  \ts@colstart{#1}}{\end{minipage}\par}
+\newcommand\nextcol{\end{minipage}\hfill
+  \global\advance\ts@colk\@ne
+  \expandafter\ts@colstart\expandafter{\ts@colalign}}
+
+% ====================================================================
+%  Notation list (dl.notation): symbol | meaning | unit
+% ====================================================================
+% \begin{notation}[compact]: symbol at .sm, meaning at .xs, tighter rows.
+% Below the body minimum on purpose -- only for a list that must share a
+% slide with two others inside narrow cards; say so when you use it.
+\def\ts@symsize{\normalsize}\def\ts@symgap{\tssp{s2}}\def\ts@meansize{\small}
+\NewDocumentEnvironment{notation}{O{}}
+  {\par\noindent\setlength\tabcolsep{\z@}\renewcommand\arraystretch{1}%
+   \ifstrequal{#1}{compact}{\def\ts@symsize{\small}\def\ts@symgap{\tssp{s1}}%
+     \def\ts@meansize{\footnotesize}}{}%
+   \tabularx{\linewidth}{@{}>{\ts@symsize$}l<{$}@{\hspace{\tssp{s3}}}%
+     >{\ts@meansize\raggedright\arraybackslash\leavevmode\color{tsinkmuted}}X@{\hspace{\tssp{s4}}}%
+     >{\footnotesize\ttfamily\color{tsinkfaint}}r@{}}}
+  {\endtabularx\par}
+% \sym[unit]{symbol}{meaning}   \sym*... lights the key symbol
+\NewDocumentCommand\sym{s O{} m m}{%
+  \IfBooleanT{#1}{\color{tsaccent}}#3 & #4 & #2\tabularnewline[\ts@symgap]}
+
+% ====================================================================
+%  Data table (table / th / td / tr.is-key)
+% ====================================================================
+\NewTblrEnviron{datatable}
+\SetTblrInner[datatable]{
+  rowsep=\tssp{s3}, colsep=\tssp{s3},
+  cells={font=\small, fg=tsink},
+  row{1}={font=\footnotesize\bfseries\ts@track, fg=tsinkmuted,
+          cmd=\MakeUppercase, abovesep=\tssp{s2}, belowsep=\tssp{s2}},
+  hline{2}={2\tsunit, fg=tsink},
+  hline{3-Y}={\tsshape{hairline}, fg=tsrule},
+  column{1}={leftsep=\tssp{s3}},
+}
+\NewTableCommand\keyrow{\SetRow{bg=tsaccentsoft, font=\small\bfseries}}
+
+% ====================================================================
+%  Chips (.chip--done / --wip / --blocked)
+% ====================================================================
+\NewDocumentCommand\chip{O{} m}{%
+  \begingroup
+  \def\ts@a{#1}\def\ts@done{done}\def\ts@wip{wip}\def\ts@blocked{blocked}%
+  \ifx\ts@a\ts@done \def\ts@f{tspositive}\def\ts@b{tspositivesoft}\def\ts@l{tspositiveline}%
+  \else\ifx\ts@a\ts@wip \def\ts@f{tscaution}\def\ts@b{tscautionsoft}\def\ts@l{tscautionline}%
+  \else\ifx\ts@a\ts@blocked \def\ts@f{tsnegative}\def\ts@b{tsnegativesoft}\def\ts@l{tsnegativeline}%
+  \else \def\ts@f{tsinkmuted}\def\ts@b{tspaperalt}\def\ts@l{tsrule}\fi\fi\fi
+  \tikz[baseline=(c.base)]\node[fill=\ts@b, draw=\ts@l, line width=\tsshape{hairline},
+    text=\ts@f, rounded corners=.85em, inner xsep=.7em, inner ysep=.3em,
+    font=\footnotesize\bfseries\ts@track] (c) {\MakeUppercase{#2}};%
+  \endgroup}
+
+% ====================================================================
+%  Flow (.flow / .flow-step): a chain of stages
+% ====================================================================
+\newcount\ts@flowid \newcount\ts@flowk \newdimen\ts@floww
+\tcbset{
+  ts flow/.style={enhanced, frame hidden, sharp corners, boxsep=\z@,
+    colback=tspaperalt, colupper=tsink, nobeforeafter, box align=center,
+    left=\tssp{s5}, right=\tssp{s4}, top=\tssp{s4}, bottom=\tssp{s4},
+    before upper={\raggedright\parskip\z@},
+    overlay={\fill[#1] (frame.south west) rectangle
+      ([xshift=\tsshape{rule_accent}]frame.north west);}},
+}
+% \begin{flow}{4} \flowstep{Factory}{Plate cutting}{...} \flowstep[hold]{...}{...}{...} \end{flow}
+\NewDocumentEnvironment{flow}{m}{%
+  \par\nointerlineskip\noindent\global\advance\ts@flowid\@ne
+  \ts@floww=\dimexpr(\linewidth-\tssp{s5}*\numexpr#1-1\relax)/#1\relax
+  \global\ts@flowk=\z@\ignorespaces}{\par}
+\def\ts@flowarrow{% line in the gap, arrowhead 4px short of the next step
+  \tikz[baseline=0pt, x=\tsunit, y=\tsunit]{%
+    \path[use as bounding box] (0,-5) rectangle (\csname ts@sp@s5\endcsname,5);
+    \fill[tsrule] (0,-1) rectangle (\csname ts@sp@s5\endcsname,1);
+    \fill[tsrule] (15,-5) -- (20,0) -- (15,5) -- cycle;}}
+\NewDocumentCommand\flowstep{O{} m m m}{%
+  \ifnum\ts@flowk>\z@\ts@flowarrow\fi
+  \def\ts@a{#1}\def\ts@hold{hold}\def\ts@move{move}%
+  \ifx\ts@a\ts@hold\def\ts@r{tscaution}\def\ts@kc{tscaution}%
+  \else\ifx\ts@a\ts@move\def\ts@r{tsinkfaint}\def\ts@kc{tsinkmuted}%
+  \else\def\ts@r{tsaccent}\def\ts@kc{tsaccent}\fi\fi
+  \begin{tcolorbox}[ts flow=\ts@r, width=\ts@floww,
+      equal height group=tsflow\the\ts@flowid]
+    {\footnotesize\bfseries\ts@track\color{\ts@kc}\MakeUppercase{#2}\par}%
+    \vskip3\tsunit
+    {\small\bfseries\raggedright #3\par}%
+    \vskip3\tsunit
+    {\footnotesize\color{tsinkmuted}\raggedright #4\par}%
+  \end{tcolorbox}%
+  \global\advance\ts@flowk\@ne\ignorespaces}
+
+% ====================================================================
+%  Figures and equations
+% ====================================================================
+\newbox\ts@capbox
+\newdimen\ts@figh
+\def\ts@missing#1#2{%
+  \fcolorbox{tsrule}{tspaperalt}{\begin{minipage}[c][6\baselineskip][c]{.9\linewidth}
+    \centering{\color{tscaution}\bfseries MISSING\par}
+    {\footnotesize\color{tsinkmuted}\texttt{\detokenize{#1}}\par}
+    {\footnotesize\color{tsinkfaint}#2\par}\end{minipage}}}
+% \tsfigure{path}{caption}{provenance}
+% The figure takes the height the frame has left, minus its caption --
+% `figure { flex: 1 }` with `object-fit: contain`.
+\NewDocumentCommand\tsfigure{O{} m m m}{%
+  \par
+  \ts@measurebody
+  \setbox\ts@capbox\vbox{\hsize\linewidth\parskip\z@\raggedright
+    {\footnotesize\color{tsinkmuted}#3\ifx\relax#4\relax\else\ %
+      {\ttfamily\color{tsinkfaint}#4}\fi\par}}%
+  \ts@figh=\dimexpr\ts@bodyh-\ht\ts@capbox-\dp\ts@capbox-\tssp{s3}-\tssp{s4}\relax
+  \IfFileExists{#2}%
+    {\centerline{\includegraphics[width=\linewidth,height=\ts@figh,keepaspectratio,#1]{#2}}}%
+    {\ts@missing{#2}{python \_tools/pull\_figures.py <deck> --list}}%
+  \par\vskip-\parskip\vskip\tssp{s3}%
+  \box\ts@capbox\par}
+
+% \tsstrip{path}
+% A wide, short illustration (figure.figure--strip): the full width, its
+% own height, capped at 160px -- never stretched to fill the frame.
+\NewDocumentCommand\tsstrip{m}{%
+  \par
+  \IfFileExists{#1}%
+    {\centerline{\includegraphics[width=\linewidth,height=160\tsunit,keepaspectratio]{#1}}}%
+    {\ts@missing{#1}{copy it into the deck's figures/}}%
+  \par}
+
+% \begin{mathfit}[\large] <aligned block> \end{mathfit}
+% A displayed equation group centred in the space it is given
+% (.math-fit): the \tsfill on either side does the centring.
+% Set at the h3 size by default (27px, about what the HTML's SVGs show),
+% and shrunk -- never grown -- to fit the width, like max-width: 100%.
+\NewDocumentEnvironment{mathfit}{O{\Large} +b}
+  {\tsfill\ts@math{#1}{#2}\tsfill}{}
+% the same, without the fill: an equation that sits in the flow
+\NewDocumentEnvironment{mathblock}{O{\Large} +b}
+  {\par\ts@math{#1}{#2}}{}
+\def\ts@math#1#2{%
+  \noindent\hfill
+  \adjustbox{max width=\linewidth}{\begingroup#1\color{\ts@ink}$\displaystyle#2$\endgroup}%
+  \hfill\null\par}
+
+% ====================================================================
+%  Kept from v1 so an older Beamer deck still builds
+% ====================================================================
+\newcommand{\keyclaim}[1]{\begin{callout}{}#1\end{callout}}
+\newcommand{\srcnote}[1]{{\footnotesize\color{tsinkfaint}\texttt{#1}}}
+\newcommand{\deckfigure}[2][width=\linewidth]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}%
+    {\ts@missing{#2}{python \_tools/pull\_figures.py <deck> --list}}}
+\newcommand\chipdone[1]{\chip[done]{#1}}
+\newcommand\chipwip[1]{\chip[wip]{#1}}
+\newcommand\chipblocked[1]{\chip[blocked]{#1}}
+
+\setbeamertemplate{blocks}[rounded][shadow=false]
 \setbeamertemplate{caption}[numbered]
 \setbeamertemplate{caption label separator}{\;\textemdash\;}
-
-\setlength{\parskip}{0.4em}
-\setbeamersize{text margin left=1.1cm, text margin right=1.1cm}
-
-% ---- frame title: rule underneath, mirroring .h2 in deck.css -------
-\setbeamertemplate{frametitle}{%
-  \vspace{0.55cm}%
-  \begin{beamercolorbox}[wd=\paperwidth, leftskip=1.1cm, rightskip=1.1cm]{frametitle}%
-    \usebeamerfont{frametitle}\insertframetitle%
-    \ifx\insertframesubtitle\@empty\else%
-      \\[0.15em]{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}%
-    \fi%
-    \\[0.25em]%
-    \textcolor{tsaccent}{\rule{0.10\paperwidth}{1.6pt}}%
-  \end{beamercolorbox}%
-  \vspace{0.15cm}%
-}
-
-% ---- footline: section on the left, slide number on the right ------
-\setbeamertemplate{footline}{%
-  \hbox{%
-  \begin{beamercolorbox}[wd=0.72\paperwidth, ht=2.4ex, dp=1.4ex, leftskip=1.1cm]{footline}%
-    \usebeamerfont{footline}\MakeUppercase{\insertshorttitle}%
-    \ifnum\insertsectionnumber>0\ \textperiodcentered\ \MakeUppercase{\insertsectionhead}\fi%
-  \end{beamercolorbox}%
-  \begin{beamercolorbox}[wd=0.28\paperwidth, ht=2.4ex, dp=1.4ex, rightskip=1.1cm]{footline}%
-    \hfill\usebeamerfont{footline}\insertframenumber%
-  \end{beamercolorbox}}%
-  \vskip0pt%
-}
-
-% ---- title page ----------------------------------------------------
-\setbeamertemplate{title page}{%
-  \vfill
-  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
-  \ifx\insertsubtitle\@empty\else
-    \vspace{0.35em}
-    {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
-  \fi
-  \vspace{0.5em}
-  \textcolor{tsaccent}{\rule{0.14\paperwidth}{2.2pt}}\par
-  \vspace{1.1em}
-  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
-  \ifx\insertinstitute\@empty\else
-    {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
-  \fi
-  \vspace{0.5em}
-  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
-  \vfill
-}
-
-% ---- section divider slide -----------------------------------------
-\AtBeginSection[]{%
-  \begingroup
-  \setbeamercolor{background canvas}{bg=tspaperalt}
-  \begin{frame}[plain, noframenumbering]
-    \vfill
-    {\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
-     \MakeUppercase{Section \thesection}\par}
-    \vspace{0.3em}
-    {\usebeamerfont{title}\usebeamercolor[fg]{title}\insertsectionhead\par}
-    \vspace{0.5em}
-    \textcolor{tsaccent}{\rule{0.14\paperwidth}{2.2pt}}
-    \vfill
-  \end{frame}
-  \endgroup
-}
-
-% ---- blocks: flat, no shadow ---------------------------------------
-\setbeamertemplate{blocks}[rounded][shadow=false]
-
-% ====================================================================
-%  Convenience macros -- the Beamer counterparts of the HTML components
-% ====================================================================
-
-% \keyclaim{...}  -- the one sentence the slide exists to deliver
-\newcommand{\keyclaim}[1]{%
-  \begin{beamercolorbox}[wd=\textwidth, sep=0.45em, rounded=false]{block body}%
-    \hspace{-0.45em}\textcolor{tsaccent}{\rule{2.2pt}{1.15em}}\hspace{0.45em}#1%
-  \end{beamercolorbox}%
-}
-
-% \stat{value}{label}
-\newcommand{\stat}[2]{%
-  \begin{minipage}[t]{\linewidth}
-    \textcolor{tsaccent}{\rule{\linewidth}{2.2pt}}\\[0.25em]
-    {\Large\bfseries #1}\\[0.1em]
-    {\small\color{tsinkmuted}#2}
-  \end{minipage}%
-}
-
-% \srcnote{...}  -- provenance line under a figure or table
-\newcommand{\srcnote}[1]{{\scriptsize\color{tsinkfaint}\texttt{#1}}}
-
-% \deckfigure[<graphicx opts>]{path}
-% A missing figure draws a visible placeholder instead of killing the build.
-% A template with placeholder paths must still compile, and a forgotten
-% figure must be impossible to miss on the slide rather than buried in the
-% log.
-\newcommand{\deckfigure}[2][width=\linewidth]{%
-  \IfFileExists{#2}{%
-    \includegraphics[#1]{#2}%
-  }{%
-    \fcolorbox{tsrule}{tspaperalt}{%
-      \begin{minipage}[c][0.42\paperheight][c]{0.94\linewidth}
-        \centering
-        {\color{tscaution}\bfseries MISSING FIGURE}\\[0.4em]
-        {\scriptsize\color{tsinkmuted}\texttt{\detokenize{#2}}}\\[0.8em]
-        {\scriptsize\color{tsinkfaint}python \_tools/pull\_figures.py <deck> --list}
-      \end{minipage}%
-    }%
-  }%
-}
-
-% Status chips, matching .chip--done / --wip / --blocked
-\newcommand{\chipdone}[1]{{\scriptsize\color{tspositive}\textbf{#1}}}
-\newcommand{\chipwip}[1]{{\scriptsize\color{tscaution}\textbf{#1}}}
-\newcommand{\chipblocked}[1]{{\scriptsize\color{tsnegative}\textbf{#1}}}
+\setbeamerfont{caption}{size=\footnotesize}
 
 \endinput

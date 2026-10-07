@@ -44,6 +44,10 @@ ROOT = Path(__file__).resolve().parent.parent
 # so the same equation is the same size in the HTML deck and in the .pptx.
 SVG_SCALE = 1.6
 
+# The PNG sibling's resolution. dvipng does not tag the file with it, so
+# to_pptx.py reads it from here to know how large the equation really is.
+PNG_DPI = 600
+
 # varwidth is load-bearing, not decoration. Plain `standalone` typesets its
 # body in a horizontal box, and a multi-line display environment -- align,
 # gather, cases -- cannot live in one: LaTeX fails with "Missing \endgroup
@@ -146,7 +150,7 @@ def main() -> int:
 
         if dvipng:
             r = subprocess.run(
-                [dvipng, "-D", "600", "-T", "tight", "-bg", "Transparent",
+                [dvipng, "-D", str(PNG_DPI), "-T", "tight", "-bg", "Transparent",
                  "-q", "--strict", "-o", str(png), "eq.dvi"],
                 cwd=tdp, capture_output=True, text=True,
             )

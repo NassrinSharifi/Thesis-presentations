@@ -67,15 +67,22 @@ It carries **five complete palettes** and generates four consumers:
 
 ```
 tokens.json ──> deck.css                    (HTML decks — all five themes)
-            ├─> beamercolorthemethesis.sty  (Beamer decks — default theme)
+            ├─> beamercolorthemethesis.sty  (Beamer decks — all five, picked at build)
+            ├─> thesistokens.sty            (Beamer decks — type, space, shape)
             ├─> thesis-theme.pptx           (PowerPoint decks — default theme)
             └─> thesis_slides.mplstyle      (matplotlib figures — default theme)
 ```
 
-Only the HTML lane can carry all five, because only it can switch at run
-time. The other three are single-palette by nature — a `.sty`, a `.pptx`
-theme and a `.mplstyle` each hold exactly one set of colours — and are
+The HTML lane switches among the five at run time. The Beamer lane carries
+all five too and picks one when the deck is built —
+`\usetheme[palette=blueprint]{thesis}`; the default is `default_theme`. A
+`.pptx` theme and a `.mplstyle` hold exactly one set of colours and are
 built from `default_theme`.
+
+`thesistokens.sty` gives the Beamer lane the HTML's own units: the Beamer
+page is the HTML slide at 0.75 bp per px (960 × 540 bp — also PowerPoint's
+13.33 × 7.5 in), so `\tssp{s5}` is exactly `var(--sp-s5)` and `\LARGE` is
+exactly an `h2`.
 
 | Theme | Reads as | Use it when |
 |---|---|---|
@@ -112,7 +119,10 @@ python _tools/build_tokens.py
 - If a deck needs a component the system lacks, add it to the system so the
   next deck inherits it. One-off styles in one deck are how a design system dies.
 - `beamerthemethesis.sty` is hand-written and safe to edit — it holds layout
-  and geometry, never color.
+  and geometry, never color and never a bare size. It is the Beamer twin of
+  the `academic-talk` HTML: same title slide, contents slide, rail,
+  dividers and components (`callout`, `card`, `stats`, `notation`,
+  `datatable`, `flow`, `chip`, `cols`, `mathfit`).
 - `thesis-theme.pptx` is generated too. It carries the palette into
   PowerPoint's own theme slots, so a color the user picks from the ribbon is
   a thesis color and a theme recolour stays coherent. Never hand-edit it, and
@@ -124,16 +134,21 @@ python _tools/build_tokens.py
 
 | | HTML | PowerPoint | Beamer |
 |---|---|---|---|
-| Template | `academic-talk` | *(generated from the HTML)* | `formal-beamer` |
+| Template | `academic-talk` | *(generated from the HTML)* | `academic-beamer` |
 | For | Supervisor meetings, working sessions, anything iterated fast | Any deck Nassrin wants to change without Claude, or hand to someone else | Progress reviews, committee, defense, conferences |
-| Math | Unicode inline, or pre-rendered SVG | pre-rendered PNG, written by the same command | Native LaTeX |
-| Output | Artifact URL + browser-print PDF | `deck.pptx` | `deck.pdf` |
+| Math | Unicode inline, or pre-rendered SVG | **native, editable PowerPoint equations**, built from the same LaTeX | Native LaTeX |
+| Output | Artifact URL + browser-print PDF | `deck.pptx` | `deck.pdf` (XeLaTeX) |
 | Authored in | `deck.html` | — | `deck.tex` |
 | Edited by hand in | — | **`deck.pptx`** | — |
 
 Default to HTML, and generate the PowerPoint copy alongside it. Reach for
 Beamer when the talk is math-heavy or the venue expects a PDF. All three
 lanes read the same tokens, so they look like siblings.
+
+`academic-beamer` is the LaTeX twin of `academic-talk`; `formal-beamer` is
+the older Beamer template, kept building on the same theme. A deck that is
+wanted in both HTML and Beamer (as 2026-09-11 is) keeps the same slides in
+the same order in both, so a slide number said aloud holds in either.
 
 ---
 
@@ -169,6 +184,13 @@ Three rules follow, and none of them are optional:
    added from scratch in PowerPoint. `--pull-text` says so explicitly. If that
    list is non-empty, tell the user which slides are .pptx-only rather than
    letting them discover it at the next rebuild.
+4. **Equations are native but one-way.** Every equation with a kept LaTeX
+   source (`figures/math-<name>.tex`) becomes a real PowerPoint equation via
+   `_tools/tex2omml.py` — editable in PowerPoint's equation editor, with the
+   PNG kept only as the fallback image. An equation edited in PowerPoint
+   cannot be read back into LaTeX: `--pull-text` names each one and its
+   `.tex` file. Carry that edit into the `.tex` (and `render_math.py`) by
+   hand **before** the re-export, which rebuilds equations from source.
 
 A component that only exists as a one-off `<style>` in a deck cannot cross
 into PowerPoint — the exporter reads design-system classes, and nothing else.
@@ -228,12 +250,15 @@ publishable. Publishing `deck.html` directly gives a blank white deck.
   `\abs`, `\obj`, `\con` — equations paste across unmodified.
 - Heavy math is the signal to use the Beamer lane instead.
 
-**3. PowerPoint takes PNG, never SVG.**
-`tex2svg.py` writes both `math-<name>.svg` (for the HTML) and
-`math-<name>.png` at 600 dpi (for the .pptx) in one run — so use it even for
-an equation you only expect to need in the HTML lane. If the PNG is missing,
-`to_pptx.py` warns and the equation is absent from the .pptx. `dvipng` ships
-with MiKTeX and is what makes the PNG.
+**3. Every equation goes through `tex2svg.py`, even an HTML-only one.**
+It writes three files: `math-<name>.svg` (the HTML), `math-<name>.tex` (the
+source) and `math-<name>.png` at 600 dpi. `to_pptx.py` turns the `.tex`
+into a native PowerPoint equation and uses the PNG only as its fallback and
+to size it. No `.tex` → the equation goes in as a picture; no PNG either →
+it is missing from the .pptx and the export warns. `dvipng` ships with
+MiKTeX and is what makes the PNG. `tex2omml.py` covers the LaTeX a
+formulation slide uses and **fails loudly** on anything else — the export
+then falls back to the picture and says so; never ship that silently.
 
 **4. Figures are copied, never linked.**
 `pull_figures.py` copies from `results/` and writes `figures/SOURCES.md` with
@@ -283,7 +308,7 @@ python _tools/pull_figures.py 2026-09-11_lab-seminar --pick pareto,gantt
 
 # 4. build
 #    HTML   : edit deck.html
-#    Beamer : edit deck.tex && latexmk -pdf deck.tex
+#    Beamer : edit deck.tex && latexmk deck.tex   (its latexmkrc picks XeLaTeX)
 
 # 5. publish the HTML
 python _tools/bundle.py 2026-09-11_lab-seminar

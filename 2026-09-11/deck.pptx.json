@@ -1,9 +1,9 @@
 {
  "generator": "to_pptx.py",
- "built": "2026-09-11T13:26:35",
+ "built": "2026-09-25T11:22:09",
  "source": "deck.html",
- "source_sha256": "f457fb27b4b135135728316ee9f0ccda9fc0e2b97f3d9419f23ae16c0400cc1c",
- "pptx_sha256": "f52a2788d24f491ac4d7be22edd633e5d7a795cfe0b1b972a7e85eb7614cd921",
+ "source_sha256": "7b88c6a3398611adc8426fc065ed493766e570d964e3a13b757f445d02a64e0c",
+ "pptx_sha256": "0d3945b62fa8f276aed8f5eba5f52beffeacdfdacf62f64c66b4de7cdff8a2aa",
  "slides": [
   "/html/body/div[1]/section[1]",
   "/html/body/div[1]/section[2]",
@@ -363,143 +363,86 @@
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[1]/span[1]",
      "field": "text",
-     "text": "Factory"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[1]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "FACTORY"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[1]/span[2]",
      "field": "text",
      "text": "Plate cutting"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[1]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[1]/span[3]",
      "field": "text",
      "text": "Parallel lines, capacity per line-day, a setup each time a plate group restarts"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[1]/span[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[1]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s05.b017": [
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]/span[1]",
      "field": "text",
-     "text": "Inventory 1"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "INVENTORY 1"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]/span[2]",
      "field": "text",
      "text": "Plate store"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]/span[3]",
      "field": "text",
      "text": "Volume-capped, priced per m³ per day"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]/span[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[2]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s05.b018": [
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]/span[1]",
      "field": "text",
-     "text": "Factory"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "FACTORY"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]/span[2]",
      "field": "text",
      "text": "Module welding"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]/span[3]",
      "field": "text",
      "text": "Four plates per module; welder-days drawn from a shared pool"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]/span[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[4]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s05.b019": [
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[4]/span[1]",
      "field": "text",
-     "text": "Buffer"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[4]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "BUFFER"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[4]/span[2]",
      "field": "text",
      "text": "Finished modules"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[1]/div[4]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[1]/div[4]/span[3]",
      "field": "text",
@@ -507,188 +450,114 @@
     }
    ]
   ],
-  "s05.b017": [
+  "s05.b020": [
    [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[1]/span[1]",
      "field": "text",
-     "text": "Leg A"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[1]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "LEG A"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[1]/span[2]",
      "field": "text",
      "text": "Truck to warehouse"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[1]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[1]/span[3]",
      "field": "text",
      "text": "Own fleet; minimum load enforced"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[1]/span[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[1]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s05.b021": [
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]/span[1]",
      "field": "text",
-     "text": "Inventory 2"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "INVENTORY 2"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]/span[2]",
      "field": "text",
      "text": "Warehouse"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]/span[3]",
      "field": "text",
      "text": "Volume-capped, priced"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]/span[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[2]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s05.b022": [
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]/span[1]",
      "field": "text",
-     "text": "Leg B"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "LEG B"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]/span[2]",
      "field": "text",
      "text": "Truck to site"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]/span[3]",
      "field": "text",
      "text": "Separate fleet; no direct factory→site route"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]/span[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s05.b023": [
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]/span[1]",
      "field": "text",
-     "text": "Inventory 3"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "INVENTORY 3"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]/span[2]",
      "field": "text",
      "text": "Site store"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]/span[3]",
      "field": "text",
      "text": "Volume-capped, priced"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]/span[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[4]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[5]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s05.b024": [
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[5]/span[1]",
      "field": "text",
-     "text": "Site"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[5]/span[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "SITE"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[5]/span[2]",
      "field": "text",
      "text": "Crane assembly"
-    },
-    {
-     "path": "/html/body/div[1]/section[5]/div/div[2]/div[5]/span[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[5]/div/div[2]/div[5]/span[3]",
      "field": "text",
@@ -696,7 +565,7 @@
     }
    ]
   ],
-  "s05.b018": [
+  "s05.b025": [
    [
     {
      "path": "/html/body/div[1]/section[5]/div/div[3]/span",
@@ -712,7 +581,7 @@
     }
    ]
   ],
-  "s06.b019": [
+  "s06.b026": [
    [
     {
      "path": "/html/body/div[1]/section[6]/h2",
@@ -721,7 +590,7 @@
     }
    ]
   ],
-  "s06.b020": [
+  "s06.b027": [
    [
     {
      "path": "/html/body/div[1]/section[6]/div/div[1]/ul/li[1]/strong",
@@ -793,18 +662,17 @@
     }
    ]
   ],
-  "s06.b021": [
+  "s06.b028": [
    [
     {
      "path": "/html/body/div[1]/section[6]/div/div[2]/div[1]/span",
      "field": "text",
-     "text": "The decision that dominates"
-    },
-    {
-     "path": "/html/body/div[1]/section[6]/div/div[2]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE DECISION THAT DOMINATES"
+    }
+   ]
+  ],
+  "s06.b029": [
+   [
     {
      "path": "/html/body/div[1]/section[6]/div/div[2]/div[1]/p",
      "field": "text",
@@ -812,18 +680,17 @@
     }
    ]
   ],
-  "s06.b022": [
+  "s06.b030": [
    [
     {
      "path": "/html/body/div[1]/section[6]/div/div[2]/div[2]/span",
      "field": "text",
-     "text": "Resolution"
-    },
-    {
-     "path": "/html/body/div[1]/section[6]/div/div[2]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "RESOLUTION"
+    }
+   ]
+  ],
+  "s06.b031": [
+   [
     {
      "path": "/html/body/div[1]/section[6]/div/div[2]/div[2]/p",
      "field": "text",
@@ -831,7 +698,7 @@
     }
    ]
   ],
-  "s07.b023": [
+  "s07.b032": [
    [
     {
      "path": "/html/body/div[1]/section[7]/h2",
@@ -840,68 +707,47 @@
     }
    ]
   ],
-  "s07.b024": [
+  "s07.b033": [
    [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[1]/span",
      "field": "text",
-     "text": "Objective 1 — total cost"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul",
-     "field": "text",
-     "text": " "
-    },
+     "text": "OBJECTIVE 1 — TOTAL COST"
+    }
+   ]
+  ],
+  "s07.b034": [
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[1]",
      "field": "text",
      "text": "Production lines, welders, trucks on both legs, assembly crew"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[2]",
      "field": "text",
      "text": "Crane, charged per active assembly day"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[3]",
      "field": "text",
      "text": "Cutting setups"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[4]",
      "field": "text",
      "text": "Holding, at all three inventories, per m³ per day"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul/li[4]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[1]/ul",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s07.b035": [
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[1]/p",
      "field": "text",
@@ -909,58 +755,40 @@
     }
    ]
   ],
-  "s07.b025": [
+  "s07.b036": [
    [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[2]/span",
      "field": "text",
-     "text": "Objective 2 — weighted duration"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul",
-     "field": "text",
-     "text": " "
-    },
+     "text": "OBJECTIVE 2 — WEIGHTED DURATION"
+    }
+   ]
+  ],
+  "s07.b037": [
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul/li[1]",
      "field": "text",
      "text": "Factory span, warehouse span, on-site span"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul/li[2]",
      "field": "text",
      "text": "Weighted, with the largest weight on site"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul/li[3]",
      "field": "text",
      "text": "Weights are parameters the decision-maker sets, not constants baked into the model"
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul/li[3]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[7]/div[1]/div[2]/ul",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s07.b038": [
+   [
     {
      "path": "/html/body/div[1]/section[7]/div[1]/div[2]/p",
      "field": "text",
@@ -968,7 +796,7 @@
     }
    ]
   ],
-  "s08.b026": [
+  "s08.b039": [
    [
     {
      "path": "/html/body/div[1]/section[8]/h2",
@@ -977,18 +805,17 @@
     }
    ]
   ],
-  "s08.b027": [
+  "s08.b040": [
    [
     {
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[1]/span",
      "field": "text",
-     "text": "Closest problem"
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[1]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "CLOSEST PROBLEM"
+    }
+   ]
+  ],
+  "s08.b041": [
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[1]/p[1]/strong",
      "field": "text",
@@ -1008,12 +835,11 @@
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[1]/p[1]/em",
      "field": "tail",
      "text": " — prefabricated construction, coordinated production and transport, multi-objective, with on-site lifting."
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[1]/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s08.b042": [
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[1]/p[2]",
      "field": "text",
@@ -1021,18 +847,17 @@
     }
    ]
   ],
-  "s08.b028": [
+  "s08.b043": [
    [
     {
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[2]/span",
      "field": "text",
-     "text": "Closest method transition"
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[1]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "CLOSEST METHOD TRANSITION"
+    }
+   ]
+  ],
+  "s08.b044": [
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[2]/p[1]/strong",
      "field": "text",
@@ -1052,12 +877,11 @@
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[2]/p[1]/em",
      "field": "tail",
      "text": " — bi-objective integrated production and distribution; exact method first, metaheuristic once it stops scaling."
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[1]/div[2]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s08.b045": [
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[1]/div[2]/p[2]",
      "field": "text",
@@ -1065,23 +889,17 @@
     }
    ]
   ],
-  "s08.b029": [
+  "s08.b046": [
    [
     {
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/span",
      "field": "text",
-     "text": "What this model adds"
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul",
-     "field": "text",
-     "text": " "
-    },
+     "text": "WHAT THIS MODEL ADDS"
+    }
+   ]
+  ],
+  "s08.b047": [
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[1]",
      "field": "text",
@@ -1096,22 +914,16 @@
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[1]/strong",
      "field": "tail",
      "text": " transport leg"
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[2]",
      "field": "text",
      "text": "Three priced inventories, not one"
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[3]/strong",
      "field": "text",
@@ -1121,12 +933,9 @@
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[3]/strong",
      "field": "tail",
      "text": " production upstream of module assembly, with a closed cutting–assembly balance"
-    },
-    {
-     "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[1]/ul/li[4]",
      "field": "text",
@@ -1144,7 +953,7 @@
     }
    ]
   ],
-  "s08.b030": [
+  "s08.b048": [
    [
     {
      "path": "/html/body/div[1]/section[8]/div/div[2]/div[2]/span",
@@ -1160,7 +969,7 @@
     }
    ]
   ],
-  "s09.b031": [
+  "s09.b049": [
    [
     {
      "path": "/html/body/div[1]/section[9]/h2",
@@ -1169,7 +978,7 @@
     }
    ]
   ],
-  "s09.b032": [
+  "s09.b050": [
    [
     {
      "path": "/html/body/div[1]/section[9]/div/div[1]/span",
@@ -1190,7 +999,7 @@
     }
    ]
   ],
-  "s09.b033": [
+  "s09.b051": [
    [
     {
      "path": "/html/body/div[1]/section[9]/div/div[2]/div[1]/span[1]",
@@ -1206,7 +1015,7 @@
     }
    ]
   ],
-  "s09.b034": [
+  "s09.b052": [
    [
     {
      "path": "/html/body/div[1]/section[9]/div/div[2]/div[2]/span[1]",
@@ -1222,7 +1031,7 @@
     }
    ]
   ],
-  "s09.b035": [
+  "s09.b053": [
    [
     {
      "path": "/html/body/div[1]/section[9]/div/div[2]/div[3]/span[1]",
@@ -1238,7 +1047,7 @@
     }
    ]
   ],
-  "s10.b036": [
+  "s10.b054": [
    [
     {
      "path": "/html/body/div[1]/section[10]/div[2]/div/h2",
@@ -1247,7 +1056,7 @@
     }
    ]
   ],
-  "s11.b037": [
+  "s11.b055": [
    [
     {
      "path": "/html/body/div[1]/section[11]/h2",
@@ -1256,18 +1065,15 @@
     }
    ]
   ],
-  "s11.b038": [
+  "s11.b056": [
    [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[1]",
      "field": "text",
-     "text": "t ∈ 𝓕"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dt[1]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "t ∈ 𝒯"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[1]",
      "field": "text",
@@ -1276,7 +1082,7 @@
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[1]/span",
      "field": "text",
-     "text": "𝓕 = {1, …, T"
+     "text": "𝒯 = {1, …, T"
     },
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[1]/span/sub",
@@ -1287,62 +1093,44 @@
      "path": "/html/body/div[1]/section[11]/div/dl/dd[1]/span/sub",
      "field": "tail",
      "text": "}"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[2]",
      "field": "text",
      "text": "day"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[2]",
      "field": "text",
-     "text": "m ∈ 𝓎"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dt[2]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "m ∈ ℳ"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[3]",
      "field": "text",
      "text": "Module type — a distinct geometry produced by the factory"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[4]",
      "field": "text",
-     "text": "|𝓎| = 216"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "|ℳ| = 216"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[3]",
      "field": "text",
-     "text": "k ∈ 𝓌"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dt[3]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "k ∈ 𝒦"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[5]",
      "field": "text",
@@ -1382,97 +1170,70 @@
      "path": "/html/body/div[1]/section[11]/div/dl/dd[5]/span[3]",
      "field": "text",
      "text": "k"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[6]",
      "field": "text",
-     "text": "|𝓌| = 2"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[6]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "|𝒦| = 2"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[4]",
      "field": "text",
-     "text": "p ∈ 𝓑"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dt[4]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "p ∈ 𝒫"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[7]",
      "field": "text",
      "text": "Plate group type — plates identical by area, and therefore interchangeable on the cutting floor"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[7]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[8]",
      "field": "text",
-     "text": "|𝓑| = 237"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[8]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "|𝒫| = 237"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[5]",
      "field": "text",
-     "text": "&ell; ∈ 𝓍"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dt[5]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "ℓ ∈ ℒ"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[9]",
      "field": "text",
      "text": "Installation level; defines on-site precedence within a slice"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[9]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[10]",
      "field": "text",
-     "text": "|𝓍| = 12"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[10]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "|ℒ| = 12"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[6]",
      "field": "text",
-     "text": "𝓎"
+     "text": "ℳ"
     },
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[6]/sub",
      "field": "text",
-     "text": "&ell;"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dt[6]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "ℓ"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[11]",
      "field": "text",
@@ -1481,56 +1242,44 @@
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[11]/span",
      "field": "text",
-     "text": "&ell;"
+     "text": "ℓ"
     },
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[11]/span",
      "field": "tail",
-     "text": ". The levels partition 𝓎"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[11]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": ". The levels partition ℳ"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[12]",
      "field": "text",
      "text": "18 each"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[12]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dt[7]",
      "field": "text",
-     "text": "𝓉 = 𝓎 × 𝓌"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dt[7]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "𝒜 = ℳ × 𝒦"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[13]",
      "field": "text",
      "text": "Every physical module instance in the structure"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/dl/dd[13]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/dl/dd[14]",
      "field": "text",
-     "text": "|𝓉| = 432"
+     "text": "|𝒜| = 432"
     }
    ]
   ],
-  "s11.b039": [
+  "s11.b057": [
    [
     {
      "path": "/html/body/div[1]/section[11]/div/div/div[1]/span",
@@ -1581,18 +1330,17 @@
     }
    ]
   ],
-  "s11.b040": [
+  "s11.b058": [
    [
     {
      "path": "/html/body/div[1]/section[11]/div/div/div[2]/span",
      "field": "text",
-     "text": "Nothing is hardcoded"
-    },
-    {
-     "path": "/html/body/div[1]/section[11]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "NOTHING IS HARDCODED"
+    }
+   ]
+  ],
+  "s11.b059": [
+   [
     {
      "path": "/html/body/div[1]/section[11]/div/div/div[2]/p",
      "field": "text",
@@ -1600,7 +1348,7 @@
     }
    ]
   ],
-  "s12.b041": [
+  "s12.b060": [
    [
     {
      "path": "/html/body/div[1]/section[12]/h2",
@@ -1609,7 +1357,7 @@
     }
    ]
   ],
-  "s12.b042": [
+  "s12.b061": [
    [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dt[1]",
@@ -1625,12 +1373,9 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dt[1]/sub",
      "field": "tail",
      "text": " ∈ {0,1}"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dt[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[1]",
      "field": "text",
@@ -1680,32 +1425,23 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dd[1]/span[3]/sub[2]",
      "field": "tail",
      "text": " = 4"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[2]",
      "field": "text",
      "text": "binary"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dt[2]",
      "field": "text",
-     "text": "&ell;(m)"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dt[2]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "ℓ(m)"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[3]",
      "field": "text",
@@ -1720,22 +1456,16 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dd[3]/span",
      "field": "tail",
      "text": ", stored as a general predecessor relation so strict level ordering can be relaxed later without restructuring"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[4]",
      "field": "text",
      "text": "—"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dt[3]",
      "field": "text",
@@ -1745,12 +1475,9 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dt[3]/sub",
      "field": "text",
      "text": "m"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dt[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[5]",
      "field": "text",
@@ -1765,22 +1492,16 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dd[5]/span",
      "field": "tail",
      "text": " in the whole structure — one per half-slice"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[6]",
      "field": "text",
      "text": "= 2"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dt[4]",
      "field": "text",
@@ -1795,12 +1516,9 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dt[4]/sub",
      "field": "text",
      "text": "m"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dt[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[7]",
      "field": "text",
@@ -1810,22 +1528,16 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dd[7]/span",
      "field": "text",
      "text": "m"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[7]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[8]",
      "field": "text",
      "text": "m³"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[8]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dt[5]",
      "field": "text",
@@ -1840,12 +1552,9 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dt[5]/sub",
      "field": "text",
      "text": "p"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dt[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[9]",
      "field": "text",
@@ -1860,52 +1569,37 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dd[9]/span",
      "field": "tail",
      "text": ", derived as area × thickness"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[9]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[10]",
      "field": "text",
      "text": "m³"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[10]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dt[6]",
      "field": "text",
      "text": "θ"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dt[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[11]",
      "field": "text",
      "text": "Plate thickness, fixed for every plate"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[11]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[12]",
      "field": "text",
      "text": "7.5 mm"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[12]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dt[7]",
      "field": "text",
@@ -1915,12 +1609,9 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dt[7]/sub",
      "field": "text",
      "text": "p"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dt[7]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[13]",
      "field": "text",
@@ -1975,12 +1666,9 @@
      "path": "/html/body/div[1]/section[12]/div/dl/dd[13]/span[2]/sub[4]",
      "field": "text",
      "text": "m"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/dl/dd[13]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/dl/dd[14]",
      "field": "text",
@@ -1988,7 +1676,7 @@
     }
    ]
   ],
-  "s12.b043": [
+  "s12.b062": [
    [
     {
      "path": "/html/body/div[1]/section[12]/div/div/div[1]/span",
@@ -2014,18 +1702,17 @@
     }
    ]
   ],
-  "s12.b044": [
+  "s12.b063": [
    [
     {
      "path": "/html/body/div[1]/section[12]/div/div/div[2]/span",
      "field": "text",
-     "text": "Why this is the useful part"
-    },
-    {
-     "path": "/html/body/div[1]/section[12]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHY THIS IS THE USEFUL PART"
+    }
+   ]
+  ],
+  "s12.b064": [
+   [
     {
      "path": "/html/body/div[1]/section[12]/div/div/div[2]/p",
      "field": "text",
@@ -2058,7 +1745,7 @@
     }
    ]
   ],
-  "s13.b045": [
+  "s13.b065": [
    [
     {
      "path": "/html/body/div[1]/section[13]/h2",
@@ -2067,83 +1754,73 @@
     }
    ]
   ],
-  "s13.b046": [
+  "s13.b066": [
    [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/span",
      "field": "text",
-     "text": "Capacity"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl",
-     "field": "text",
-     "text": " "
-    },
+     "text": "CAPACITY"
+    }
+   ]
+  ],
+  "s13.b067": [
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[1]",
      "field": "text",
      "text": "κ"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[1]",
      "field": "text",
      "text": "Cutting capacity per line-day"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[2]",
      "field": "text",
      "text": "L̄"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[2]",
      "field": "text",
      "text": "Max simultaneous cutting lines"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[3]",
      "field": "text",
      "text": "W̄"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[3]",
      "field": "text",
      "text": "Max welders per day"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[4]",
      "field": "text",
      "text": "C̄"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[4]",
      "field": "text",
      "text": "Max assembly crew per day"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[5]",
      "field": "text",
@@ -2163,17 +1840,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[5]/sup[2]",
      "field": "text",
      "text": "B"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[5]",
      "field": "text",
      "text": "Truck volume capacity, each leg"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[6]",
      "field": "text",
@@ -2193,17 +1869,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[6]/sup[2]",
      "field": "text",
      "text": "B"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[6]",
      "field": "text",
      "text": "Minimum load per dispatched truck"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[7]",
      "field": "text",
@@ -2223,17 +1898,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[7]/sup[2]",
      "field": "text",
      "text": "B"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[7]",
      "field": "text",
      "text": "Trucks per day, separate fleets"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[7]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[8]",
      "field": "text",
@@ -2263,7 +1937,9 @@
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dt[8]/sup[3]",
      "field": "text",
      "text": "st"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[1]/dl/dd[8]",
      "field": "text",
@@ -2271,23 +1947,17 @@
     }
    ]
   ],
-  "s13.b047": [
+  "s13.b068": [
    [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/span",
      "field": "text",
-     "text": "Effort and time"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[2]/dl",
-     "field": "text",
-     "text": " "
-    },
+     "text": "EFFORT AND TIME"
+    }
+   ]
+  ],
+  "s13.b069": [
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[1]",
      "field": "text",
@@ -2297,17 +1967,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[1]/sup",
      "field": "text",
      "text": "fac"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[1]",
      "field": "text",
      "text": "Welder effort per module"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[2]",
      "field": "text",
@@ -2317,32 +1986,30 @@
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[2]/sup",
      "field": "text",
      "text": "site"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[2]",
      "field": "text",
      "text": "Crew effort per module on site"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[3]",
      "field": "text",
      "text": "H"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[3]",
      "field": "text",
      "text": "Working-day length, converting hours to person-days"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[4]",
      "field": "text",
@@ -2362,17 +2029,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[4]/sub[2]",
      "field": "text",
      "text": "B"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[4]",
      "field": "text",
      "text": "Transport lead times, both currently zero"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[5]",
      "field": "text",
@@ -2382,7 +2048,9 @@
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dt[5]/sub",
      "field": "text",
      "text": "max"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[2]/dl/dd[5]",
      "field": "text",
@@ -2390,23 +2058,17 @@
     }
    ]
   ],
-  "s13.b048": [
+  "s13.b070": [
    [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/span",
      "field": "text",
-     "text": "Price"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[3]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[3]/dl",
-     "field": "text",
-     "text": " "
-    },
+     "text": "PRICE"
+    }
+   ]
+  ],
+  "s13.b071": [
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[1]",
      "field": "text",
@@ -2436,17 +2098,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[1]/sup[3]",
      "field": "text",
      "text": "C"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[1]",
      "field": "text",
      "text": "Line-day, welder-day, crew-day"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[2]",
      "field": "text",
@@ -2466,17 +2127,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[2]/sup[2]",
      "field": "text",
      "text": "B"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[2]",
      "field": "text",
      "text": "Per truck trip, each leg"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[3]",
      "field": "text",
@@ -2486,17 +2146,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[3]/sup",
      "field": "text",
      "text": "cr"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[3]",
      "field": "text",
      "text": "Crane, per active assembly day"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[4]",
      "field": "text",
@@ -2506,17 +2165,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[4]/sup",
      "field": "text",
      "text": "su"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[4]",
      "field": "text",
      "text": "Setup, per plate-group activation"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[5]",
      "field": "text",
@@ -2546,17 +2204,16 @@
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[5]/sup[3]",
      "field": "text",
      "text": "st"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[5]",
      "field": "text",
      "text": "Holding, per m³ per day"
-    },
-    {
-     "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[6]",
      "field": "text",
@@ -2586,7 +2243,9 @@
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dt[6]/sup[3]",
      "field": "text",
      "text": "site"
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[13]/div/div[3]/dl/dd[6]",
      "field": "text",
@@ -2594,7 +2253,7 @@
     }
    ]
   ],
-  "s14.b049": [
+  "s14.b072": [
    [
     {
      "path": "/html/body/div[1]/section[14]/h2",
@@ -2603,7 +2262,7 @@
     }
    ]
   ],
-  "s14.b050": [
+  "s14.b073": [
    [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[1]",
@@ -2619,12 +2278,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[1]/sub",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[1]",
      "field": "text",
@@ -2634,22 +2290,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[1]/span",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[2]",
      "field": "text",
      "text": "integer"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[2]",
      "field": "text",
@@ -2659,12 +2309,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[2]/sub",
      "field": "text",
      "text": "pt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[3]",
      "field": "text",
@@ -2684,22 +2331,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[3]/span[2]",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[4]",
      "field": "text",
      "text": "integer"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[3]",
      "field": "text",
@@ -2714,12 +2355,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[3]/sub",
      "field": "text",
      "text": "pt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[5]",
      "field": "text",
@@ -2734,22 +2372,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[5]/span",
      "field": "tail",
      "text": ", end of day"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[6]",
      "field": "text",
      "text": "continuous"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[4]",
      "field": "text",
@@ -2764,12 +2396,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[4]/sub",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[7]",
      "field": "text",
@@ -2779,22 +2408,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[7]/span",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[7]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[8]",
      "field": "text",
      "text": "integer"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[8]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[5]",
      "field": "text",
@@ -2804,12 +2427,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[5]/sub",
      "field": "text",
      "text": "mt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[9]",
      "field": "text",
@@ -2829,22 +2449,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[9]/span[2]",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[9]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[10]",
      "field": "text",
      "text": "integer"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[10]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[6]",
      "field": "text",
@@ -2859,22 +2473,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[6]/sub",
      "field": "text",
      "text": "mt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dt[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[11]",
      "field": "text",
      "text": "Finished-module buffer at the factory"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[11]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[1]/dd[12]",
      "field": "text",
@@ -2882,7 +2490,7 @@
     }
    ]
   ],
-  "s14.b051": [
+  "s14.b074": [
    [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[1]",
@@ -2913,12 +2521,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[1]/sub[2]",
      "field": "text",
      "text": "mt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[1]",
      "field": "text",
@@ -2928,22 +2533,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[1]/span",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[2]",
      "field": "text",
      "text": "integer"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[2]",
      "field": "text",
@@ -2973,32 +2572,23 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[2]/sub[2]",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[3]",
      "field": "text",
      "text": "Trucks dispatched on each leg"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[4]",
      "field": "text",
      "text": "integer"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[3]",
      "field": "text",
@@ -3028,12 +2618,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[3]/sub[2]",
      "field": "text",
      "text": "mt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[5]",
      "field": "text",
@@ -3043,22 +2630,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[5]/span",
      "field": "text",
      "text": "m"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[6]",
      "field": "text",
      "text": "continuous"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[4]",
      "field": "text",
@@ -3068,12 +2649,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[4]/sub",
      "field": "text",
      "text": "mkt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[7]/strong",
      "field": "text",
@@ -3083,22 +2661,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[7]/strong",
      "field": "tail",
      "text": " This is the decision the whole model exists to make"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[7]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[8]",
      "field": "text",
      "text": "binary"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[8]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[5]",
      "field": "text",
@@ -3113,12 +2685,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[5]/sub",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[9]",
      "field": "text",
@@ -3128,22 +2697,16 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[9]/span",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[9]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[10]",
      "field": "text",
      "text": "integer"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[10]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[6]",
      "field": "text",
@@ -3163,12 +2726,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[6]/sub[2]",
      "field": "text",
      "text": "pt"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dt[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[11]",
      "field": "text",
@@ -3183,12 +2743,9 @@
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[11]/span",
      "field": "tail",
      "text": " is being cut today / was restarted today"
-    },
-    {
-     "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[11]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[14]/div[1]/dl[2]/dd[12]",
      "field": "text",
@@ -3196,7 +2753,7 @@
     }
    ]
   ],
-  "s15.b052": [
+  "s15.b075": [
    [
     {
      "path": "/html/body/div[1]/section[15]/h2",
@@ -3205,7 +2762,7 @@
     }
    ]
   ],
-  "s15.b053": [
+  "s15.b076": [
    [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dt[1]",
@@ -3216,12 +2773,9 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dt[1]/sub",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dt[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[1]",
      "field": "text",
@@ -3236,22 +2790,16 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dd[1]/span",
      "field": "tail",
      "text": ". Exactly equivalent to “assembly happens today”"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[2]",
      "field": "text",
      "text": "binary"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dt[2]",
      "field": "text",
@@ -3296,12 +2844,9 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dt[2]/sub[3]",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dt[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[3]",
      "field": "text",
@@ -3311,22 +2856,16 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dd[3]/span",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[4]",
      "field": "text",
      "text": "binary"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dt[3]",
      "field": "text",
@@ -3371,12 +2910,9 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dt[3]/sub[3]",
      "field": "text",
      "text": "t"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dt[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[5]/strong",
      "field": "text",
@@ -3406,22 +2942,16 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dd[5]/span",
      "field": "tail",
      "text": "? Non-decreasing by construction"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[6]",
      "field": "text",
      "text": "binary"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dt[4]",
      "field": "text",
@@ -3431,12 +2961,9 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dt[4]/sub",
      "field": "text",
      "text": "mk"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dt[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[7]",
      "field": "text",
@@ -3451,22 +2978,16 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dd[7]/span",
      "field": "tail",
      "text": " is assembled"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[7]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[8]",
      "field": "text",
      "text": "day"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[8]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dt[5]",
      "field": "text",
@@ -3475,13 +2996,10 @@
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dt[5]/sub",
      "field": "text",
-     "text": "k&ell;"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dt[5]",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "kℓ"
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[9]",
      "field": "text",
@@ -3490,7 +3008,7 @@
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[9]/span[1]",
      "field": "text",
-     "text": "&ell;"
+     "text": "ℓ"
     },
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[9]/span[1]",
@@ -3501,22 +3019,16 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dd[9]/span[2]",
      "field": "text",
      "text": "k"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[9]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[10]",
      "field": "text",
      "text": "day"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[10]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dt[6]",
      "field": "text",
@@ -3546,12 +3058,9 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dt[6]/sub[3]",
      "field": "text",
      "text": "s"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dt[6]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[11]",
      "field": "text",
@@ -3566,12 +3075,9 @@
      "path": "/html/body/div[1]/section[15]/div/dl/dd[11]/span",
      "field": "tail",
      "text": " ∈ {factory, warehouse, site}"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/dl/dd[11]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/dl/dd[12]",
      "field": "text",
@@ -3579,28 +3085,26 @@
     }
    ]
   ],
-  "s15.b054": [
+  "s15.b077": [
    [
     {
      "path": "/html/body/div[1]/section[15]/div/div/div[1]/span",
      "field": "text",
-     "text": "The cumulative indicator is the device"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE CUMULATIVE INDICATOR IS THE DEVICE"
+    }
+   ]
+  ],
+  "s15.b078": [
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/div/div[1]/p[1]",
      "field": "text",
      "text": "“When did this stage start?” is not a linear question — it is a minimum over the days on which something happened. Counting the cumulative indicator turns it into a sum, which is linear, and exact."
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/div/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s15.b079": [
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/div/div[1]/p[2]",
      "field": "text",
@@ -3608,23 +3112,17 @@
     }
    ]
   ],
-  "s15.b055": [
+  "s15.b080": [
    [
     {
      "path": "/html/body/div[1]/section[15]/div/div/div[2]/span",
      "field": "text",
-     "text": "Site mobilisation is endogenous"
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[15]/div/div/div[2]/p",
-     "field": "text",
-     "text": " "
-    },
+     "text": "SITE MOBILISATION IS ENDOGENOUS"
+    }
+   ]
+  ],
+  "s15.b081": [
+   [
     {
      "path": "/html/body/div[1]/section[15]/div/div/div[2]/p/span",
      "field": "text",
@@ -3642,7 +3140,7 @@
     }
    ]
   ],
-  "s16.b056": [
+  "s16.b082": [
    [
     {
      "path": "/html/body/div[1]/section[16]/h2",
@@ -3651,18 +3149,17 @@
     }
    ]
   ],
-  "s16.b057": [
+  "s16.b084": [
    [
     {
      "path": "/html/body/div[1]/section[16]/div/div/div[1]/span",
      "field": "text",
-     "text": "Four rate terms"
-    },
-    {
-     "path": "/html/body/div[1]/section[16]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "FOUR RATE TERMS"
+    }
+   ]
+  ],
+  "s16.b085": [
+   [
     {
      "path": "/html/body/div[1]/section[16]/div/div/div[1]/p",
      "field": "text",
@@ -3670,18 +3167,17 @@
     }
    ]
   ],
-  "s16.b058": [
+  "s16.b086": [
    [
     {
      "path": "/html/body/div[1]/section[16]/div/div/div[2]/span",
      "field": "text",
-     "text": "Five structural terms"
-    },
-    {
-     "path": "/html/body/div[1]/section[16]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "FIVE STRUCTURAL TERMS"
+    }
+   ]
+  ],
+  "s16.b087": [
+   [
     {
      "path": "/html/body/div[1]/section[16]/div/div/div[2]/p",
      "field": "text",
@@ -3689,7 +3185,7 @@
     }
    ]
   ],
-  "s17.b059": [
+  "s17.b088": [
    [
     {
      "path": "/html/body/div[1]/section[17]/h2",
@@ -3698,18 +3194,17 @@
     }
    ]
   ],
-  "s17.b060": [
+  "s17.b090": [
    [
     {
      "path": "/html/body/div[1]/section[17]/div/div/div[1]/span",
      "field": "text",
-     "text": "Why not one makespan"
-    },
-    {
-     "path": "/html/body/div[1]/section[17]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHY NOT ONE MAKESPAN"
+    }
+   ]
+  ],
+  "s17.b091": [
+   [
     {
      "path": "/html/body/div[1]/section[17]/div/div/div[1]/p",
      "field": "text",
@@ -3717,18 +3212,17 @@
     }
    ]
   ],
-  "s17.b061": [
+  "s17.b092": [
    [
     {
      "path": "/html/body/div[1]/section[17]/div/div/div[2]/span",
      "field": "text",
-     "text": "Inclusive day counting"
-    },
-    {
-     "path": "/html/body/div[1]/section[17]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "INCLUSIVE DAY COUNTING"
+    }
+   ]
+  ],
+  "s17.b093": [
+   [
     {
      "path": "/html/body/div[1]/section[17]/div/div/div[2]/p",
      "field": "text",
@@ -3736,18 +3230,17 @@
     }
    ]
   ],
-  "s17.b062": [
+  "s17.b094": [
    [
     {
      "path": "/html/body/div[1]/section[17]/div/div/div[3]/span",
      "field": "text",
-     "text": "Both objectives stay separate"
-    },
-    {
-     "path": "/html/body/div[1]/section[17]/div/div/div[3]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "BOTH OBJECTIVES STAY SEPARATE"
+    }
+   ]
+  ],
+  "s17.b095": [
+   [
     {
      "path": "/html/body/div[1]/section[17]/div/div/div[3]/p",
      "field": "text",
@@ -3755,7 +3248,7 @@
     }
    ]
   ],
-  "s18.b063": [
+  "s18.b096": [
    [
     {
      "path": "/html/body/div[1]/section[18]/h2",
@@ -3764,18 +3257,17 @@
     }
    ]
   ],
-  "s18.b064": [
+  "s18.b098": [
    [
     {
      "path": "/html/body/div[1]/section[18]/div/div/div[1]/span",
      "field": "text",
-     "text": "C2 is an equality"
-    },
-    {
-     "path": "/html/body/div[1]/section[18]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "C2 IS AN EQUALITY"
+    }
+   ]
+  ],
+  "s18.b099": [
+   [
     {
      "path": "/html/body/div[1]/section[18]/div/div/div[1]/p",
      "field": "text",
@@ -3783,18 +3275,17 @@
     }
    ]
   ],
-  "s18.b065": [
+  "s18.b100": [
    [
     {
      "path": "/html/body/div[1]/section[18]/div/div/div[2]/span",
      "field": "text",
-     "text": "C3 couples two stages"
-    },
-    {
-     "path": "/html/body/div[1]/section[18]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "C3 COUPLES TWO STAGES"
+    }
+   ]
+  ],
+  "s18.b101": [
+   [
     {
      "path": "/html/body/div[1]/section[18]/div/div/div[2]/p",
      "field": "text",
@@ -3812,18 +3303,17 @@
     }
    ]
   ],
-  "s18.b066": [
+  "s18.b102": [
    [
     {
      "path": "/html/body/div[1]/section[18]/div/div/div[3]/span",
      "field": "text",
-     "text": "C4 is measured end of day"
-    },
-    {
-     "path": "/html/body/div[1]/section[18]/div/div/div[3]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "C4 IS MEASURED END OF DAY"
+    }
+   ]
+  ],
+  "s18.b103": [
+   [
     {
      "path": "/html/body/div[1]/section[18]/div/div/div[3]/p",
      "field": "text",
@@ -3831,7 +3321,7 @@
     }
    ]
   ],
-  "s19.b067": [
+  "s19.b104": [
    [
     {
      "path": "/html/body/div[1]/section[19]/h2",
@@ -3840,18 +3330,17 @@
     }
    ]
   ],
-  "s19.b068": [
+  "s19.b106": [
    [
     {
      "path": "/html/body/div[1]/section[19]/div/div/div[1]/span",
      "field": "text",
-     "text": "How a restart is detected linearly"
-    },
-    {
-     "path": "/html/body/div[1]/section[19]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "HOW A RESTART IS DETECTED LINEARLY"
+    }
+   ]
+  ],
+  "s19.b107": [
+   [
     {
      "path": "/html/body/div[1]/section[19]/div/div/div[1]/p[1]",
      "field": "text",
@@ -3886,12 +3375,11 @@
      "path": "/html/body/div[1]/section[19]/div/div/div[1]/p[1]/span[2]",
      "field": "tail",
      "text": " is cut that day. CS2 then says: on today, off yesterday ⇒ a setup happened."
-    },
-    {
-     "path": "/html/body/div[1]/section[19]/div/div/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s19.b108": [
+   [
     {
      "path": "/html/body/div[1]/section[19]/div/div/div[1]/p[2]",
      "field": "text",
@@ -3909,18 +3397,17 @@
     }
    ]
   ],
-  "s19.b069": [
+  "s19.b109": [
    [
     {
      "path": "/html/body/div[1]/section[19]/div/div/div[2]/span",
      "field": "text",
-     "text": "The bound is tight, not arbitrary"
-    },
-    {
-     "path": "/html/body/div[1]/section[19]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE BOUND IS TIGHT, NOT ARBITRARY"
+    }
+   ]
+  ],
+  "s19.b110": [
+   [
     {
      "path": "/html/body/div[1]/section[19]/div/div/div[2]/p",
      "field": "text",
@@ -3943,7 +3430,7 @@
     }
    ]
   ],
-  "s20.b070": [
+  "s20.b111": [
    [
     {
      "path": "/html/body/div[1]/section[20]/h2",
@@ -3952,7 +3439,7 @@
     }
    ]
   ],
-  "s20.b071": [
+  "s20.b113": [
    [
     {
      "path": "/html/body/div[1]/section[20]/div/div/div[1]/span",
@@ -3978,18 +3465,17 @@
     }
    ]
   ],
-  "s20.b072": [
+  "s20.b114": [
    [
     {
      "path": "/html/body/div[1]/section[20]/div/div/div[2]/span",
      "field": "text",
-     "text": "Cumulative, not per day"
-    },
-    {
-     "path": "/html/body/div[1]/section[20]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "CUMULATIVE, NOT PER DAY"
+    }
+   ]
+  ],
+  "s20.b115": [
+   [
     {
      "path": "/html/body/div[1]/section[20]/div/div/div[2]/p",
      "field": "text",
@@ -3997,7 +3483,7 @@
     }
    ]
   ],
-  "s21.b073": [
+  "s21.b116": [
    [
     {
      "path": "/html/body/div[1]/section[21]/h2",
@@ -4006,18 +3492,17 @@
     }
    ]
   ],
-  "s21.b074": [
+  "s21.b118": [
    [
     {
      "path": "/html/body/div[1]/section[21]/div/div/div[1]/span",
      "field": "text",
-     "text": "Upper and lower together"
-    },
-    {
-     "path": "/html/body/div[1]/section[21]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "UPPER AND LOWER TOGETHER"
+    }
+   ]
+  ],
+  "s21.b119": [
+   [
     {
      "path": "/html/body/div[1]/section[21]/div/div/div[1]/p",
      "field": "text",
@@ -4025,7 +3510,7 @@
     }
    ]
   ],
-  "s21.b075": [
+  "s21.b120": [
    [
     {
      "path": "/html/body/div[1]/section[21]/div/div/div[2]/span",
@@ -4051,18 +3536,17 @@
     }
    ]
   ],
-  "s21.b076": [
+  "s21.b121": [
    [
     {
      "path": "/html/body/div[1]/section[21]/div/div/div[3]/span",
      "field": "text",
-     "text": "Lead times are parameters"
-    },
-    {
-     "path": "/html/body/div[1]/section[21]/div/div/div[3]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "LEAD TIMES ARE PARAMETERS"
+    }
+   ]
+  ],
+  "s21.b122": [
+   [
     {
      "path": "/html/body/div[1]/section[21]/div/div/div[3]/p",
      "field": "text",
@@ -4070,7 +3554,7 @@
     }
    ]
   ],
-  "s22.b077": [
+  "s22.b123": [
    [
     {
      "path": "/html/body/div[1]/section[22]/h2",
@@ -4079,18 +3563,17 @@
     }
    ]
   ],
-  "s22.b078": [
+  "s22.b125": [
    [
     {
      "path": "/html/body/div[1]/section[22]/div/div/div[1]/span",
      "field": "text",
-     "text": "C21 turns a schedule into a number"
-    },
-    {
-     "path": "/html/body/div[1]/section[22]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "C21 TURNS A SCHEDULE INTO A NUMBER"
+    }
+   ]
+  ],
+  "s22.b126": [
+   [
     {
      "path": "/html/body/div[1]/section[22]/div/div/div[1]/p",
      "field": "text",
@@ -4148,18 +3631,17 @@
     }
    ]
   ],
-  "s22.b079": [
+  "s22.b127": [
    [
     {
      "path": "/html/body/div[1]/section[22]/div/div/div[2]/span",
      "field": "text",
-     "text": "The crane gates the crew"
-    },
-    {
-     "path": "/html/body/div[1]/section[22]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE CRANE GATES THE CREW"
+    }
+   ]
+  ],
+  "s22.b128": [
+   [
     {
      "path": "/html/body/div[1]/section[22]/div/div/div[2]/p",
      "field": "text",
@@ -4167,7 +3649,7 @@
     }
    ]
   ],
-  "s23.b080": [
+  "s23.b129": [
    [
     {
      "path": "/html/body/div[1]/section[23]/h2",
@@ -4176,18 +3658,17 @@
     }
    ]
   ],
-  "s23.b081": [
+  "s23.b131": [
    [
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[1]/span",
      "field": "text",
-     "text": "C23 — within a slice"
-    },
-    {
-     "path": "/html/body/div[1]/section[23]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "C23 — WITHIN A SLICE"
+    }
+   ]
+  ],
+  "s23.b132": [
+   [
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[1]/p",
      "field": "text",
@@ -4196,7 +3677,7 @@
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[1]/p/span[1]",
      "field": "text",
-     "text": "&ell;"
+     "text": "ℓ"
     },
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[1]/p/span[1]",
@@ -4216,7 +3697,7 @@
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[1]/p/span[2]",
      "field": "text",
-     "text": "&ell;−1"
+     "text": "ℓ−1"
     },
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[1]/p/span[2]",
@@ -4235,18 +3716,17 @@
     }
    ]
   ],
-  "s23.b082": [
+  "s23.b133": [
    [
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[2]/span",
      "field": "text",
-     "text": "C24 — between slices"
-    },
-    {
-     "path": "/html/body/div[1]/section[23]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "C24 — BETWEEN SLICES"
+    }
+   ]
+  ],
+  "s23.b134": [
+   [
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[2]/p",
      "field": "text",
@@ -4254,7 +3734,7 @@
     }
    ]
   ],
-  "s23.b083": [
+  "s23.b135": [
    [
     {
      "path": "/html/body/div[1]/section[23]/div/div/div[3]/span",
@@ -4270,7 +3750,7 @@
     }
    ]
   ],
-  "s24.b084": [
+  "s24.b136": [
    [
     {
      "path": "/html/body/div[1]/section[24]/h2",
@@ -4279,18 +3759,17 @@
     }
    ]
   ],
-  "s24.b085": [
+  "s24.b138": [
    [
     {
      "path": "/html/body/div[1]/section[24]/div/div/div[1]/span",
      "field": "text",
-     "text": "Both directions are needed"
-    },
-    {
-     "path": "/html/body/div[1]/section[24]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "BOTH DIRECTIONS ARE NEEDED"
+    }
+   ]
+  ],
+  "s24.b139": [
+   [
     {
      "path": "/html/body/div[1]/section[24]/div/div/div[1]/p",
      "field": "text",
@@ -4313,18 +3792,17 @@
     }
    ]
   ],
-  "s24.b086": [
+  "s24.b140": [
    [
     {
      "path": "/html/body/div[1]/section[24]/div/div/div[2]/span",
      "field": "text",
-     "text": "C26 is written per instance, deliberately"
-    },
-    {
-     "path": "/html/body/div[1]/section[24]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "C26 IS WRITTEN PER INSTANCE, DELIBERATELY"
+    }
+   ]
+  ],
+  "s24.b141": [
+   [
     {
      "path": "/html/body/div[1]/section[24]/div/div/div[2]/p",
      "field": "text",
@@ -4342,7 +3820,7 @@
     }
    ]
   ],
-  "s25.b087": [
+  "s25.b142": [
    [
     {
      "path": "/html/body/div[1]/section[25]/h2",
@@ -4351,7 +3829,7 @@
     }
    ]
   ],
-  "s25.b088": [
+  "s25.b144": [
    [
     {
      "path": "/html/body/div[1]/section[25]/div/div/span[1]",
@@ -4437,7 +3915,7 @@
     }
    ]
   ],
-  "s26.b089": [
+  "s26.b145": [
    [
     {
      "path": "/html/body/div[1]/section[26]/h2",
@@ -4446,18 +3924,17 @@
     }
    ]
   ],
-  "s26.b090": [
+  "s26.b147": [
    [
     {
      "path": "/html/body/div[1]/section[26]/div/div/div[1]/span",
      "field": "text",
-     "text": "Why the first was discarded"
-    },
-    {
-     "path": "/html/body/div[1]/section[26]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHY THE FIRST WAS DISCARDED"
+    }
+   ]
+  ],
+  "s26.b148": [
+   [
     {
      "path": "/html/body/div[1]/section[26]/div/div/div[1]/p",
      "field": "text",
@@ -4485,18 +3962,17 @@
     }
    ]
   ],
-  "s26.b091": [
+  "s26.b149": [
    [
     {
      "path": "/html/body/div[1]/section[26]/div/div/div[2]/span",
      "field": "text",
-     "text": "Why the second works"
-    },
-    {
-     "path": "/html/body/div[1]/section[26]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHY THE SECOND WORKS"
+    }
+   ]
+  ],
+  "s26.b150": [
+   [
     {
      "path": "/html/body/div[1]/section[26]/div/div/div[2]/p",
      "field": "text",
@@ -4514,7 +3990,7 @@
     }
    ]
   ],
-  "s27.b092": [
+  "s27.b151": [
    [
     {
      "path": "/html/body/div[1]/section[27]/h2",
@@ -4523,18 +3999,17 @@
     }
    ]
   ],
-  "s27.b093": [
+  "s27.b153": [
    [
     {
      "path": "/html/body/div[1]/section[27]/div/div/div[1]/span",
      "field": "text",
-     "text": "What the aggregated form leaks"
-    },
-    {
-     "path": "/html/body/div[1]/section[27]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHAT THE AGGREGATED FORM LEAKS"
+    }
+   ]
+  ],
+  "s27.b154": [
+   [
     {
      "path": "/html/body/div[1]/section[27]/div/div/div[1]/p",
      "field": "text",
@@ -4552,18 +4027,17 @@
     }
    ]
   ],
-  "s27.b094": [
+  "s27.b155": [
    [
     {
      "path": "/html/body/div[1]/section[27]/div/div/div[2]/span",
      "field": "text",
-     "text": "The cost of the fix"
-    },
-    {
-     "path": "/html/body/div[1]/section[27]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE COST OF THE FIX"
+    }
+   ]
+  ],
+  "s27.b156": [
+   [
     {
      "path": "/html/body/div[1]/section[27]/div/div/div[2]/p",
      "field": "text",
@@ -4571,7 +4045,7 @@
     }
    ]
   ],
-  "s28.b095": [
+  "s28.b157": [
    [
     {
      "path": "/html/body/div[1]/section[28]/h2",
@@ -4580,7 +4054,7 @@
     }
    ]
   ],
-  "s28.b096": [
+  "s28.b158": [
    [
     {
      "path": "/html/body/div[1]/section[28]/div/div[1]/h4",
@@ -4589,7 +4063,7 @@
     }
    ]
   ],
-  "s28.b097": [
+  "s28.b160": [
    [
     {
      "path": "/html/body/div[1]/section[28]/div/div[1]/p",
@@ -4598,7 +4072,7 @@
     }
    ]
   ],
-  "s28.b098": [
+  "s28.b161": [
    [
     {
      "path": "/html/body/div[1]/section[28]/div/div[2]/h4",
@@ -4607,7 +4081,7 @@
     }
    ]
   ],
-  "s28.b099": [
+  "s28.b163": [
    [
     {
      "path": "/html/body/div[1]/section[28]/div/div[2]/p",
@@ -4616,7 +4090,7 @@
     }
    ]
   ],
-  "s29.b100": [
+  "s29.b164": [
    [
     {
      "path": "/html/body/div[1]/section[29]/h2",
@@ -4625,7 +4099,7 @@
     }
    ]
   ],
-  "s29.b101": [
+  "s29.b165": [
    [
     {
      "path": "/html/body/div[1]/section[29]/div/table/thead/tr/th[1]",
@@ -4837,7 +4311,7 @@
     }
    ]
   ],
-  "s30.b102": [
+  "s30.b166": [
    [
     {
      "path": "/html/body/div[1]/section[30]/h2",
@@ -4846,28 +4320,26 @@
     }
    ]
   ],
-  "s30.b103": [
+  "s30.b167": [
    [
     {
      "path": "/html/body/div[1]/section[30]/div/div[1]/span",
      "field": "text",
-     "text": "01 — Site start as a decision"
-    },
-    {
-     "path": "/html/body/div[1]/section[30]/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "01 — SITE START AS A DECISION"
+    }
+   ]
+  ],
+  "s30.b168": [
+   [
     {
      "path": "/html/body/div[1]/section[30]/div/div[1]/p[1]",
      "field": "text",
      "text": "The mobilisation date is chosen by the model, trading warehouse pre-positioning cost against on-site duration. Standard construction scheduling takes it as an input."
-    },
-    {
-     "path": "/html/body/div[1]/section[30]/div/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s30.b169": [
+   [
     {
      "path": "/html/body/div[1]/section[30]/div/div[1]/p[2]",
      "field": "text",
@@ -4875,28 +4347,26 @@
     }
    ]
   ],
-  "s30.b104": [
+  "s30.b170": [
    [
     {
      "path": "/html/body/div[1]/section[30]/div/div[2]/span",
      "field": "text",
-     "text": "02 — Stage-weighted duration"
-    },
-    {
-     "path": "/html/body/div[1]/section[30]/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "02 — STAGE-WEIGHTED DURATION"
+    }
+   ]
+  ],
+  "s30.b171": [
+   [
     {
      "path": "/html/body/div[1]/section[30]/div/div[2]/p[1]",
      "field": "text",
      "text": "Factory, warehouse and site spans aggregated into one objective with tunable weights, instead of the single makespan standard in project scheduling."
-    },
-    {
-     "path": "/html/body/div[1]/section[30]/div/div[2]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s30.b172": [
+   [
     {
      "path": "/html/body/div[1]/section[30]/div/div[2]/p[2]",
      "field": "text",
@@ -4904,28 +4374,26 @@
     }
    ]
   ],
-  "s30.b105": [
+  "s30.b173": [
    [
     {
      "path": "/html/body/div[1]/section[30]/div/div[3]/span",
      "field": "text",
-     "text": "03 — Closed cutting–assembly balance"
-    },
-    {
-     "path": "/html/body/div[1]/section[30]/div/div[3]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "03 — CLOSED CUTTING–ASSEMBLY BALANCE"
+    }
+   ]
+  ],
+  "s30.b174": [
+   [
     {
      "path": "/html/body/div[1]/section[30]/div/div[3]/p[1]",
      "field": "text",
      "text": "Plate-group equivalence plus a bijective plate-to-edge map gives exact backward demand propagation from site assembly down to the cutting floor."
-    },
-    {
-     "path": "/html/body/div[1]/section[30]/div/div[3]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s30.b175": [
+   [
     {
      "path": "/html/body/div[1]/section[30]/div/div[3]/p[2]",
      "field": "text",
@@ -4933,7 +4401,7 @@
     }
    ]
   ],
-  "s31.b106": [
+  "s31.b176": [
    [
     {
      "path": "/html/body/div[1]/section[31]/div[2]/div/h2",
@@ -4942,7 +4410,7 @@
     }
    ]
   ],
-  "s32.b107": [
+  "s32.b177": [
    [
     {
      "path": "/html/body/div[1]/section[32]/h2",
@@ -4951,33 +4419,24 @@
     }
    ]
   ],
-  "s32.b108": [
+  "s32.b178": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/span",
      "field": "text",
-     "text": "Modules — one row per type"
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul",
-     "field": "text",
-     "text": " "
-    },
+     "text": "MODULES — ONE ROW PER TYPE"
+    }
+   ]
+  ],
+  "s32.b179": [
+   [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[1]",
      "field": "text",
      "text": "Type label and how many exist in the structure"
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[2]/strong",
      "field": "text",
@@ -4987,32 +4446,23 @@
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[2]/strong",
      "field": "tail",
      "text": " — the level, and therefore the precedence"
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[3]",
      "field": "text",
      "text": "The four edges, each naming a specific plate"
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[4]",
      "field": "text",
      "text": "Module volume, which drives holding cost and truck loading"
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[1]/ul/li[5]",
      "field": "text",
@@ -5030,33 +4480,24 @@
     }
    ]
   ],
-  "s32.b109": [
+  "s32.b180": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[2]/span",
      "field": "text",
-     "text": "Plates — one row per physical plate"
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[2]/ul",
-     "field": "text",
-     "text": " "
-    },
+     "text": "PLATES — ONE ROW PER PHYSICAL PLATE"
+    }
+   ]
+  ],
+  "s32.b181": [
+   [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[2]/ul/li[1]",
      "field": "text",
      "text": "Plate label, total area, and the group of plates identical to it by area"
-    },
-    {
-     "path": "/html/body/div[1]/section[32]/div/div[1]/div[2]/ul/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[32]/div/div[1]/div[2]/ul/li[2]",
      "field": "text",
@@ -5064,7 +4505,7 @@
     }
    ]
   ],
-  "s32.b110": [
+  "s32.b182": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[2]/div[1]/div[1]/span[1]",
@@ -5080,7 +4521,7 @@
     }
    ]
   ],
-  "s32.b111": [
+  "s32.b183": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[2]/div[1]/div[2]/span[1]",
@@ -5096,7 +4537,7 @@
     }
    ]
   ],
-  "s32.b112": [
+  "s32.b184": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[2]/div[1]/div[3]/span[1]",
@@ -5112,7 +4553,7 @@
     }
    ]
   ],
-  "s32.b113": [
+  "s32.b185": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[2]/div[2]/div[1]/span[1]",
@@ -5128,7 +4569,7 @@
     }
    ]
   ],
-  "s32.b114": [
+  "s32.b186": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[2]/div[2]/div[2]/span[1]",
@@ -5144,7 +4585,7 @@
     }
    ]
   ],
-  "s32.b115": [
+  "s32.b187": [
    [
     {
      "path": "/html/body/div[1]/section[32]/div/div[2]/div[3]/span",
@@ -5180,7 +4621,7 @@
     }
    ]
   ],
-  "s33.b116": [
+  "s33.b188": [
    [
     {
      "path": "/html/body/div[1]/section[33]/h2",
@@ -5189,7 +4630,7 @@
     }
    ]
   ],
-  "s33.b117": [
+  "s33.b189": [
    [
     {
      "path": "/html/body/div[1]/section[33]/div/div[1]/div/table/thead/tr/th[1]",
@@ -5359,7 +4800,7 @@
     }
    ]
   ],
-  "s33.b118": [
+  "s33.b190": [
    [
     {
      "path": "/html/body/div[1]/section[33]/div/div[1]/p",
@@ -5368,7 +4809,7 @@
     }
    ]
   ],
-  "s33.b119": [
+  "s33.b191": [
    [
     {
      "path": "/html/body/div[1]/section[33]/div/div[2]/div[1]/span",
@@ -5384,7 +4825,7 @@
     }
    ]
   ],
-  "s33.b120": [
+  "s33.b192": [
    [
     {
      "path": "/html/body/div[1]/section[33]/div/div[2]/div[2]/span",
@@ -5400,7 +4841,7 @@
     }
    ]
   ],
-  "s34.b121": [
+  "s34.b193": [
    [
     {
      "path": "/html/body/div[1]/section[34]/h2",
@@ -5409,7 +4850,7 @@
     }
    ]
   ],
-  "s34.b122": [
+  "s34.b194": [
    [
     {
      "path": "/html/body/div[1]/section[34]/div/div[1]/table/thead/tr/th[1]",
@@ -5547,18 +4988,17 @@
     }
    ]
   ],
-  "s34.b123": [
+  "s34.b195": [
    [
     {
      "path": "/html/body/div[1]/section[34]/div/div[2]/div[1]/span",
      "field": "text",
-     "text": "Why the bijection matters so much"
-    },
-    {
-     "path": "/html/body/div[1]/section[34]/div/div[2]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHY THE BIJECTION MATTERS SO MUCH"
+    }
+   ]
+  ],
+  "s34.b196": [
+   [
     {
      "path": "/html/body/div[1]/section[34]/div/div[2]/div[1]/p",
      "field": "text",
@@ -5566,18 +5006,17 @@
     }
    ]
   ],
-  "s34.b124": [
+  "s34.b197": [
    [
     {
      "path": "/html/body/div[1]/section[34]/div/div[2]/div[2]/span",
      "field": "text",
-     "text": "One gap, stated"
-    },
-    {
-     "path": "/html/body/div[1]/section[34]/div/div[2]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "ONE GAP, STATED"
+    }
+   ]
+  ],
+  "s34.b198": [
+   [
     {
      "path": "/html/body/div[1]/section[34]/div/div[2]/div[2]/p",
      "field": "text",
@@ -5585,7 +5024,7 @@
     }
    ]
   ],
-  "s35.b125": [
+  "s35.b199": [
    [
     {
      "path": "/html/body/div[1]/section[35]/h2",
@@ -5594,18 +5033,17 @@
     }
    ]
   ],
-  "s35.b126": [
+  "s35.b201": [
    [
     {
      "path": "/html/body/div[1]/section[35]/div/div/div[1]/span",
      "field": "text",
-     "text": "The horizon has a floor"
-    },
-    {
-     "path": "/html/body/div[1]/section[35]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE HORIZON HAS A FLOOR"
+    }
+   ]
+  ],
+  "s35.b202": [
+   [
     {
      "path": "/html/body/div[1]/section[35]/div/div/div[1]/p",
      "field": "text",
@@ -5613,18 +5051,17 @@
     }
    ]
   ],
-  "s35.b127": [
+  "s35.b203": [
    [
     {
      "path": "/html/body/div[1]/section[35]/div/div/div[2]/span",
      "field": "text",
-     "text": "And roughly 2,700 variables per day in total"
-    },
-    {
-     "path": "/html/body/div[1]/section[35]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "AND ROUGHLY 2,700 VARIABLES PER DAY IN TOTAL"
+    }
+   ]
+  ],
+  "s35.b204": [
+   [
     {
      "path": "/html/body/div[1]/section[35]/div/div/div[2]/p",
      "field": "text",
@@ -5632,7 +5069,7 @@
     }
    ]
   ],
-  "s35.b128": [
+  "s35.b205": [
    [
     {
      "path": "/html/body/div[1]/section[35]/div/div/div[3]/span",
@@ -5668,7 +5105,7 @@
     }
    ]
   ],
-  "s35.b129": [
+  "s35.b206": [
    [
     {
      "path": "/html/body/div[1]/section[35]/div/p",
@@ -5687,7 +5124,7 @@
     }
    ]
   ],
-  "s36.b130": [
+  "s36.b207": [
    [
     {
      "path": "/html/body/div[1]/section[36]/div[2]/div/h2",
@@ -5696,7 +5133,7 @@
     }
    ]
   ],
-  "s37.b131": [
+  "s37.b208": [
    [
     {
      "path": "/html/body/div[1]/section[37]/h2",
@@ -5705,7 +5142,7 @@
     }
    ]
   ],
-  "s37.b132": [
+  "s37.b209": [
    [
     {
      "path": "/html/body/div[1]/section[37]/div/div[1]/h4",
@@ -5714,7 +5151,7 @@
     }
    ]
   ],
-  "s37.b133": [
+  "s37.b210": [
    [
     {
      "path": "/html/body/div[1]/section[37]/div/div[1]/ul/li[1]/strong",
@@ -5744,7 +5181,7 @@
     }
    ]
   ],
-  "s37.b134": [
+  "s37.b211": [
    [
     {
      "path": "/html/body/div[1]/section[37]/div/div[1]/div/span",
@@ -5760,53 +5197,38 @@
     }
    ]
   ],
-  "s37.b135": [
+  "s37.b212": [
    [
     {
      "path": "/html/body/div[1]/section[37]/div/div[2]/div/span",
      "field": "text",
-     "text": "The approach"
-    },
-    {
-     "path": "/html/body/div[1]/section[37]/div/div[2]/div/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol",
-     "field": "text",
-     "text": " "
-    },
+     "text": "THE APPROACH"
+    }
+   ]
+  ],
+  "s37.b213": [
+   [
     {
      "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol/li[1]",
      "field": "text",
      "text": "Build small synthetic instances with the same structural shape as the real data"
-    },
-    {
-     "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol/li[2]",
      "field": "text",
      "text": "Solve them exactly, so the answer is not in doubt"
-    },
-    {
-     "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol/li[3]",
      "field": "text",
      "text": "Re-derive every constraint independently from the raw solution values, and check it holds"
-    },
-    {
-     "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol/li[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[37]/div/div[2]/div/ol/li[4]",
      "field": "text",
@@ -5814,7 +5236,7 @@
     }
    ]
   ],
-  "s37.b136": [
+  "s37.b214": [
    [
     {
      "path": "/html/body/div[1]/section[37]/div/div[2]/p",
@@ -5823,7 +5245,7 @@
     }
    ]
   ],
-  "s38.b137": [
+  "s38.b215": [
    [
     {
      "path": "/html/body/div[1]/section[38]/h2",
@@ -5832,63 +5254,45 @@
     }
    ]
   ],
-  "s38.b138": [
+  "s38.b216": [
    [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/span",
      "field": "text",
-     "text": "What is preserved from the real data"
-    },
-    {
-     "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul",
-     "field": "text",
-     "text": " "
-    },
+     "text": "WHAT IS PRESERVED FROM THE REAL DATA"
+    }
+   ]
+  ],
+  "s38.b217": [
+   [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[1]",
      "field": "text",
      "text": "Exactly the same two-table schema — the loader cannot tell them apart"
-    },
-    {
-     "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[2]",
      "field": "text",
      "text": "Four edges per module, four distinct plate groups"
-    },
-    {
-     "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[3]",
      "field": "text",
      "text": "Two instances of every module type, one per half-slice"
-    },
-    {
-     "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[4]",
      "field": "text",
      "text": "Levels partitioning the module types"
-    },
-    {
-     "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[1]/ul/li[5]",
      "field": "text",
@@ -5896,18 +5300,17 @@
     }
    ]
   ],
-  "s38.b139": [
+  "s38.b218": [
    [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[2]/span",
      "field": "text",
-     "text": "What is scaled down"
-    },
-    {
-     "path": "/html/body/div[1]/section[38]/div/div[1]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHAT IS SCALED DOWN"
+    }
+   ]
+  ],
+  "s38.b219": [
+   [
     {
      "path": "/html/body/div[1]/section[38]/div/div[1]/div[2]/p",
      "field": "text",
@@ -5915,7 +5318,7 @@
     }
    ]
   ],
-  "s38.b140": [
+  "s38.b220": [
    [
     {
      "path": "/html/body/div[1]/section[38]/div/div[2]/div[1]/span",
@@ -5931,7 +5334,7 @@
     }
    ]
   ],
-  "s38.b141": [
+  "s38.b221": [
    [
     {
      "path": "/html/body/div[1]/section[38]/div/div[2]/div[2]/span",
@@ -5957,7 +5360,7 @@
     }
    ]
   ],
-  "s39.b142": [
+  "s39.b222": [
    [
     {
      "path": "/html/body/div[1]/section[39]/h2",
@@ -5966,7 +5369,7 @@
     }
    ]
   ],
-  "s39.b143": [
+  "s39.b223": [
    [
     {
      "path": "/html/body/div[1]/section[39]/div/div[1]/table/thead/tr/th[1]",
@@ -6101,7 +5504,7 @@
     }
    ]
   ],
-  "s39.b144": [
+  "s39.b224": [
    [
     {
      "path": "/html/body/div[1]/section[39]/div/div[2]/div[1]/span",
@@ -6117,18 +5520,17 @@
     }
    ]
   ],
-  "s39.b145": [
+  "s39.b225": [
    [
     {
      "path": "/html/body/div[1]/section[39]/div/div[2]/div[2]/span",
      "field": "text",
-     "text": "Why the modelling language matters here"
-    },
-    {
-     "path": "/html/body/div[1]/section[39]/div/div[2]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHY THE MODELLING LANGUAGE MATTERS HERE"
+    }
+   ]
+  ],
+  "s39.b226": [
+   [
     {
      "path": "/html/body/div[1]/section[39]/div/div[2]/div[2]/p",
      "field": "text",
@@ -6136,7 +5538,7 @@
     }
    ]
   ],
-  "s40.b146": [
+  "s40.b227": [
    [
     {
      "path": "/html/body/div[1]/section[40]/h2",
@@ -6145,73 +5547,52 @@
     }
    ]
   ],
-  "s40.b147": [
+  "s40.b228": [
    [
     {
      "path": "/html/body/div[1]/section[40]/div/div[1]/div/span",
      "field": "text",
-     "text": "What was checked"
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[1]/div/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul",
-     "field": "text",
-     "text": " "
-    },
+     "text": "WHAT WAS CHECKED"
+    }
+   ]
+  ],
+  "s40.b229": [
+   [
     {
      "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[1]",
      "field": "text",
      "text": "Every inventory balance, at every location, on every day"
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[2]",
      "field": "text",
      "text": "Every capacity: cutting, storage, truck load windows, crew and welder ceilings"
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[3]",
      "field": "text",
      "text": "Every module built, shipped once on each leg, assembled once"
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[3]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[4]",
      "field": "text",
      "text": "Level precedence and slice precedence, instance by instance"
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[4]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[5]",
      "field": "text",
      "text": "The crane indicator against actual assembly activity"
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[5]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[40]/div/div[1]/div/ul/li[6]",
      "field": "text",
@@ -6219,7 +5600,7 @@
     }
    ]
   ],
-  "s40.b148": [
+  "s40.b230": [
    [
     {
      "path": "/html/body/div[1]/section[40]/div/div[2]/div[1]/span",
@@ -6235,18 +5616,17 @@
     }
    ]
   ],
-  "s40.b149": [
+  "s40.b231": [
    [
     {
      "path": "/html/body/div[1]/section[40]/div/div[2]/div[2]/span",
      "field": "text",
-     "text": "The subtle one"
-    },
-    {
-     "path": "/html/body/div[1]/section[40]/div/div[2]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE SUBTLE ONE"
+    }
+   ]
+  ],
+  "s40.b232": [
+   [
     {
      "path": "/html/body/div[1]/section[40]/div/div[2]/div[2]/p",
      "field": "text",
@@ -6254,7 +5634,7 @@
     }
    ]
   ],
-  "s41.b150": [
+  "s41.b233": [
    [
     {
      "path": "/html/body/div[1]/section[41]/div[2]/div/h2",
@@ -6263,7 +5643,7 @@
     }
    ]
   ],
-  "s42.b151": [
+  "s42.b234": [
    [
     {
      "path": "/html/body/div[1]/section[42]/h2",
@@ -6272,7 +5652,7 @@
     }
    ]
   ],
-  "s42.b152": [
+  "s42.b235": [
    [
     {
      "path": "/html/body/div[1]/section[42]/div/div[1]/table/thead/tr/th[1]",
@@ -6463,7 +5843,7 @@
     }
    ]
   ],
-  "s42.b153": [
+  "s42.b236": [
    [
     {
      "path": "/html/body/div[1]/section[42]/div/div[2]/div[1]/div[1]/span[1]",
@@ -6479,7 +5859,7 @@
     }
    ]
   ],
-  "s42.b154": [
+  "s42.b237": [
    [
     {
      "path": "/html/body/div[1]/section[42]/div/div[2]/div[1]/div[2]/span[1]",
@@ -6495,7 +5875,7 @@
     }
    ]
   ],
-  "s42.b155": [
+  "s42.b238": [
    [
     {
      "path": "/html/body/div[1]/section[42]/div/div[2]/div[1]/div[3]/span[1]",
@@ -6511,7 +5891,7 @@
     }
    ]
   ],
-  "s42.b156": [
+  "s42.b239": [
    [
     {
      "path": "/html/body/div[1]/section[42]/div/div[2]/div[2]/span",
@@ -6527,7 +5907,7 @@
     }
    ]
   ],
-  "s43.b157": [
+  "s43.b240": [
    [
     {
      "path": "/html/body/div[1]/section[43]/h2",
@@ -6536,7 +5916,7 @@
     }
    ]
   ],
-  "s43.b158": [
+  "s43.b241": [
    [
     {
      "path": "/html/body/div[1]/section[43]/div/figure/figcaption",
@@ -6550,43 +5930,31 @@
     }
    ]
   ],
-  "s43.b159": [
+  "s43.b242": [
    [
     {
      "path": "/html/body/div[1]/section[43]/div/div/div[1]/span",
      "field": "text",
-     "text": "How to read it"
-    },
-    {
-     "path": "/html/body/div[1]/section[43]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[43]/div/div/div[1]/ol",
-     "field": "text",
-     "text": " "
-    },
+     "text": "HOW TO READ IT"
+    }
+   ]
+  ],
+  "s43.b243": [
+   [
     {
      "path": "/html/body/div[1]/section[43]/div/div/div[1]/ol/li[1]",
      "field": "text",
      "text": "Each dot is one run. Three dots per size — the spread between them is seed-to-seed variation, and it is large."
-    },
-    {
-     "path": "/html/body/div[1]/section[43]/div/div/div[1]/ol/li[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[43]/div/div/div[1]/ol/li[2]",
      "field": "text",
      "text": "The solid curve is fitted to the per-size geometric means; the dashed curve to every individual run."
-    },
-    {
-     "path": "/html/body/div[1]/section[43]/div/div/div[1]/ol/li[2]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ],
+   [
     {
      "path": "/html/body/div[1]/section[43]/div/div/div[1]/ol/li[3]",
      "field": "text",
@@ -6614,7 +5982,7 @@
     }
    ]
   ],
-  "s43.b160": [
+  "s43.b244": [
    [
     {
      "path": "/html/body/div[1]/section[43]/div/div/div[2]/span",
@@ -6650,7 +6018,7 @@
     }
    ]
   ],
-  "s44.b161": [
+  "s44.b245": [
    [
     {
      "path": "/html/body/div[1]/section[44]/h2",
@@ -6659,7 +6027,7 @@
     }
    ]
   ],
-  "s44.b162": [
+  "s44.b246": [
    [
     {
      "path": "/html/body/div[1]/section[44]/div/figure/figcaption",
@@ -6673,28 +6041,26 @@
     }
    ]
   ],
-  "s44.b163": [
+  "s44.b247": [
    [
     {
      "path": "/html/body/div[1]/section[44]/div/div/div[1]/span",
      "field": "text",
-     "text": "The number to take away"
-    },
-    {
-     "path": "/html/body/div[1]/section[44]/div/div/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE NUMBER TO TAKE AWAY"
+    }
+   ]
+  ],
+  "s44.b248": [
+   [
     {
      "path": "/html/body/div[1]/section[44]/div/div/div[1]/p[1]/strong",
      "field": "text",
      "text": "×1.47 of solve time for every module type added."
-    },
-    {
-     "path": "/html/body/div[1]/section[44]/div/div/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s44.b249": [
+   [
     {
      "path": "/html/body/div[1]/section[44]/div/div/div[1]/p[2]",
      "field": "text",
@@ -6702,18 +6068,17 @@
     }
    ]
   ],
-  "s44.b164": [
+  "s44.b250": [
    [
     {
      "path": "/html/body/div[1]/section[44]/div/div/div[2]/span",
      "field": "text",
-     "text": "Why both fitted lines lie on top of each other"
-    },
-    {
-     "path": "/html/body/div[1]/section[44]/div/div/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHY BOTH FITTED LINES LIE ON TOP OF EACH OTHER"
+    }
+   ]
+  ],
+  "s44.b251": [
+   [
     {
      "path": "/html/body/div[1]/section[44]/div/div/div[2]/p",
      "field": "text",
@@ -6731,7 +6096,7 @@
     }
    ]
   ],
-  "s45.b165": [
+  "s45.b252": [
    [
     {
      "path": "/html/body/div[1]/section[45]/h2",
@@ -6740,7 +6105,7 @@
     }
    ]
   ],
-  "s45.b166": [
+  "s45.b253": [
    [
     {
      "path": "/html/body/div[1]/section[45]/div/div[1]/div[1]/span",
@@ -6766,7 +6131,7 @@
     }
    ]
   ],
-  "s45.b167": [
+  "s45.b254": [
    [
     {
      "path": "/html/body/div[1]/section[45]/div/div[1]/div[2]/span",
@@ -6792,7 +6157,7 @@
     }
    ]
   ],
-  "s45.b168": [
+  "s45.b255": [
    [
     {
      "path": "/html/body/div[1]/section[45]/div/div[2]/h4",
@@ -6801,7 +6166,7 @@
     }
    ]
   ],
-  "s45.b169": [
+  "s45.b256": [
    [
     {
      "path": "/html/body/div[1]/section[45]/div/div[2]/ul/li[1]/strong",
@@ -6855,7 +6220,7 @@
     }
    ]
   ],
-  "s46.b170": [
+  "s46.b257": [
    [
     {
      "path": "/html/body/div[1]/section[46]/h2",
@@ -6864,7 +6229,7 @@
     }
    ]
   ],
-  "s46.b171": [
+  "s46.b258": [
    [
     {
      "path": "/html/body/div[1]/section[46]/div/div[1]/div[1]/table/thead/tr/th[1]",
@@ -6950,7 +6315,7 @@
     }
    ]
   ],
-  "s46.b172": [
+  "s46.b259": [
    [
     {
      "path": "/html/body/div[1]/section[46]/div/div[1]/div[2]/span",
@@ -6986,18 +6351,17 @@
     }
    ]
   ],
-  "s46.b173": [
+  "s46.b260": [
    [
     {
      "path": "/html/body/div[1]/section[46]/div/div[2]/div[1]/span",
      "field": "text",
-     "text": "What is actually happening"
-    },
-    {
-     "path": "/html/body/div[1]/section[46]/div/div[2]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHAT IS ACTUALLY HAPPENING"
+    }
+   ]
+  ],
+  "s46.b261": [
+   [
     {
      "path": "/html/body/div[1]/section[46]/div/div[2]/div[1]/p",
      "field": "text",
@@ -7005,7 +6369,7 @@
     }
    ]
   ],
-  "s46.b174": [
+  "s46.b262": [
    [
     {
      "path": "/html/body/div[1]/section[46]/div/div[2]/div[2]/span",
@@ -7041,7 +6405,7 @@
     }
    ]
   ],
-  "s47.b175": [
+  "s47.b263": [
    [
     {
      "path": "/html/body/div[1]/section[47]/h2",
@@ -7050,7 +6414,7 @@
     }
    ]
   ],
-  "s47.b176": [
+  "s47.b264": [
    [
     {
      "path": "/html/body/div[1]/section[47]/div/div[1]/div[1]/span[1]",
@@ -7066,7 +6430,7 @@
     }
    ]
   ],
-  "s47.b177": [
+  "s47.b265": [
    [
     {
      "path": "/html/body/div[1]/section[47]/div/div[1]/div[2]/span[1]",
@@ -7092,7 +6456,7 @@
     }
    ]
   ],
-  "s47.b178": [
+  "s47.b266": [
    [
     {
      "path": "/html/body/div[1]/section[47]/div/div[1]/div[3]/span[1]",
@@ -7108,7 +6472,7 @@
     }
    ]
   ],
-  "s47.b179": [
+  "s47.b267": [
    [
     {
      "path": "/html/body/div[1]/section[47]/div/div[1]/div[4]/span[1]",
@@ -7124,18 +6488,17 @@
     }
    ]
   ],
-  "s47.b180": [
+  "s47.b268": [
    [
     {
      "path": "/html/body/div[1]/section[47]/div/div[2]/div[1]/span",
      "field": "text",
-     "text": "The arithmetic, made deliberately conservative"
-    },
-    {
-     "path": "/html/body/div[1]/section[47]/div/div[2]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE ARITHMETIC, MADE DELIBERATELY CONSERVATIVE"
+    }
+   ]
+  ],
+  "s47.b269": [
+   [
     {
      "path": "/html/body/div[1]/section[47]/div/div[2]/div[1]/p[1]",
      "field": "text",
@@ -7150,17 +6513,11 @@
      "path": "/html/body/div[1]/section[47]/div/div[2]/div[1]/p[1]/strong",
      "field": "tail",
      "text": " — more than five times slower than the rate actually measured. Going from 12 to 216 is 204 more module types: about twenty doublings applied to a 73-minute run."
-    },
-    {
-     "path": "/html/body/div[1]/section[47]/div/div[2]/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
-    {
-     "path": "/html/body/div[1]/section[47]/div/div[2]/div[1]/p[2]",
-     "field": "text",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s47.b270": [
+   [
     {
      "path": "/html/body/div[1]/section[47]/div/div[2]/div[1]/p[2]/strong",
      "field": "text",
@@ -7168,7 +6525,7 @@
     }
    ]
   ],
-  "s47.b181": [
+  "s47.b271": [
    [
     {
      "path": "/html/body/div[1]/section[47]/div/div[2]/div[2]/div/span",
@@ -7184,7 +6541,7 @@
     }
    ]
   ],
-  "s47.b182": [
+  "s47.b272": [
    [
     {
      "path": "/html/body/div[1]/section[47]/div/div[2]/div[2]/p",
@@ -7193,7 +6550,7 @@
     }
    ]
   ],
-  "s48.b183": [
+  "s48.b273": [
    [
     {
      "path": "/html/body/div[1]/section[48]/div[2]/div/h2",
@@ -7202,7 +6559,7 @@
     }
    ]
   ],
-  "s49.b184": [
+  "s49.b274": [
    [
     {
      "path": "/html/body/div[1]/section[49]/h2",
@@ -7211,7 +6568,7 @@
     }
    ]
   ],
-  "s49.b185": [
+  "s49.b275": [
    [
     {
      "path": "/html/body/div[1]/section[49]/div/div[1]/h4",
@@ -7220,7 +6577,7 @@
     }
    ]
   ],
-  "s49.b186": [
+  "s49.b276": [
    [
     {
      "path": "/html/body/div[1]/section[49]/div/div[1]/ol/li[1]/strong",
@@ -7278,7 +6635,7 @@
     }
    ]
   ],
-  "s49.b187": [
+  "s49.b277": [
    [
     {
      "path": "/html/body/div[1]/section[49]/div/div[2]/div[1]/span",
@@ -7304,18 +6661,17 @@
     }
    ]
   ],
-  "s49.b188": [
+  "s49.b278": [
    [
     {
      "path": "/html/body/div[1]/section[49]/div/div[2]/div[2]/span",
      "field": "text",
-     "text": "And the hand-derived bounds carry over"
-    },
-    {
-     "path": "/html/body/div[1]/section[49]/div/div[2]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "AND THE HAND-DERIVED BOUNDS CARRY OVER"
+    }
+   ]
+  ],
+  "s49.b279": [
+   [
     {
      "path": "/html/body/div[1]/section[49]/div/div[2]/div[2]/p",
      "field": "text",
@@ -7333,7 +6689,7 @@
     }
    ]
   ],
-  "s50.b189": [
+  "s50.b280": [
    [
     {
      "path": "/html/body/div[1]/section[50]/h2",
@@ -7342,7 +6698,7 @@
     }
    ]
   ],
-  "s50.b190": [
+  "s50.b281": [
    [
     {
      "path": "/html/body/div[1]/section[50]/div/div[1]/ol/li[1]/strong",
@@ -7400,18 +6756,17 @@
     }
    ]
   ],
-  "s50.b191": [
+  "s50.b282": [
    [
     {
      "path": "/html/body/div[1]/section[50]/div/div[2]/div[1]/span",
      "field": "text",
-     "text": "The deliverable"
-    },
-    {
-     "path": "/html/body/div[1]/section[50]/div/div[2]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "THE DELIVERABLE"
+    }
+   ]
+  ],
+  "s50.b283": [
+   [
     {
      "path": "/html/body/div[1]/section[50]/div/div[2]/div[1]/p",
      "field": "text",
@@ -7419,18 +6774,17 @@
     }
    ]
   ],
-  "s50.b192": [
+  "s50.b284": [
    [
     {
      "path": "/html/body/div[1]/section[50]/div/div[2]/div[2]/span",
      "field": "text",
-     "text": "What will be reported alongside it"
-    },
-    {
-     "path": "/html/body/div[1]/section[50]/div/div[2]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "WHAT WILL BE REPORTED ALONGSIDE IT"
+    }
+   ]
+  ],
+  "s50.b285": [
+   [
     {
      "path": "/html/body/div[1]/section[50]/div/div[2]/div[2]/p",
      "field": "text",
@@ -7438,7 +6792,7 @@
     }
    ]
   ],
-  "s51.b193": [
+  "s51.b286": [
    [
     {
      "path": "/html/body/div[1]/section[51]/h2",
@@ -7447,28 +6801,26 @@
     }
    ]
   ],
-  "s51.b194": [
+  "s51.b287": [
    [
     {
      "path": "/html/body/div[1]/section[51]/div/div[1]/div[1]/span",
      "field": "text",
-     "text": "01 — One solver"
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[1]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "01 — ONE SOLVER"
+    }
+   ]
+  ],
+  "s51.b288": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[1]/div[1]/p[1]",
      "field": "text",
      "text": "All results are from a single open-source solver. A commercial one has stronger cut generation and primal heuristics and would very likely move the frontier."
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[1]/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s51.b289": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[1]/div[1]/p[2]/strong",
      "field": "text",
@@ -7481,28 +6833,26 @@
     }
    ]
   ],
-  "s51.b195": [
+  "s51.b290": [
    [
     {
      "path": "/html/body/div[1]/section[51]/div/div[1]/div[2]/span",
      "field": "text",
-     "text": "02 — Synthetic instances"
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[1]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "02 — SYNTHETIC INSTANCES"
+    }
+   ]
+  ],
+  "s51.b291": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[1]/div[2]/p[1]",
      "field": "text",
      "text": "The test instances share the real structure's shape but not its numbers. Real difficulty may differ."
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[1]/div[2]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s51.b292": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[1]/div[2]/p[2]/strong",
      "field": "text",
@@ -7515,28 +6865,26 @@
     }
    ]
   ],
-  "s51.b196": [
+  "s51.b293": [
    [
     {
      "path": "/html/body/div[1]/section[51]/div/div[2]/div[1]/span",
      "field": "text",
-     "text": "03 — A different formulation"
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[2]/div[1]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "03 — A DIFFERENT FORMULATION"
+    }
+   ]
+  ],
+  "s51.b294": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[2]/div[1]/p[1]",
      "field": "text",
      "text": "This is one way of writing the problem. A different decomposition — separating the site block from the supply chain and solving them in alternation — is competitive with heuristics on related production-scheduling problems."
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[2]/div[1]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s51.b295": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[2]/div[1]/p[2]/strong",
      "field": "text",
@@ -7549,28 +6897,26 @@
     }
    ]
   ],
-  "s51.b197": [
+  "s51.b296": [
    [
     {
      "path": "/html/body/div[1]/section[51]/div/div[2]/div[2]/span",
      "field": "text",
-     "text": "04 — Budget tested only so far"
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[2]/div[2]/span",
-     "field": "tail",
-     "text": " "
-    },
+     "text": "04 — BUDGET TESTED ONLY SO FAR"
+    }
+   ]
+  ],
+  "s51.b297": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[2]/div[2]/p[1]",
      "field": "text",
      "text": "The claim is that doubling the budget does not help, not that no budget would ever help."
-    },
-    {
-     "path": "/html/body/div[1]/section[51]/div/div[2]/div[2]/p[1]",
-     "field": "tail",
-     "text": " "
-    },
+    }
+   ]
+  ],
+  "s51.b298": [
+   [
     {
      "path": "/html/body/div[1]/section[51]/div/div[2]/div[2]/p[2]/strong",
      "field": "text",
@@ -7583,7 +6929,7 @@
     }
    ]
   ],
-  "s52.b198": [
+  "s52.b299": [
    [
     {
      "path": "/html/body/div[1]/section[52]/div[2]/p[1]",
@@ -7592,7 +6938,7 @@
     }
    ]
   ],
-  "s52.b199": [
+  "s52.b300": [
    [
     {
      "path": "/html/body/div[1]/section[52]/div[2]/h2",
@@ -7601,5 +6947,67 @@
     }
    ]
   ]
+ },
+ "equations": {
+  "s16.b083": {
+   "source": "figures/math-obj-f1.tex",
+   "text": "min 𝐹1= &𝑡∈𝒯𝑐𝐿𝑛𝑡𝐿production lines+𝑡𝑐𝑊𝑔𝑡𝑊welders+𝑡𝑐𝐴𝑛𝑡𝐴+𝑡𝑐𝐵𝑛𝑡𝐵transport+𝑡𝑐𝐶𝑔𝑡𝐶assembly crew&+ℎpl𝑡𝑝𝑣𝑝pl𝐼𝑝𝑡plplate holding+ℎwh𝑡𝑚𝑣𝑚mod𝐼𝑚𝑡WHwarehouse holding+ℎst𝑡𝑚𝑣𝑚mod𝐼𝑚𝑡STsite holding&+𝑐cr𝑡𝑤𝑡crane+𝑐𝑠𝑢𝑡𝑝𝜎𝑝𝑡cutting setup"
+  },
+  "s17.b089": {
+   "source": "figures/math-obj-f2.tex",
+   "text": "min 𝐹2 = 𝛼fac Δfac + 𝛼wh Δwh + 𝛼site Δsite  Δ𝑠=𝐹𝑠−𝑆𝑠+1"
+  },
+  "s18.b097": {
+   "source": "figures/math-cut.tex",
+   "text": "𝑝∈𝒫𝑞𝑝𝑡&≤𝜅 𝑛𝑡𝐿&&  ∀ 𝑡∈𝒯&&  (C1) cutting capacity𝑡∈𝒯𝑞𝑝𝑡&=𝐷𝑝&&  ∀ 𝑝∈𝒫&&  (C2) exact plate demand𝐼𝑝𝑡pl&=𝐼𝑝,𝑡−1pl+𝑞𝑝𝑡−𝑚∈ℳ𝑎𝑚𝑝 𝑦𝑚𝑡&&  ∀ 𝑝, 𝑡&&  (C3) plate balance𝑝∈𝒫𝑣𝑝pl𝐼𝑝𝑡pl&≤𝑄fac&&  ∀ 𝑡∈𝒯&&  (C4) store capacity"
+  },
+  "s19.b105": {
+   "source": "figures/math-setup.tex",
+   "text": "𝑧𝑝𝑡&≤𝑞𝑝𝑡&&  ∀ 𝑝, 𝑡&&  (CS1a)𝑞𝑝𝑡&≤𝐷𝑝 𝑧𝑝𝑡&&  ∀ 𝑝, 𝑡&&  (CS1b)𝜎𝑝𝑡&≥𝑧𝑝𝑡−𝑧𝑝,𝑡−1&&  ∀ 𝑝, 𝑡>1&&  (CS2)𝜎𝑝1&≥𝑧𝑝1&&  ∀ 𝑝&&  (CS3)"
+  },
+  "s20.b112": {
+   "source": "figures/math-fac.tex",
+   "text": "𝑒fac𝑚∈ℳ𝜏=1𝑡𝑦𝑚𝜏& ≤ 𝜏=1𝑡𝑔𝜏𝑊&&  ∀ 𝑡∈𝒯&&  (C5) effort pool𝑡∈𝒯𝑦𝑚𝑡&=𝑁𝑚&&  ∀ 𝑚∈ℳ&&  (C6) build every module𝐼𝑚𝑡FM&=𝐼𝑚,𝑡−1FM+𝑦𝑚𝑡−𝑠𝑚𝑡𝐴&&  ∀ 𝑚, 𝑡&&  (C7) finished-module buffer"
+  },
+  "s21.b117": {
+   "source": "figures/math-transport.tex",
+   "text": "𝜇𝐴𝑛𝑡𝐴 ≤ 𝑚𝑣𝑚mod𝑠𝑚𝑡𝐴& ≤ 𝑞𝐴𝑛𝑡𝐴&&  ∀ 𝑡&&  (C8, C9) leg A load window𝐼𝑚𝑡WH&=𝐼𝑚,𝑡−1WH+𝑠𝑚, 𝑡−𝐿𝐴𝐴1[𝑡>𝐿𝐴]−𝑠𝑚𝑡𝐵&&  ∀ 𝑚, 𝑡&&  (C10)𝜇𝐵𝑛𝑡𝐵 ≤ 𝑚𝑣𝑚mod𝑠𝑚𝑡𝐵& ≤ 𝑞𝐵𝑛𝑡𝐵&&  ∀ 𝑡&&  (C12, C13) leg B load window𝐼𝑚𝑡ST&=𝐼𝑚,𝑡−1ST+𝑠𝑚, 𝑡−𝐿𝐵𝐵1[𝑡>𝐿𝐵]−𝑘∈𝒦𝑥𝑚𝑘𝑡&&  ∀ 𝑚, 𝑡&&  (C15)𝑚𝑣𝑚mod𝐼𝑚𝑡WH≤𝑄wh,  𝑚𝑣𝑚mod𝐼𝑚𝑡ST&≤𝑄st&&  ∀ 𝑡&&  (C11, C16)"
+  },
+  "s22.b124": {
+   "source": "figures/math-site.tex",
+   "text": "𝑡∈𝒯𝑥𝑚𝑘𝑡&=1&&  ∀ 𝑚, 𝑘&&  (C17) assembled once𝑒site𝑚𝑘𝜏=1𝑡𝑥𝑚𝑘𝜏& ≤ 𝜏=1𝑡𝑔𝜏𝐶&&  ∀ 𝑡&&  (C18) crew effort pool𝑔𝑡𝐶&≤𝐶 𝑤𝑡&&  ∀ 𝑡&&  (C19a) crew needs the crane𝑐𝑚𝑘&=𝑡∈𝒯𝑡 𝑥𝑚𝑘𝑡&&  ∀ 𝑚, 𝑘&&  (C21) completion day"
+  },
+  "s23.b130": {
+   "source": "figures/math-prec.tex",
+   "text": "Γ𝑘ℓ& ≥ 𝑐𝑚𝑘&&  ∀ 𝑘, ℓ, 𝑚∈ℳℓ&&  (C22) level finish𝑐𝑚𝑘& ≥ Γ𝑘, ℓ−1+1&&  ∀ 𝑘, ℓ>min(ℒ), 𝑚∈ℳℓ&&  (C23) level precedence𝑐𝑚𝑘& ≥ Γ𝑘−1, max(ℒ)+1&&  ∀ 𝑚, 𝑘>min(𝒦)&&  (C24) slice precedence"
+  },
+  "s24.b137": {
+   "source": "figures/math-crane.tex",
+   "text": "𝑤𝑡 ≤ 𝑚∈ℳ𝑘∈𝒦𝑥𝑚𝑘𝑡&  ∀ 𝑡∈𝒯&&  (C25)𝑥𝑚𝑘𝑡 ≤ 𝑤𝑡&  ∀ 𝑚, 𝑘, 𝑡&&  (C26)⟹ 𝑤𝑡=1 ⟺ assembly happens on day 𝑡&&&"
+  },
+  "s25.b143": {
+   "source": "figures/math-indicator.tex",
+   "text": "𝑝𝑞𝑝𝑡≤𝐿𝜅 𝑢𝑡𝑃, 𝑚𝑣𝑚mod𝑠𝑚𝑡𝐴≤𝑞𝐴𝑁𝐴𝑢𝑡𝐴, 𝑚𝑣𝑚mod𝑠𝑚𝑡𝐵&≤𝑞𝐵𝑁𝐵𝑢𝑡𝐵&&  (C27a–c)𝜁1𝑠=𝑢1𝑠,  𝜁𝑡𝑠≥𝑢𝑡𝑠,  𝜁𝑡𝑠≥𝜁𝑡−1𝑠,  𝜁𝑡𝑠&≤𝜁𝑡−1𝑠+𝑢𝑡𝑠&&  (C27d)⟹ 𝑆𝑠 = 𝑇max+1−𝑡∈𝒯𝜁𝑡𝑠  exactly the first active day&&&  (C28a, C29a, C30a)"
+  },
+  "s26.b146": {
+   "source": "figures/math-bigm.tex",
+   "text": "Big-M, discarded: 𝑆fac& ≤ 𝑡+𝑇max1−𝑢𝑡𝑃  ∀ 𝑡∈𝒯Cumulative indicator, adopted: 𝑆fac& = 𝑇max+1−𝑡∈𝒯𝜁𝑡𝑃"
+  },
+  "s27.b152": {
+   "source": "figures/math-disagg.tex",
+   "text": "Aggregated: 𝑚∈ℳ𝑘∈𝒦𝑥𝑚𝑘𝑡& ≤ 𝒜 𝑤𝑡  ∀ 𝑡Disaggregated: 𝑥𝑚𝑘𝑡& ≤ 𝑤𝑡  ∀ 𝑚, 𝑘, 𝑡"
+  },
+  "s28.b159": {
+   "source": "figures/math-windows.tex",
+   "text": "𝑡𝑚𝑘&=𝑘−min(𝒦)ℒ+𝑟(𝑚)+1&&  (TW-a) earliest𝑡𝑚𝑘&=𝑇max−max(𝒦)−𝑘ℒ+ℒ−1−𝑟(𝑚)&&  (TW-b) latest𝑥𝑚𝑘𝑡&=0  ∀ 𝑚, 𝑘,  𝑡∉𝑡𝑚𝑘, 𝑡𝑚𝑘&&  (TW-c)"
+  },
+  "s28.b162": {
+   "source": "figures/math-vi.tex",
+   "text": "𝑡𝑤𝑡&≥ℒ𝒦&&  (VI1) crane-days&  𝑡𝑛𝑡𝐴&≥𝑉/𝑞𝐴&&  (VI5)𝑡𝑔𝑡𝑊&≥𝑒fac𝒜&&  (VI2)&  𝑡𝑛𝑡𝐵&≥𝑉/𝑞𝐵&&  (VI6)𝑡𝑔𝑡𝐶&≥𝑒site𝒜&&  (VI3)&  𝑡𝜎𝑝𝑡&≥1  ∀𝑝:𝐷𝑝>0&&  (VI7)𝑡𝑛𝑡𝐿&≥𝑝𝐷𝑝/𝜅&&  (VI4)&  Δsite&≥ℒ𝒦&&  (VI8)"
+  },
+  "s35.b200": {
+   "source": "figures/math-size.tex",
+   "text": "binaries = ℳ𝒦𝑥𝑚𝑘𝑡 + 2𝒫𝑧𝑝𝑡, 𝜎𝑝𝑡 + 7𝑤𝑡, 𝑢𝑡𝑠, 𝜁𝑡𝑠 per day = 432+474+7 = 913"
+  }
  }
 }

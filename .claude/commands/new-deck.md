@@ -1,6 +1,6 @@
 ---
 description: Scaffold a dated presentation folder and draft its outline from the vault and repo
-argument-hint: [academic-talk|formal-beamer] [topic or focus]
+argument-hint: [academic-talk|academic-beamer|formal-beamer] [topic or focus]
 allowed-tools: Bash(python _tools/*), Read, Grep, Glob, Edit, Write
 ---
 

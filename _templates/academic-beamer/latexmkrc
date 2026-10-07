@@ -1,0 +1,44 @@
+# latexmk configuration for a Beamer deck in this scaffold.
+#
+# Build:  latexmk deck.tex
+# Watch:  latexmk -pvc deck.tex     (rebuilds on save)
+# Clean:  latexmk -C
+#
+# XeLaTeX, not pdfLaTeX: it is what lets the theme set the deck in Segoe UI,
+# the face the HTML and PowerPoint lanes already use. The theme still builds
+# under pdfLaTeX (Latin Modern Sans instead), so an editor that insists on
+# pdflatex produces a correct deck, only in a different face.
+#
+# The theme reads the section list from the .aux of the previous run (that
+# is how the rail and the contents slide know every section). latexmk
+# notices the .aux changed and reruns on its own -- two or three passes on
+# a clean build is normal.
+#
+# WHY THIS COPIES INSTEAD OF SETTING TEXINPUTS:
+# The scaffold root has a space in its name, and Perl's abs_path returns
+# MSYS-style paths ("/d/thesis presentations/...") when latexmk runs under
+# Git Bash. Neither survives a TEXINPUTS lookup in MiKTeX. Copying the .sty
+# files in with a plain relative path sidesteps both problems and works
+# identically from Git Bash, PowerShell, cmd, and any editor's build button.
+#
+# The copies are refreshed on every build and are gitignored, so they can
+# never go stale against _design-system/ and never get committed. Editing
+# them here is pointless -- the next build overwrites them.
+
+use File::Copy qw(copy);
+
+foreach my $sty ('beamerthemethesis.sty', 'beamercolorthemethesis.sty',
+                 'thesistokens.sty') {
+    my $src = "../_design-system/$sty";
+    if (-e $src) {
+        copy($src, $sty) or warn "latexmkrc: could not refresh $sty: $!\n";
+    } else {
+        warn "latexmkrc: $src missing — run: python _tools/build_tokens.py\n";
+    }
+}
+
+$pdf_mode  = 5;     # xelatex -> xdvipdfmx -> pdf
+$xelatex   = 'xelatex -interaction=nonstopmode -synctex=1 %O %S';
+$max_repeat = 6;
+$clean_ext = 'nav snm vrb bbl run.xml synctex.gz xdv '
+           . 'beamerthemethesis.sty beamercolorthemethesis.sty thesistokens.sty';

@@ -1,0 +1,16 @@
+$\displaystyle \begin{aligned}
+  \mu^A n^A_t \;\leq\; \sum_{m} v^{\mathrm{mod}}_m s^A_{mt} &\;\leq\; q^A n^A_t
+     &&\forall\, t &&\text{(C8, C9) leg A load window}\\
+  I^{\mathrm{WH}}_{mt} &= I^{\mathrm{WH}}_{m,t-1}
+       + s^A_{m,\,t-L_A}\mathbf{1}[t > L_A] - s^B_{mt}
+     &&\forall\, m,\,t &&\text{(C10)}\\
+  \mu^B n^B_t \;\leq\; \sum_{m} v^{\mathrm{mod}}_m s^B_{mt} &\;\leq\; q^B n^B_t
+     &&\forall\, t &&\text{(C12, C13) leg B load window}\\
+  I^{\mathrm{ST}}_{mt} &= I^{\mathrm{ST}}_{m,t-1}
+       + s^B_{m,\,t-L_B}\mathbf{1}[t > L_B] - \sum_{k \in \set{K}} x_{mkt}
+     &&\forall\, m,\,t &&\text{(C15)}\\
+  \sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{WH}}_{mt} \leq Q^{\mathrm{wh}},
+  \qquad
+  \sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{ST}}_{mt} &\leq Q^{\mathrm{st}}
+     &&\forall\, t &&\text{(C11, C16)}
+\end{aligned}$

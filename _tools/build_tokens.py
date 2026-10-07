@@ -6,7 +6,9 @@ the matplotlib figures in the code repo cannot drift apart:
 
     _design-system/tokens.json
         |-- deck.css                       -> HTML decks
-        |-- beamercolorthemethesis.sty     -> Beamer decks
+        |-- beamercolorthemethesis.sty     -> Beamer decks (all five palettes)
+        |-- thesistokens.sty               -> Beamer decks (type, space, shape)
+        |-- thesis-theme.pptx              -> PowerPoint decks
         `-- thesis_slides.mplstyle         -> matplotlib figures
 
 Run after every edit to tokens.json:
@@ -500,6 +502,18 @@ figcaption .src {
 }
 .slide--full figure img { height: 100%; object-fit: cover; }
 
+/* A wide, short illustration -- a row of pictograms, a nesting, a
+   sequence of states -- above or between the slide's other content. It
+   keeps its own height instead of growing to fill the column, and is
+   capped so a strip never pushes the argument off the slide.
+   to_pptx.py sizes it the same way. */
+figure.figure--strip { flex: 0 0 auto; }
+figure.figure--strip img {
+  flex: 0 0 auto;
+  height: auto;
+  max-height: 160px;
+}
+
 /* ================================================================== *
  *  CALLOUT / KEY CLAIM
  * ================================================================== */
@@ -923,6 +937,25 @@ ol.toc > li.is-done  { opacity: .45; }
 }
 .motif--slice { width: 100%; height: auto; display: block; }
 
+/* A cover drawing behind the title slide: a full-slide line drawing
+   (the illustration set's cover-16x9) with its left half clear for the
+   title block. An <img> inside the motif layer, not an inline motif, so
+   to_pptx.py can lay the same file behind the PowerPoint title, and the
+   Beamer theme's \titlecover draws it behind the title page. The drawing
+   is coloured for one palette: it does not follow T.
+
+     <div class="motif-layer cover-layer">
+       <img src="figures/cover-16x9.svg" alt="">
+     </div>                                                              */
+.motif-layer.cover-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .6;
+}
+
 /* ================================================================== *
  *  EQUATION ROW
  *  A displayed equation with its constraint tag set flush right, the way
@@ -1122,7 +1155,9 @@ body.present .themebar { display: none; }
   .notes, .hint, .themebar { display: none !important; }
   .slide {
     display: flex !important;
-    position: static !important;
+    /* relative, not static: rails, motifs and covers are absolutely
+       positioned inside their slide, and must print on its page */
+    position: relative !important;
     inset: auto !important;
     transform: none !important;
     border: none;
@@ -1141,11 +1176,12 @@ body.present .themebar { display: none; }
  *  RESPONSIVE  (small screens: let the deck scroll, scaled down)
  * ================================================================== */
 
-@media (max-width: 1360px) {
+/* screen only: a 1280px print page would otherwise match and shrink */
+@media screen and (max-width: 1360px) {
   .deck { padding: var(--sp-s4); }
   .slide, .notes { zoom: 0.72; }
 }
-@media (max-width: 900px) {
+@media screen and (max-width: 900px) {
   .slide, .notes { zoom: 0.5; }
 }
 """
@@ -1155,27 +1191,50 @@ body.present .themebar { display: none; }
 
 
 def build_beamer(t: dict) -> str:
-    c = {k: _val(v) for k, v in t["color"].items()}
-    chart = t["chart"]["categorical"]
+    """All five palettes, selectable at compile time.
 
+    A .sty cannot switch at run time the way the HTML deck does, but it can
+    carry every palette and pick one when the deck is built:
+
+        \\usetheme[palette=blueprint]{thesis}     or     \\tsusepalette{ember}
+
+    Every colour keeps its one name (tsink, tsaccent, ...) in every palette,
+    so a deck never names a palette-specific colour and a switch recolours
+    the whole deck, hero ground and ornaments included.
+    """
     def rgb(name: str, hexv: str) -> str:
         return f"\\definecolor{{ts{name}}}{{HTML}}{{{hexv.lstrip('#').upper()}}}"
 
     out = [
         f"% {BANNER}",
         "\\NeedsTeXFormat{LaTeX2e}",
-        "\\ProvidesPackage{beamercolorthemethesis}[Thesis presentation palette]",
+        "\\ProvidesPackage{beamercolorthemethesis}[Thesis presentation palettes]",
         "\\RequirePackage{xcolor}",
         "",
-        "% ---- palette (mirrors _design-system/tokens.json) ----",
+        "% ---- the five palettes (mirror _design-system/tokens.json) ----",
     ]
-    for key, hexv in c.items():
-        out.append(rgb(key.replace("_", ""), hexv))
-    out.append("")
-    out.append("% ---- categorical chart colors, for pgfplots/tikz ----")
-    for i, hexv in enumerate(chart, start=1):
-        out.append(rgb(f"chart{i}", hexv))
+    for name, spec in t["themes"].items():
+        c = {k: _val(v) for k, v in spec["color"].items()}
+        out.append(f"% {spec.get('label', name)}")
+        out.append(f"\\expandafter\\def\\csname ts@palette@{name}\\endcsname{{%")
+        for key, hexv in c.items():
+            out.append("  " + rgb(key.replace("_", ""), hexv) + "%")
+        out.append("  % categorical chart colors, for pgfplots/tikz")
+        for i, hexv in enumerate(spec["chart"]["categorical"], start=1):
+            out.append("  " + rgb(f"chart{i}", hexv) + "%")
+        out.append(f"  \\def\\tspalettename{{{name}}}%")
+        out.append("}")
+    names = ", ".join(t["themes"])
     out += [
+        "",
+        "\\newcommand\\tsusepalette[1]{%",
+        "  \\ifcsname ts@palette@#1\\endcsname",
+        "    \\csname ts@palette@#1\\endcsname",
+        "  \\else",
+        "    \\PackageError{beamercolorthemethesis}{Unknown palette `#1'}",
+        f"      {{The palettes are: {names}.}}%",
+        "  \\fi}",
+        f"\\tsusepalette{{{t['active_theme']}}}",
         "",
         "% ---- beamer color assignments ----",
         "\\setbeamercolor{normal text}{fg=tsink, bg=tspaper}",
@@ -1205,6 +1264,71 @@ def build_beamer(t: dict) -> str:
         "\\setbeamercolor{part title}{fg=tsink}",
         "",
         "\\hypersetup{colorlinks=true, linkcolor=tsaccent, urlcolor=tsaccent, citecolor=tsaccent}",
+        "",
+        "\\endinput",
+    ]
+    return "\n".join(out) + "\n"
+
+
+def build_beamer_tokens(t: dict) -> str:
+    """Type, space and shape tokens for the Beamer lane, in the HTML's units.
+
+    The Beamer page is the HTML slide at 0.75 bp per CSS px: 1280 x 720 px
+    becomes 960 x 540 bp, which is also PowerPoint's 13.33 x 7.5 in slide.
+    So every token keeps its px value here and `\\tsunit` converts it -- the
+    theme writes 24\\tsunit where deck.css writes 24px, and the three lanes
+    share one page size, one type scale and one grid.
+    """
+    def px(v) -> str:
+        return str(v).strip().removesuffix("px")
+
+    scale = t["type"]["scale"]
+    lead = t["type"]["leading"]
+    space = {k: v for k, v in t["space"].items() if k != "unit"}
+    shape = t["shape"]
+    slide = t["slide"]
+    pp = t["pptx"]
+
+    out = [
+        f"% {BANNER}",
+        "\\NeedsTeXFormat{LaTeX2e}",
+        "\\ProvidesPackage{thesistokens}[Thesis presentation type, space and shape tokens]",
+        "",
+        "% One CSS px of the HTML slide. Every size below is in these units.",
+        "\\newdimen\\tsunit \\tsunit=0.75bp",
+        f"\\def\\tsslidew{{{slide['width']}}}",
+        f"\\def\\tsslideh{{{slide['height']}}}",
+        "",
+        "% ---- type scale (px) and leading ----",
+    ]
+    for k, v in scale.items():
+        out.append(f"\\expandafter\\def\\csname ts@fs@{k}\\endcsname{{{px(v)}}}")
+    for k, v in lead.items():
+        out.append(f"\\expandafter\\def\\csname ts@lh@{k}\\endcsname{{{v}}}")
+    out += ["", "% ---- space (px) ----"]
+    for k, v in space.items():
+        out.append(f"\\expandafter\\def\\csname ts@sp@{k}\\endcsname{{{px(v)}}}")
+    out += ["", "% ---- shape (px) ----"]
+    for k, v in shape.items():
+        out.append(f"\\expandafter\\def\\csname ts@sh@{k}\\endcsname{{{px(v)}}}")
+    out += [
+        "",
+        "% ---- concrete font families (tokens.pptx: one name that exists) ----",
+        f"\\def\\ts@font@sans{{{pp['font_sans']}}}",
+        f"\\def\\ts@font@serif{{{pp['font_serif']}}}",
+        f"\\def\\ts@font@mono{{{pp['font_mono']}}}",
+        "",
+        "% \\tssp{s4} -> a length;  \\tsshape{rule_accent} -> a length",
+        "\\newcommand*\\tssp[1]{\\csname ts@sp@#1\\endcsname\\tsunit}",
+        "\\newcommand*\\tsshape[1]{\\csname ts@sh@#1\\endcsname\\tsunit}",
+        "% \\tsfs{body} -> the font size as a length",
+        "\\newcommand*\\tsfs[1]{\\csname ts@fs@#1\\endcsname\\tsunit}",
+        "% \\tsfont[tight]{title} -> select that size at that leading.",
+        "% The optional argument comes first on purpose: a trailing optional",
+        "% argument would swallow a '[' that happens to follow in the text.",
+        "\\newcommand*\\tsfont[2][normal]{%",
+        "  \\fontsize{\\tsfs{#2}}{\\csname ts@lh@#1\\endcsname\\dimexpr\\tsfs{#2}\\relax}%",
+        "  \\selectfont}",
         "",
         "\\endinput",
     ]
@@ -1276,6 +1400,7 @@ def main() -> int:
     outputs = {
         DS / "deck.css": build_css(t),
         DS / "beamercolorthemethesis.sty": build_beamer(t),
+        DS / "thesistokens.sty": build_beamer_tokens(t),
         DS / "thesis_slides.mplstyle": build_mplstyle(t),
     }
 

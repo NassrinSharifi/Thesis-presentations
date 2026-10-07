@@ -1,0 +1,244 @@
+% ====================================================================
+%  {{TITLE}} — {{DATE_LONG}}
+%
+%  The Beamer twin of _templates/academic-talk: the same page, grid, type
+%  scale, six-part title slide, contents slide, section rail and dividers,
+%  in PDF, with native LaTeX maths.
+%
+%  WORKFLOW
+%
+%    1. Draft the argument in outline.md. Do not start here.
+%    2. Write the slides below.
+%    3. latexmk deck.tex      -> deck.pdf  (XeLaTeX; the latexmkrc here
+%                                           sets that up, and copies the
+%                                           theme in from _design-system)
+%
+%  HOW THE NAVIGATION WORKS
+%
+%    A slide declares where it is and nothing else:
+%
+%        \sectionlede{One line on what this section establishes}
+%        \section[Rail label]{Title on the contents slide}
+%        \subsection{Subsection}
+%        \begin{frame}{The claim, as a sentence} ... \end{frame}
+%
+%    From those, the theme draws the section rail, the breadcrumb, the
+%    progress dots, the divider before each section (contents re-shown,
+%    current section lit), the contents slide, the slide number and the
+%    running foot. NEVER hand-write any of them.
+%
+%    The rail label is the [optional] argument of \section: one or two
+%    words, or the rail wraps. Two to six sections.
+%
+%  PALETTE
+%
+%    \usetheme{thesis} uses the default palette from tokens.json.
+%    \usetheme[palette=blueprint]{thesis} picks one of: azure, ember,
+%    petrol, blueprint (dark, for a dim room), terracotta.
+%
+%  MATHS
+%
+%    Native. Paste from formulation/main.tex -- \set, \vect, \abs, \obj
+%    and \con are defined by the theme. Group a slide's equations into ONE
+%    aligned block so the relation symbols line up:
+%
+%        \begin{mathfit} \begin{aligned} ... \end{aligned} \end{mathfit}
+%
+%  COMPONENTS  (each mirrors a class in deck.css)
+%
+%    \begin{cols}{3-2} ... \nextcol ... \end{cols}   .cols--3-2 (also 2, 3, 2-3)
+%    \begin{callout}[caution]{Label} ... \end{callout}   .callout--caution
+%    \begin{card}[accent]{Label} ... \end{card}      .card--accent (also fill)
+%    \begin{stats}{3} \stat[negative]{12}{label} \end{stats}   .stats
+%    \begin{notation} \sym[unit]{x_{mkt}}{meaning} \end{notation}   dl.notation
+%    \begin{datatable}{X[l] X[l] Q[r]} ... \end{datatable}   table (\keyrow = tr.is-key)
+%    \begin{flow}{3} \flowstep[hold]{Buffer}{Name}{What waits} \end{flow}   .flow
+%    \chip[done]{adopted}                            .chip--done (also wip, blocked)
+%    \tsfigure{figures/x.png}{caption}{provenance}   figure + figcaption
+%    \motif{slice}                                   the gridshell schematic
+%    \sub{...} under a bullet, \subhead, \eyebrow, \lede, \aside, \tsfill
+%
+%  RULES THAT ARE NOT SUGGESTIONS
+%
+%    - No raw colour or size. Use tsaccent, \tssp{s5}, \small. The theme
+%      maps \small to .sm, \footnotesize to .xs, \large to .sub, \LARGE to
+%      an h2.
+%    - If the theme lacks a component, add it to beamerthemethesis.sty so
+%      the next deck inherits it. A one-off in one deck is how a design
+%      system dies.
+%    - One claim per slide, stated in the frame title. A noun phrase is a
+%      filing label, not a claim.
+%    - Never invent a number. Placeholders stay visibly REPLACE_ until a
+%      real value replaces them.
+%    - Speaker notes go in \note{...}; they never print.
+% ====================================================================
+\documentclass{beamer}
+\usetheme{thesis}
+
+\title{{{TITLE}}}
+\subtitle{REPLACE\_SUBTITLE --- one sentence saying what the talk argues,
+  not what it covers.}
+\occasion{REPLACE\_OCCASION}
+\institute{{{INSTITUTION}}}
+\department{{{DEPARTMENT}}}
+\supervisor{{{SUPERVISOR}}}
+\author{{{AUTHOR}}}
+\date{{{DATE_LONG}}}
+\runningfoot{{{AUTHOR}} · {{DATE_LONG}}}
+
+\begin{document}
+
+% ============================================================== TITLE
+\begin{frame}[plain, hero]
+  \titlepage
+\end{frame}
+\note{Speaker notes never print. Show them with
+  \texttt{\textbackslash setbeameroption\{show notes on second screen\}}.}
+
+% =========================================================== CONTENTS
+% Drawn from the \section and \subsection commands below. Two to six
+% sections; past six the rail stops being readable.
+\begin{frame}{Contents}
+  \tstoc
+\end{frame}
+
+% ====================================================== § 1 SECTION
+\sectionlede{One line on what this section establishes}
+\section[Introduction]{Introduction}
+\subsection{Subsection}
+
+% ---------------------------------------- two columns of prose
+\begin{frame}{The claim this slide defends, written as a sentence}
+  \begin{cols}{3-2}
+    \begin{itemize}
+      \item \textbf{Lead with the point.}
+        \sub{The smaller line underneath carries the qualification, the
+          caveat or the number.}
+      \item \textbf{Three to five bullets.}
+        \sub{Past five, the slide is a document.}
+    \end{itemize}
+  \nextcol
+    \begin{callout}{Callout}
+      For the one thing that must survive if nothing else does.
+    \end{callout}
+
+    \begin{callout}[caution]{Declared assumption}
+      Assumptions get declared on the slide, not buried in the notes.
+    \end{callout}
+  \end{cols}
+\end{frame}
+
+% ---------------------------------------------------- the numbers
+\begin{frame}{Numbers carry units and use tabular figures}
+  \begin{stats}{3}
+    \stat{REPLACE\_}{what it counts}
+    \stat[positive]{REPLACE\_}{what improved}
+    \stat[negative]{REPLACE\_}{what did not}
+  \end{stats}
+
+  \begin{cols}{3}
+    \begin{card}{Card}\small A bordered unit, quieter than a callout.\end{card}
+  \nextcol
+    \begin{card}[accent]{Accent card}\small For the one that matters most.\end{card}
+  \nextcol
+    \begin{card}[fill]{Filled card}\small For supporting detail.\end{card}
+  \end{cols}
+\end{frame}
+
+% ====================================================== § 2 SECTION
+\sectionlede{One line on what this section establishes}
+\section[Method]{Method}
+\subsection{Subsection}
+
+% ------------------------------------------------------ equation
+\begin{frame}{An equation, in native LaTeX, with its reading beside it}
+  \begin{mathfit}
+    \begin{aligned}
+      \sum_{t \in \set{T}} x_{mkt} &= 1 &&\forall\, m,\,k &&\text{(C17) REPLACE\_}
+    \end{aligned}
+  \end{mathfit}
+
+  \begin{cols}{3}
+    \begin{card}[fill]{What it says}\small In words.\end{card}
+  \nextcol
+    \begin{card}[fill]{Why this form}\small And not the obvious alternative.\end{card}
+  \nextcol
+    \begin{card}[fill]{What it costs}\small Rows, variables, or an assumption.\end{card}
+  \end{cols}
+\end{frame}
+
+% ------------------------------------------------------- notation
+\begin{frame}{Symbols read left to right: symbol, meaning, unit}
+  \begin{cols}{3-2}
+    \begin{notation}
+      \sym[day]{t \in \set{T}}{Discrete day of the planning horizon}
+      \sym*[binary]{x_{mkt}}{The decision the model exists to make}
+    \end{notation}
+  \nextcol
+    \begin{card}[fill]{Notation}
+      \small The key symbol is lit with \texttt{\textbackslash sym*}.
+    \end{card}
+  \end{cols}
+\end{frame}
+
+% ====================================================== § 3 SECTION
+\sectionlede{One line on what this section establishes}
+\section[Results]{Results}
+\subsection{Subsection}
+
+% --------------------------------------------------------- figure
+% The figure IS the argument on a results slide. Give it the wide
+% column and put the reading instructions beside it.
+\begin{frame}{What this figure shows, stated as a claim}
+  \begin{cols}{3-2}
+    \tsfigure{figures/REPLACE_.png}
+      {What is plotted, on what data.}
+      {provenance line --- see figures/SOURCES.md}
+  \nextcol
+    \begin{card}[fill]{How to read it}
+      \small
+      \begin{enumerate}
+        \item What each mark is.
+        \item What the fitted line is, and what it was fitted to.
+        \item The number to take away.
+      \end{enumerate}
+    \end{card}
+
+    \begin{callout}[caution]{What it does not prove}
+      Say this yourself, before anyone asks.
+    \end{callout}
+  \end{cols}
+\end{frame}
+
+% ---------------------------------------------------------- table
+\begin{frame}{A table earns its place when the comparison is the point}
+  \begin{datatable}{X[l] X[l] Q[r]}
+    Thing & Property & Value \\
+    REPLACE\_ & REPLACE\_ & REPLACE\_ \\
+    \keyrow REPLACE\_ & the row that matters & REPLACE\_ \\
+  \end{datatable}
+\end{frame}
+
+% ----------------------------------------------------------- flow
+\begin{frame}{A process reads as a chain, not as a bullet list}
+  \begin{flow}{3}
+    \flowstep{Stage}{Name}{What happens here}
+    \flowstep[hold]{Buffer}{Name}{What waits here}
+    \flowstep[move]{Move}{Name}{What travels here}
+  \end{flow}
+\end{frame}
+
+% ============================================================ CLOSING
+\begin{frame}[hero]
+  \begin{closing}{In three sentences}{Where this leaves the work}
+    \begin{enumerate}
+      \item REPLACE\_ what was established.
+      \item REPLACE\_ what was measured.
+      \item REPLACE\_ what follows from it.
+    \end{enumerate}
+    \vskip\tssp{s7}
+    \lede{Questions.}
+  \end{closing}
+\end{frame}
+
+\end{document}

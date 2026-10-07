@@ -1,0 +1,14 @@
+$\displaystyle \begin{aligned}
+\min\ F_1 =\;
+  &\underbrace{\sum_{t \in \set{T}} c^L n^L_t}_{\text{production lines}}
+  +\underbrace{\sum_{t} c^W g^W_t}_{\text{welders}}
+  +\underbrace{\sum_{t} c^A n^A_t + \sum_{t} c^B n^B_t}_{\text{transport}}
+  +\underbrace{\sum_{t} c^C g^C_t}_{\text{assembly crew}}
+  \\[6pt]
+  &+\underbrace{h^{\mathrm{pl}}\sum_{t}\sum_{p} v^{\mathrm{pl}}_p I^{\mathrm{pl}}_{pt}}_{\text{plate holding}}
+  +\underbrace{h^{\mathrm{wh}}\sum_{t}\sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{WH}}_{mt}}_{\text{warehouse holding}}
+  +\underbrace{h^{\mathrm{st}}\sum_{t}\sum_{m} v^{\mathrm{mod}}_m I^{\mathrm{ST}}_{mt}}_{\text{site holding}}
+  \\[6pt]
+  &+\underbrace{c^{\mathrm{cr}}\sum_{t} w_t}_{\text{crane}}
+  +\underbrace{c^{su}\sum_{t}\sum_{p} \sigma_{pt}}_{\text{cutting setup}}
+\end{aligned}$
